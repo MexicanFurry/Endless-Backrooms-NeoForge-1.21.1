@@ -14,9 +14,9 @@
       "value": -16777216,
       "falpha": 0.0
     },
-    "ambientSound": "CUSTOM:level0_ambient",
+    "ambientSound": "CUSTOM:backrooms.ambient.level_0.loop",
     "additionsSound": "",
-    "music": "",
+    "music": "CUSTOM:backrooms.music.back_to_work",
     "moodSound": "",
     "moodSoundDelay": 6000,
     "spawnParticles": false,

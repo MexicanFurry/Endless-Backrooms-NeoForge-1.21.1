@@ -3,7 +3,8 @@
   "biomes": [
     "backrooms:level_0_the_lobby",
     "backrooms:level_0_the_lobby_1",
-    "backrooms:level_0_red_rooms"
+    "backrooms:level_0_red_rooms",
+    "backrooms:level_0_the_office"
   ],
   "features": "backrooms:level_0_bedrock_layer",
   "step": "top_layer_modification"

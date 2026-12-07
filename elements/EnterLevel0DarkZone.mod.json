@@ -14,7 +14,7 @@
     "rewardRecipes": [],
     "rewardXP": 0,
     "achievementType": "task",
-    "parent": "CUSTOM:FirstNoClip",
+    "parent": "CUSTOM:EnterLevel0",
     "triggerxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"advancement_trigger\" deletable=\"false\" x=\"40\" y=\"80\"><next><block type=\"biome_entered\"><field name=\"biome\">CUSTOM:Level0TheLobby1</field></block><shadow type=\"custom_trigger\"></shadow></next></block></xml>"
   }
 }

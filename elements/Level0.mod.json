@@ -5,7 +5,8 @@
     "biomesInDimension": [
       "CUSTOM:Level0TheLobby",
       "CUSTOM:Level0TheLobby1",
-      "CUSTOM:Level0RedRooms"
+      "CUSTOM:Level0RedRooms",
+      "CUSTOM:Level0TheOffice"
     ],
     "biomesInDimensionCaves": [],
     "worldGenType": "Normal world gen",

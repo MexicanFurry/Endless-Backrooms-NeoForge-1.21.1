@@ -4,7 +4,7 @@ license="MIT License"
 
 [[mods]]
 modId="backrooms"
-version="0.3.1.000"
+version="0.4.0.000"
 displayName="Endless Backrooms"
 displayURL="https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1"
 logoFile="logo.png"
@@ -39,7 +39,19 @@ description="Just a Backrooms mod"
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
+[[dependencies.backrooms]]
+    modId="dimworldborder"
+    type="required"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
 
+[[dependencies.backrooms]]
+    modId="mcwdoors"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
 [[dependencies.backrooms]]
     modId="refurbished_furniture"
     type="optional"

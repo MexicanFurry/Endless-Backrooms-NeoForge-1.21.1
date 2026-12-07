@@ -42,6 +42,14 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> LEVEL_0_RED_CARPET_STAIRS;
 	public static final DeferredBlock<Block> LEVEL_0_RED_CARPET_SLAB;
 	public static final DeferredBlock<Block> LEVEL_0_RED_ROOMS_FLUORESCENT_LAMP;
+	public static final DeferredBlock<Block> VINYL_WOOD_BLOCK;
+	public static final DeferredBlock<Block> VINYL_WOOD_STAIRS;
+	public static final DeferredBlock<Block> VINYL_WOOD_SLAB;
+	public static final DeferredBlock<Block> WHITE_DRYWALL_BLOCK;
+	public static final DeferredBlock<Block> WHITE_DRYWALL_STAIRS;
+	public static final DeferredBlock<Block> WHITE_DRYWALL_SLAB;
+	public static final DeferredBlock<Block> REMOVABLE_CEILING_PANELS;
+	public static final DeferredBlock<Block> LEVEL_0_OFFICE_FLUORESCENT_LAMP;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -72,6 +80,14 @@ public class BackroomsModBlocks {
 		LEVEL_0_RED_CARPET_STAIRS = REGISTRY.register("level_0_red_carpet_stairs", Level0RedCarpetStairsBlock::new);
 		LEVEL_0_RED_CARPET_SLAB = REGISTRY.register("level_0_red_carpet_slab", Level0RedCarpetSlabBlock::new);
 		LEVEL_0_RED_ROOMS_FLUORESCENT_LAMP = REGISTRY.register("level_0_red_rooms_fluorescent_lamp", Level0RedRoomsFluorescentLampBlock::new);
+		VINYL_WOOD_BLOCK = REGISTRY.register("vinyl_wood_block", VinylWoodBlockBlock::new);
+		VINYL_WOOD_STAIRS = REGISTRY.register("vinyl_wood_stairs", VinylWoodStairsBlock::new);
+		VINYL_WOOD_SLAB = REGISTRY.register("vinyl_wood_slab", VinylWoodSlabBlock::new);
+		WHITE_DRYWALL_BLOCK = REGISTRY.register("white_drywall_block", WhiteDrywallBlockBlock::new);
+		WHITE_DRYWALL_STAIRS = REGISTRY.register("white_drywall_stairs", WhiteDrywallStairsBlock::new);
+		WHITE_DRYWALL_SLAB = REGISTRY.register("white_drywall_slab", WhiteDrywallSlabBlock::new);
+		REMOVABLE_CEILING_PANELS = REGISTRY.register("removable_ceiling_panels", RemovableCeilingPanelsBlock::new);
+		LEVEL_0_OFFICE_FLUORESCENT_LAMP = REGISTRY.register("level_0_office_fluorescent_lamp", Level0OfficeFluorescentLampBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

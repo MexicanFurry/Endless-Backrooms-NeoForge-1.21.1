@@ -133,6 +133,7 @@ public class BackroomsModVariables {
 		public boolean isTheManilaRoomPresent = false;
 		public boolean isLevel0Room5Present = false;
 		public boolean areTheRedRoomsExitPresent = false;
+		public boolean Level0CustomWorldSize = false;
 
 		public static WorldVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
 			WorldVariables data = new WorldVariables();
@@ -151,6 +152,7 @@ public class BackroomsModVariables {
 			isTheManilaRoomPresent = nbt.getBoolean("isTheManilaRoomPresent");
 			isLevel0Room5Present = nbt.getBoolean("isLevel0Room5Present");
 			areTheRedRoomsExitPresent = nbt.getBoolean("areTheRedRoomsExitPresent");
+			Level0CustomWorldSize = nbt.getBoolean("Level0CustomWorldSize");
 		}
 
 		@Override
@@ -165,6 +167,7 @@ public class BackroomsModVariables {
 			nbt.putBoolean("isTheManilaRoomPresent", isTheManilaRoomPresent);
 			nbt.putBoolean("isLevel0Room5Present", isLevel0Room5Present);
 			nbt.putBoolean("areTheRedRoomsExitPresent", areTheRedRoomsExitPresent);
+			nbt.putBoolean("Level0CustomWorldSize", Level0CustomWorldSize);
 			return nbt;
 		}
 
@@ -264,7 +267,7 @@ public class BackroomsModVariables {
 		public double NoClip = 20.0;
 		public double Level0PlayerCurrentFloor = 100.0;
 		public double FlashlightEnergy = 100.0;
-		public double FlashlightEnergyTimer = 12000.0;
+		public double FlashlightEnergyTimer = 6000.0;
 
 		@Override
 		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {

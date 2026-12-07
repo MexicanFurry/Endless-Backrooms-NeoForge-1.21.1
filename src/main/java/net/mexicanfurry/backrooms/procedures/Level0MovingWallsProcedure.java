@@ -427,9 +427,9 @@ public class Level0MovingWallsProcedure {
 								}
 								if (world instanceof Level _level) {
 									if (!_level.isClientSide()) {
-										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1);
+										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1);
 									} else {
-										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1, false);
+										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
 							} else if (Math.random() < 0.25) {
@@ -443,9 +443,9 @@ public class Level0MovingWallsProcedure {
 								}
 								if (world instanceof Level _level) {
 									if (!_level.isClientSide()) {
-										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1);
+										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1);
 									} else {
-										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1, false);
+										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
 							} else if (Math.random() < 0.25) {
@@ -459,9 +459,9 @@ public class Level0MovingWallsProcedure {
 								}
 								if (world instanceof Level _level) {
 									if (!_level.isClientSide()) {
-										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1);
+										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1);
 									} else {
-										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:lights_on")), SoundSource.AMBIENT, 1, 1, false);
+										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
 							} else if (Math.random() < 0.25) {
@@ -471,6 +471,13 @@ public class Level0MovingWallsProcedure {
 										template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
 												BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
 												new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+									}
+								}
+								if (world instanceof Level _level) {
+									if (!_level.isClientSide()) {
+										_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_off")), SoundSource.AMBIENT, 1, 1);
+									} else {
+										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_off")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
 							}

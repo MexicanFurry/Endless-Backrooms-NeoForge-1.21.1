@@ -3,7 +3,13 @@
   "temperature": 0.5,
   "downfall": 0,
   "effects": {
-    "ambient_sound": "backrooms:level0_ambient",
+    "ambient_sound": "backrooms:backrooms.ambient.level_0.loop",
+    "music": {
+      "sound": "backrooms:backrooms.music.back_to_work",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": true
+    },
     "foliage_color": 10387789,
     "grass_color": 9470285,
     "sky_color": -16777216,

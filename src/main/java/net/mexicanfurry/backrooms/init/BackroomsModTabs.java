@@ -44,7 +44,14 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_CARPET_BLOCK.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_CARPET_STAIRS.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_CARPET_SLAB.get().asItem());
+				tabData.accept(BackroomsModBlocks.VINYL_WOOD_BLOCK.get().asItem());
+				tabData.accept(BackroomsModBlocks.VINYL_WOOD_STAIRS.get().asItem());
+				tabData.accept(BackroomsModBlocks.VINYL_WOOD_SLAB.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_BLOCK.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_STAIRS.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_SLAB.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_CEILING.get().asItem());
+				tabData.accept(BackroomsModBlocks.REMOVABLE_CEILING_PANELS.get().asItem());
 				tabData.accept(BackroomsModBlocks.FLUORESCENT_LAMP.get().asItem());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ITEMS = REGISTRY.register("backrooms_items",
@@ -59,6 +66,13 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.LEVEL_0_RED_CARPET.get());
 				tabData.accept(BackroomsModItems.NOT_WATER_BOTTLE.get());
 				tabData.accept(BackroomsModItems.NOT_WATER_BUCKET.get());
+				tabData.accept(BackroomsModItems.POWDERED_PLASTER.get());
+				tabData.accept(BackroomsModItems.PLASTER_PASTE.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_MUSIC_DISC.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_MUSIC_DISC_1.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_MANILA_ROOM_MUSIC_DISC.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_RED_ROOMS_MUSIC_DISC.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_THE_OFFICE_MUSIC_DISC.get());
 			}).withTabsBefore(BACKROOMS_BLOCKS.getId()).build());
 
 	@SubscribeEvent

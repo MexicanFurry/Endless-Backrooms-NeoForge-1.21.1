@@ -48,7 +48,7 @@ public class SpawnLevel0Room5Procedure {
 		if (world instanceof ServerLevel _serverworld) {
 			StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room5"));
 			if (template != null) {
-				template.placeInWorld(_serverworld, new BlockPos(216, 98, 433), new BlockPos(216, 98, 433), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+				template.placeInWorld(_serverworld, new BlockPos(216, 228, 433), new BlockPos(216, 228, 433), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 			}
 		}
 	}

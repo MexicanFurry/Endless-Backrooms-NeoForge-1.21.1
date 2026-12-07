@@ -36,7 +36,6 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> LEVEL_0_YELLOW_WET_CARPET_SLAB;
 	public static final DeferredItem<Item> FLUORESCENT_LAMP_SHARD;
 	public static final DeferredItem<Item> FLUORESCENT_LAMP;
-	public static final DeferredItem<Item> LEVEL_0_FLUORESCENT_LAMP;
 	public static final DeferredItem<Item> LEVEL_0_CEILING;
 	public static final DeferredItem<Item> LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE;
 	public static final DeferredItem<Item> WOOD_BOARDS;
@@ -52,7 +51,6 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> LEVEL_0_MANILA_WALLPAPER_ROLL;
 	public static final DeferredItem<Item> LEVEL_0_MANILA_WALLPAPER_BLOCK_1;
 	public static final DeferredItem<Item> LEVEL_0_MANILA_WALLPAPER_BLOCK_2;
-	public static final DeferredItem<Item> LEVEL_0_MANILA_ROOM_FLUORESCENT_LAMP;
 	public static final DeferredItem<Item> LEVEL_0_MANILA_WALLPAPER_ROLL_1;
 	public static final DeferredItem<Item> LEVEL_0_RED_WALLPAPER_BLOCK;
 	public static final DeferredItem<Item> LEVEL_0_RED_CARPET_BLOCK;
@@ -62,7 +60,21 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> LEVEL_0_RED_CARPET_STAIRS;
 	public static final DeferredItem<Item> LEVEL_0_RED_CARPET_SLAB;
 	public static final DeferredItem<Item> LEVEL_0_RED_CARPET;
-	public static final DeferredItem<Item> LEVEL_0_RED_ROOMS_FLUORESCENT_LAMP;
+	public static final DeferredItem<Item> LEVEL_0_MUSIC_DISC;
+	public static final DeferredItem<Item> VINYL_WOOD_BLOCK;
+	public static final DeferredItem<Item> VINYL_WOOD_STAIRS;
+	public static final DeferredItem<Item> VINYL_WOOD_SLAB;
+	public static final DeferredItem<Item> WHITE_DRYWALL_BLOCK;
+	public static final DeferredItem<Item> WHITE_DRYWALL_STAIRS;
+	public static final DeferredItem<Item> WHITE_DRYWALL_SLAB;
+	public static final DeferredItem<Item> REMOVABLE_CEILING_PANELS;
+	public static final DeferredItem<Item> LEVEL_0_OFFICE_FLUORESCENT_LAMP;
+	public static final DeferredItem<Item> LEVEL_0_MUSIC_DISC_1;
+	public static final DeferredItem<Item> POWDERED_PLASTER;
+	public static final DeferredItem<Item> PLASTER_PASTE;
+	public static final DeferredItem<Item> LEVEL_0_MANILA_ROOM_MUSIC_DISC;
+	public static final DeferredItem<Item> LEVEL_0_RED_ROOMS_MUSIC_DISC;
+	public static final DeferredItem<Item> LEVEL_0_THE_OFFICE_MUSIC_DISC;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -77,7 +89,6 @@ public class BackroomsModItems {
 		LEVEL_0_YELLOW_WET_CARPET_SLAB = block(BackroomsModBlocks.LEVEL_0_YELLOW_WET_CARPET_SLAB);
 		FLUORESCENT_LAMP_SHARD = REGISTRY.register("fluorescent_lamp_shard", FluorescentLampShardItem::new);
 		FLUORESCENT_LAMP = block(BackroomsModBlocks.FLUORESCENT_LAMP);
-		LEVEL_0_FLUORESCENT_LAMP = block(BackroomsModBlocks.LEVEL_0_FLUORESCENT_LAMP);
 		LEVEL_0_CEILING = block(BackroomsModBlocks.LEVEL_0_CEILING);
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE = block(BackroomsModBlocks.LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE);
 		WOOD_BOARDS = block(BackroomsModBlocks.WOOD_BOARDS);
@@ -93,7 +104,6 @@ public class BackroomsModItems {
 		LEVEL_0_MANILA_WALLPAPER_ROLL = REGISTRY.register("level_0_manila_wallpaper_roll", Level0ManilaWallpaperRollItem::new);
 		LEVEL_0_MANILA_WALLPAPER_BLOCK_1 = block(BackroomsModBlocks.LEVEL_0_MANILA_WALLPAPER_BLOCK_1);
 		LEVEL_0_MANILA_WALLPAPER_BLOCK_2 = block(BackroomsModBlocks.LEVEL_0_MANILA_WALLPAPER_BLOCK_2);
-		LEVEL_0_MANILA_ROOM_FLUORESCENT_LAMP = block(BackroomsModBlocks.LEVEL_0_MANILA_ROOM_FLUORESCENT_LAMP);
 		LEVEL_0_MANILA_WALLPAPER_ROLL_1 = REGISTRY.register("level_0_manila_wallpaper_roll_1", Level0ManilaWallpaperRoll1Item::new);
 		LEVEL_0_RED_WALLPAPER_BLOCK = block(BackroomsModBlocks.LEVEL_0_RED_WALLPAPER_BLOCK);
 		LEVEL_0_RED_CARPET_BLOCK = block(BackroomsModBlocks.LEVEL_0_RED_CARPET_BLOCK);
@@ -103,7 +113,21 @@ public class BackroomsModItems {
 		LEVEL_0_RED_CARPET_STAIRS = block(BackroomsModBlocks.LEVEL_0_RED_CARPET_STAIRS);
 		LEVEL_0_RED_CARPET_SLAB = block(BackroomsModBlocks.LEVEL_0_RED_CARPET_SLAB);
 		LEVEL_0_RED_CARPET = REGISTRY.register("level_0_red_carpet", Level0RedCarpetItem::new);
-		LEVEL_0_RED_ROOMS_FLUORESCENT_LAMP = block(BackroomsModBlocks.LEVEL_0_RED_ROOMS_FLUORESCENT_LAMP);
+		LEVEL_0_MUSIC_DISC = REGISTRY.register("level_0_music_disc", Level0MusicDiscItem::new);
+		VINYL_WOOD_BLOCK = block(BackroomsModBlocks.VINYL_WOOD_BLOCK);
+		VINYL_WOOD_STAIRS = block(BackroomsModBlocks.VINYL_WOOD_STAIRS);
+		VINYL_WOOD_SLAB = block(BackroomsModBlocks.VINYL_WOOD_SLAB);
+		WHITE_DRYWALL_BLOCK = block(BackroomsModBlocks.WHITE_DRYWALL_BLOCK);
+		WHITE_DRYWALL_STAIRS = block(BackroomsModBlocks.WHITE_DRYWALL_STAIRS);
+		WHITE_DRYWALL_SLAB = block(BackroomsModBlocks.WHITE_DRYWALL_SLAB);
+		REMOVABLE_CEILING_PANELS = block(BackroomsModBlocks.REMOVABLE_CEILING_PANELS);
+		LEVEL_0_OFFICE_FLUORESCENT_LAMP = block(BackroomsModBlocks.LEVEL_0_OFFICE_FLUORESCENT_LAMP);
+		LEVEL_0_MUSIC_DISC_1 = REGISTRY.register("level_0_music_disc_1", Level0MusicDisc1Item::new);
+		POWDERED_PLASTER = REGISTRY.register("powdered_plaster", PowderedPlasterItem::new);
+		PLASTER_PASTE = REGISTRY.register("plaster_paste", PlasterPasteItem::new);
+		LEVEL_0_MANILA_ROOM_MUSIC_DISC = REGISTRY.register("level_0_manila_room_music_disc", Level0ManilaRoomMusicDiscItem::new);
+		LEVEL_0_RED_ROOMS_MUSIC_DISC = REGISTRY.register("level_0_red_rooms_music_disc", Level0RedRoomsMusicDiscItem::new);
+		LEVEL_0_THE_OFFICE_MUSIC_DISC = REGISTRY.register("level_0_the_office_music_disc", Level0TheOfficeMusicDiscItem::new);
 	}
 
 	// Start of user code block custom items

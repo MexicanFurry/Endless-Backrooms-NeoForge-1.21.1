@@ -1,3 +1,40 @@
+# 0.4.0.000
+
+## ❇️ Added
+- New Level 0 room: The Office.
+  - Drywall block pack.
+    - White Drywall Block.
+    - White Drywall Stairs.
+    - White Drywall Slab.
+  - Powdered Plaster Item.
+  - Plaster Paste: Right-click on a brick block to cover it with plaster.
+  - Vinyl Wood block pack.
+    - Vinyl Wood Block.
+    - Vinyl Wood Stairs.
+    - Vinyl Wood Slab.
+- ¡Music!
+  - Ambient Music:
+    - Mexican Furry – Back to Work.
+    - Mexican Furry – Lost and Alone.
+    - Mexican Furry – 75.
+    - Mexican Furry – Work Environment.
+  - Music Discs:
+    - Mexican Furry – Yellow.
+    - Mexican Furry – Blackout.
+    - Mexican Furry – Meeting Point
+    - Mexican Furry – Help, I'm lost and red.
+    - Mexican Furry – The Present Is Here.
+
+_So far, there's no way to get music discs in Survival mode._
+## 🔄️ Changed
+- Now, when you enter Level 0, you may spawn on a random floor.
+- New name registration for sound effects.
+## ⭕ Deprecated
+## ❌ Removed
+## 🛠️ Fixed
+
+***
+
 # 0.3.1.000
 
 ## ❇️ Added

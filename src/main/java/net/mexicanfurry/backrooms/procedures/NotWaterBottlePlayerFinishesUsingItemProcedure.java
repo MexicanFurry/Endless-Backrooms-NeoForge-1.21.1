@@ -16,19 +16,19 @@ import net.mexicanfurry.backrooms.init.BackroomsModMobEffects;
 import net.mexicanfurry.backrooms.BackroomsMod;
 
 public class NotWaterBottlePlayerFinishesUsingItemProcedure {
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
 		BackroomsMod.queueServerWork(60, () -> {
-			if (world instanceof Level _level) {
-				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:stomach_discomfort")), SoundSource.PLAYERS, 1, 1);
-				} else {
-					_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:stomach_discomfort")), SoundSource.PLAYERS, 1, 1, false);
-				}
-			}
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(BackroomsModMobEffects.STOMACH_DISCOMFORT, Mth.nextInt(RandomSource.create(), 1, 15) * 20 * 60, 0, true, false));
+			if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.entity.player.stomach")), SoundSource.PLAYERS, 1, 1);
+				} else {
+					_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.entity.player.stomach")), SoundSource.PLAYERS, 1, 1, false);
+				}
+			}
 		});
 	}
 }

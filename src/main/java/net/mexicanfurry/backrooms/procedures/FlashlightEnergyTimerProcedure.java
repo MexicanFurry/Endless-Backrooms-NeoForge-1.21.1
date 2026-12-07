@@ -35,7 +35,7 @@ public class FlashlightEnergyTimerProcedure {
 			if (entity.getData(BackroomsModVariables.PLAYER_VARIABLES).FlashlightEnergyTimer == 0) {
 				{
 					BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-					_vars.FlashlightEnergyTimer = 12000;
+					_vars.FlashlightEnergyTimer = 6000;
 					_vars.FlashlightEnergy = entity.getData(BackroomsModVariables.PLAYER_VARIABLES).FlashlightEnergy - 1;
 					_vars.markSyncDirty();
 				}

@@ -16,7 +16,7 @@
     },
     "ambientSound": "",
     "additionsSound": "",
-    "music": "",
+    "music": "CUSTOM:backrooms.music.lost_and_alone",
     "moodSound": "",
     "moodSoundDelay": 6000,
     "spawnParticles": false,

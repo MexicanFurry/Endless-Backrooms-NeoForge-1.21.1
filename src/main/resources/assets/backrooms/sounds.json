@@ -1,6 +1,6 @@
 {
-  "level0_ambient": {
-    "subtitle": "subtitles.level0_ambient",
+  "backrooms.ambient.level_0.loop": {
+    "subtitle": "subtitles.backrooms.ambient.level_0.loop",
     "sounds": [
       {
         "name": "backrooms:level_0_ambient",
@@ -8,23 +8,26 @@
       }
     ]
   },
-  "glitch": {
+  "backrooms.neutral.glitch": {
+    "subtitle": "subtitles.backrooms.neutral.glitch",
     "sounds": [
       {
-        "name": "backrooms:glitch_sound",
+        "name": "backrooms:glitch",
         "stream": false
       }
     ]
   },
-  "stomach_discomfort": {
+  "backrooms.entity.player.stomach": {
+    "subtitle": "subtitles.backrooms.entity.player.stomach",
     "sounds": [
       {
-        "name": "backrooms:stomach_discomfort_sound",
+        "name": "backrooms:stomach",
         "stream": false
       }
     ]
   },
-  "flashlight_click": {
+  "backrooms.entity.player.flashlight_click": {
+    "subtitle": "subtitles.backrooms.entity.player.flashlight_click",
     "sounds": [
       {
         "name": "backrooms:flashlight_click",
@@ -32,8 +35,8 @@
       }
     ]
   },
-  "lights_on": {
-    "subtitle": "subtitles.lights_on",
+  "backrooms.ambient.industrial_lights_on": {
+    "subtitle": "subtitles.backrooms.ambient.industrial_lights_on",
     "sounds": [
       {
         "name": "backrooms:lights_on",
@@ -41,8 +44,26 @@
       }
     ]
   },
-  "light_on": {
-    "subtitle": "subtitles.light_on",
+  "backrooms.ambient.industrial_lights_off": {
+    "subtitle": "subtitles.backrooms.ambient.industrial_lights_off",
+    "sounds": [
+      {
+        "name": "backrooms:lights_off",
+        "stream": false
+      }
+    ]
+  },
+  "backrooms.block.florescent_lamp.off": {
+    "subtitle": "subtitles.backrooms.block.florescent_lamp.off",
+    "sounds": [
+      {
+        "name": "backrooms:light_off",
+        "stream": false
+      }
+    ]
+  },
+  "backrooms.block.florescent_lamp.on": {
+    "subtitle": "subtitles.backrooms.block.florescent_lamp.on",
     "sounds": [
       {
         "name": "backrooms:light_on",
@@ -50,12 +71,102 @@
       }
     ]
   },
-  "light_off": {
-    "subtitle": "subtitles.light_off",
+  "backrooms.record.yellow": {
+    "subtitle": "subtitles.backrooms.record.yellow",
     "sounds": [
       {
-        "name": "backrooms:light_off",
+        "name": "backrooms:yellow",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.ambient.level_0.room.the_office.loop": {
+    "subtitle": "subtitles.backrooms.ambient.level_0.room.the_office.loop",
+    "sounds": [
+      {
+        "name": "backrooms:level_0_office_ambience",
         "stream": false
+      }
+    ]
+  },
+  "backrooms.music.back_to_work": {
+    "subtitle": "subtitles.backrooms.music.back_to_work",
+    "sounds": [
+      {
+        "name": "backrooms:back_to_work",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.record.blackout": {
+    "subtitle": "subtitles.backrooms.record.blackout",
+    "sounds": [
+      {
+        "name": "backrooms:blackout",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.music.lost_and_alone": {
+    "subtitle": "subtitles.backrooms.music.lost_and_alone",
+    "sounds": [
+      {
+        "name": "backrooms:lost_and_alone",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.record.meeting_point": {
+    "subtitle": "subtitles.backrooms.record.meeting_point",
+    "sounds": [
+      {
+        "name": "backrooms:meeting_point",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.record.help_im_lost_and_red": {
+    "subtitle": "subtitles.backrooms.record.help_im_lost_and_red",
+    "sounds": [
+      {
+        "name": "backrooms:help_im_lost_and_red",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.ambient.level_0.room.red_rooms.loop": {
+    "subtitle": "subtitles.backrooms.ambient.level_0.room.red_rooms.loop",
+    "sounds": [
+      {
+        "name": "backrooms:level_0_red_rooms_ambience",
+        "stream": false
+      }
+    ]
+  },
+  "backrooms.music.75": {
+    "subtitle": "subtitles.backrooms.music.75",
+    "sounds": [
+      {
+        "name": "backrooms:75",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.record.the_present_is_here": {
+    "subtitle": "subtitles.backrooms.record.the_present_is_here",
+    "sounds": [
+      {
+        "name": "backrooms:the_present_is_here",
+        "stream": true
+      }
+    ]
+  },
+  "backrooms.music.work_environment": {
+    "subtitle": "subtitles.backrooms.music.work_environment",
+    "sounds": [
+      {
+        "name": "backrooms:work_environment",
+        "stream": true
       }
     ]
   }

@@ -14,72 +14,7 @@
     "enablePitch": false,
     "emissiveRendering": true,
     "displayFluidOverlay": false,
-    "states": [
-      {
-        "texture": "fluorescent_lamp_off",
-        "textureTop": "",
-        "textureLeft": "",
-        "textureFront": "",
-        "textureRight": "",
-        "textureBack": "",
-        "renderType": 11,
-        "customModelName": "Single texture",
-        "particleTexture": "",
-        "hasCustomBoundingBox": false,
-        "boundingBoxes": [
-          {
-            "mx": 0.0,
-            "my": 0.0,
-            "mz": 0.0,
-            "Mx": 16.0,
-            "My": 16.0,
-            "Mz": 16.0,
-            "subtract": false
-          }
-        ],
-        "stateMap": [
-          {
-            "property": {
-              "name": "CUSTOM:light_event",
-              "type": "logic"
-            },
-            "value": false
-          }
-        ]
-      },
-      {
-        "texture": "light_yellow_texture",
-        "textureTop": "",
-        "textureLeft": "",
-        "textureFront": "",
-        "textureRight": "",
-        "textureBack": "",
-        "renderType": 11,
-        "customModelName": "Single texture",
-        "particleTexture": "",
-        "hasCustomBoundingBox": false,
-        "boundingBoxes": [
-          {
-            "mx": 0.0,
-            "my": 0.0,
-            "mz": 0.0,
-            "Mx": 16.0,
-            "My": 16.0,
-            "Mz": 16.0,
-            "subtract": false
-          }
-        ],
-        "stateMap": [
-          {
-            "property": {
-              "name": "CUSTOM:light_event",
-              "type": "logic"
-            },
-            "value": true
-          }
-        ]
-      }
-    ],
+    "states": [],
     "animations": [],
     "itemTexture": "",
     "particleTexture": "",
@@ -102,13 +37,7 @@
         "subtract": false
       }
     ],
-    "customProperties": [
-      {
-        "name": "CUSTOM:light_event",
-        "type": "logic",
-        "value": true
-      }
-    ],
+    "customProperties": [],
     "name": "Fluorescent Lamp",
     "specialInformation": {
       "fixedValue": []
@@ -117,7 +46,7 @@
     "resistance": 0.3,
     "hasGravity": false,
     "isWaterloggable": false,
-    "hasBlockItem": true,
+    "hasBlockItem": false,
     "maxStackSize": 64,
     "rarity": "COMMON",
     "immuneToFire": false,

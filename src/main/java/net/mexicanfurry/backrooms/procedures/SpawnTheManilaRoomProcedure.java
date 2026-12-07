@@ -48,7 +48,7 @@ public class SpawnTheManilaRoomProcedure {
 		if (world instanceof ServerLevel _serverworld) {
 			StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_themanilaroom"));
 			if (template != null) {
-				template.placeInWorld(_serverworld, new BlockPos(50, 98, 50), new BlockPos(50, 98, 50), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+				template.placeInWorld(_serverworld, new BlockPos(50, -2, 50), new BlockPos(50, -2, 50), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 			}
 		}
 	}
