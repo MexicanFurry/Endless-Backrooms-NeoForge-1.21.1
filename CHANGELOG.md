@@ -1,3 +1,14 @@
+# 0.4.1.000
+
+## ❇️ Added
+## 🔄️ Changed
+## ⭕ Deprecated
+## ❌ Removed
+## 🛠️ Fixed
+- Fixed an issue with the movement of rooms and walls to prevent them from appearing in the new locations of the Manila Room and at the Level 0 exit.
+
+***
+
 # 0.4.0.000
 
 ## ❇️ Added
