@@ -7,17 +7,15 @@
 - Level 0 Event: Blackout
 - The Manila Room
 - The Red Rooms
-
-## 🔨 In Development
 - The Torment
 
+## 🔨 In Development
+
 ## 📅 Planned
+- Uses for items obtained from Level 0
+- Sublevels
 
 ## 💭 Future Ideas
-- The Dullness
-- Sublevels
-- Uses for items obtained from Level 0
 
 ## ❌ Discarded
 - Megarooms for Level 0
-
