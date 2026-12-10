@@ -53,6 +53,7 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.LEVEL_0_CEILING.get().asItem());
 				tabData.accept(BackroomsModBlocks.REMOVABLE_CEILING_PANELS.get().asItem());
 				tabData.accept(BackroomsModBlocks.FLUORESCENT_LAMP.get().asItem());
+				tabData.accept(BackroomsModBlocks.THE_TORMENT_STATUE.get().asItem());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ITEMS = REGISTRY.register("backrooms_items",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.backrooms.backrooms_items")).icon(() -> new ItemStack(BackroomsModItems.LEVEL_0_YELLOW_WALLPAPER_ROLL.get())).displayItems((parameters, tabData) -> {
@@ -68,11 +69,13 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.NOT_WATER_BUCKET.get());
 				tabData.accept(BackroomsModItems.POWDERED_PLASTER.get());
 				tabData.accept(BackroomsModItems.PLASTER_PASTE.get());
+				tabData.accept(BackroomsModItems.CROSS_NECKLACE.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_MUSIC_DISC.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_MUSIC_DISC_1.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_MANILA_ROOM_MUSIC_DISC.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_RED_ROOMS_MUSIC_DISC.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_THE_OFFICE_MUSIC_DISC.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_THE_TORMENT_MUSIC_DISC.get());
 			}).withTabsBefore(BACKROOMS_BLOCKS.getId()).build());
 
 	@SubscribeEvent

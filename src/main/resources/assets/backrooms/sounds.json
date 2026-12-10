@@ -169,5 +169,14 @@
         "stream": true
       }
     ]
+  },
+  "backrooms.record.eternal_sorrow": {
+    "subtitle": "subtitles.backrooms.record.eternal_sorrow",
+    "sounds": [
+      {
+        "name": "backrooms:eternal_sorrow",
+        "stream": true
+      }
+    ]
   }
 }

@@ -50,6 +50,7 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> WHITE_DRYWALL_SLAB;
 	public static final DeferredBlock<Block> REMOVABLE_CEILING_PANELS;
 	public static final DeferredBlock<Block> LEVEL_0_OFFICE_FLUORESCENT_LAMP;
+	public static final DeferredBlock<Block> THE_TORMENT_STATUE;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -88,6 +89,7 @@ public class BackroomsModBlocks {
 		WHITE_DRYWALL_SLAB = REGISTRY.register("white_drywall_slab", WhiteDrywallSlabBlock::new);
 		REMOVABLE_CEILING_PANELS = REGISTRY.register("removable_ceiling_panels", RemovableCeilingPanelsBlock::new);
 		LEVEL_0_OFFICE_FLUORESCENT_LAMP = REGISTRY.register("level_0_office_fluorescent_lamp", Level0OfficeFluorescentLampBlock::new);
+		THE_TORMENT_STATUE = REGISTRY.register("the_torment_statue", TheTormentStatueBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

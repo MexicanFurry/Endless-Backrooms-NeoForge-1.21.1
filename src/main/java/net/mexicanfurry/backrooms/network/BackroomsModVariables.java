@@ -134,6 +134,7 @@ public class BackroomsModVariables {
 		public boolean isLevel0Room5Present = false;
 		public boolean areTheRedRoomsExitPresent = false;
 		public boolean Level0CustomWorldSize = false;
+		public boolean isTheTormentRoomPresent = false;
 
 		public static WorldVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
 			WorldVariables data = new WorldVariables();
@@ -153,6 +154,7 @@ public class BackroomsModVariables {
 			isLevel0Room5Present = nbt.getBoolean("isLevel0Room5Present");
 			areTheRedRoomsExitPresent = nbt.getBoolean("areTheRedRoomsExitPresent");
 			Level0CustomWorldSize = nbt.getBoolean("Level0CustomWorldSize");
+			isTheTormentRoomPresent = nbt.getBoolean("isTheTormentRoomPresent");
 		}
 
 		@Override
@@ -168,6 +170,7 @@ public class BackroomsModVariables {
 			nbt.putBoolean("isLevel0Room5Present", isLevel0Room5Present);
 			nbt.putBoolean("areTheRedRoomsExitPresent", areTheRedRoomsExitPresent);
 			nbt.putBoolean("Level0CustomWorldSize", Level0CustomWorldSize);
+			nbt.putBoolean("isTheTormentRoomPresent", isTheTormentRoomPresent);
 			return nbt;
 		}
 

@@ -49,6 +49,9 @@ public class BackroomsMod {
 		// End of user code block mod constructor
 		NeoForge.EVENT_BUS.register(this);
 		modEventBus.addListener(this::registerNetworking);
+		if (ModList.get().isLoaded("curios")) {
+			modEventBus.addListener(BackroomsModCuriosCompat::registerCapabilities);
+		}
 		BackroomsModSounds.REGISTRY.register(modEventBus);
 		BackroomsModBlocks.REGISTRY.register(modEventBus);
 		BackroomsModBlockEntities.REGISTRY.register(modEventBus);

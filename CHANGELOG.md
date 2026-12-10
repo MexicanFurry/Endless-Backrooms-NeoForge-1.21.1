@@ -1,3 +1,20 @@
+# 0.5.0.000
+
+## ❇️ Added
+- The Torment Room:
+  - The Statue of Torment—if you touch it, you can't walk away from it.
+    - Eternal Torment effect: An effect that lasts indefinitely and prevents you from moving more than 25 blocks away from the statue.
+  - Cross Necklace item: To counteract the effect of Eternal Torment.
+  - A new structure! A giant cross hides something useful.
+- New music disc: Mexican Furry – Eternal Sorrow.
+## 🔄️ Changed
+- The music discs were retextured.
+## ⭕ Deprecated
+## ❌ Removed
+## 🛠️ Fixed
+
+***
+
 # 0.4.1.000
 
 ## ❇️ Added

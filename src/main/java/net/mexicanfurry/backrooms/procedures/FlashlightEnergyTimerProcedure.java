@@ -43,9 +43,9 @@ public class FlashlightEnergyTimerProcedure {
 					if (entity instanceof Player _player && !_player.level().isClientSide())
 						_player.displayClientMessage(Component.literal("Battery: 0%"), true);
 					if (entity instanceof LivingEntity _entity) {
-						ItemStack _setstack3 = new ItemStack(BackroomsModItems.FLASHLIGHT_OFF.get()).copy();
-						_setstack3.setCount(1);
-						_entity.setItemInHand(InteractionHand.MAIN_HAND, _setstack3);
+						ItemStack _setstack4 = new ItemStack(BackroomsModItems.FLASHLIGHT_OFF.get()).copy();
+						_setstack4.setCount(1);
+						_entity.setItemInHand(InteractionHand.MAIN_HAND, _setstack4);
 						if (_entity instanceof Player _player)
 							_player.getInventory().setChanged();
 					}

@@ -7709,29 +7709,6 @@
       "path": "~/Backrooms/Levels/Level 0"
     },
     {
-      "name": "HandsInTheDarkEffectStartedapplied",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "hands_in_the_dark_effect_startedapplied",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/procedures/HandsInTheDarkEffectStartedappliedProcedure.java"
-        ]
-      },
-      "path": "~/Backrooms/Levels/Level 0"
-    },
-    {
       "name": "Level0Events",
       "type": "procedure",
       "compiles": true,
@@ -21621,6 +21598,178 @@
         ]
       },
       "path": "~/Backrooms/Levels/Level 0/Rooms/The Office"
+    },
+    {
+      "name": "HandsInTheDarkOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hands_in_the_dark_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/HandsInTheDarkOnEffectActiveTickProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0"
+    },
+    {
+      "name": "TheTormentStatue",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "the_torment_statue",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/block/entity/TheTormentStatueBlockEntity.java",
+          "src/main/resources/data/backrooms/loot_table/blocks/the_torment_statue.json",
+          "src/main/resources/assets/backrooms/blockstates/the_torment_statue.json",
+          "src/main/resources/assets/backrooms/models/block/the_torment_statue.json",
+          "src/main/resources/assets/backrooms/models/item/the_torment_statue.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/TheTormentStatueBlock.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "SpawnTheTormentRoom",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "spawn_the_torment_room",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/SpawnTheTormentRoomProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "EternalTormentActivation",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "eternal_torment_activation",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/EternalTormentActivationProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "EternalTormentRemove",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "eternal_torment_remove",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/EternalTormentRemoveProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "CrossNecklace",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cross_necklace",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/cross_necklace.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/CrossNecklaceItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "CrossNecklaceCurios",
+      "type": "curiosbauble",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cross_necklace_curios",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "CrossNecklaceCuriosWhileBaubleIsEquippedTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "cross_necklace_curios_while_bauble_is_equipped_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/CrossNecklaceCuriosWhileBaubleIsEquippedTickProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "Level0TheTormentMusicDisc",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "level_0_the_torment_music_disc",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/jukebox_song/level_0_the_torment_music_disc.json",
+          "src/main/resources/assets/backrooms/models/item/level_0_the_torment_music_disc.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/Level0TheTormentMusicDiscItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "TheTormentCross",
+      "type": "structure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "the_torment_cross",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/worldgen/structure/the_torment_cross.json",
+          "src/main/resources/data/backrooms/worldgen/structure_set/the_torment_cross.json",
+          "src/main/resources/data/backrooms/worldgen/template_pool/the_torment_cross.json"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
     }
   ],
   "variable_elements": [
@@ -21716,6 +21865,12 @@
     },
     {
       "name": "Level0CustomWorldSize",
+      "type": "logic",
+      "scope": "world",
+      "value": "false"
+    },
+    {
+      "name": "isTheTormentRoomPresent",
       "type": "logic",
       "scope": "world",
       "value": "false"
@@ -21873,6 +22028,14 @@
       ],
       "category": "music",
       "subtitle": "By: Mexican Furry"
+    },
+    {
+      "name": "backrooms.record.eternal_sorrow",
+      "files": [
+        "eternal_sorrow"
+      ],
+      "category": "record",
+      "subtitle": "By: Mexican Furry"
     }
   ],
   "tag_elements": {
@@ -21888,10 +22051,8 @@
     ],
     "BLOCKS:minecraft:mineable/axe": [
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
-      "~VinylWoodBlock@CUSTOM:VinylWoodBlock",
-      "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
-      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
+      "~VinylWoodBlock@CUSTOM:VinylWoodBlock",
       "~Level0RedCarpetSlab@CUSTOM:Level0RedCarpetSlab",
       "~Level0RedCarpetStairs@CUSTOM:Level0RedCarpetStairs",
       "~Level0RedWallpaperSlab@CUSTOM:Level0RedWallpaperSlab",
@@ -21905,8 +22066,10 @@
       "~Level0ManilaWallpaperBlock@CUSTOM:Level0ManilaWallpaperBlock",
       "~WoodBoards@CUSTOM:WoodBoards",
       "~Level0YellowWallpaperBlockBase@CUSTOM:Level0YellowWallpaperBlockBase",
+      "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
       "~Level0YellowWetCarpetStairs@CUSTOM:Level0YellowWetCarpetStairs",
       "~Level0YellowWallpaperSlab@CUSTOM:Level0YellowWallpaperSlab",
+      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
       "~WoodenSlab@CUSTOM:WoodenSlab",
       "~WoodenStairs@CUSTOM:WoodenStairs",
       "~WoodenBlock@CUSTOM:WoodenBlock",
@@ -21915,38 +22078,39 @@
     ],
     "BLOCKS:minecraft:stairs": [
       "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs",
-      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
       "~Level0RedCarpetStairs@CUSTOM:Level0RedCarpetStairs",
       "~Level0RedWallpaperStairs@CUSTOM:Level0RedWallpaperStairs",
       "~Level0ManilaWallpaperStairs@CUSTOM:Level0ManilaWallpaperStairs",
       "~Level0YellowWetCarpetStairs@CUSTOM:Level0YellowWetCarpetStairs",
+      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
       "~WoodenStairs@CUSTOM:WoodenStairs"
     ],
     "BLOCKS:minecraft:slabs": [
       "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
-      "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
       "~Level0RedCarpetSlab@CUSTOM:Level0RedCarpetSlab",
       "~Level0RedWallpaperSlab@CUSTOM:Level0RedWallpaperSlab",
       "~Level0ManilaWallpaperSlab@CUSTOM:Level0ManilaWallpaperSlab",
+      "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
       "~Level0YellowWallpaperSlab@CUSTOM:Level0YellowWallpaperSlab",
       "~WoodenSlab@CUSTOM:WoodenSlab"
     ],
     "BLOCKS:minecraft:replaceable": [
       "~NotWater@CUSTOM:NotWater"
     ],
-    "BLOCKS:minecraft:mineable/pickaxe": [
-      "~WhiteDrywallBlock@CUSTOM:WhiteDrywallBlock",
-      "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
-      "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs"
-    ],
     "ITEMS:minecraft:music_discs": [
+      "~Level0TheTormentMusicDisc@CUSTOM:Level0TheTormentMusicDisc",
       "~Level0TheOfficeMusicDisc@CUSTOM:Level0TheOfficeMusicDisc",
       "~Level0RedRoomsMusicDisc@CUSTOM:Level0RedRoomsMusicDisc",
-      "~Level0ManilaRoomMusicDisc@CUSTOM:Level0ManilaRoomMusicDisc",
       "~Level0MusicDisc1@CUSTOM:Level0MusicDisc1",
-      "~Level0MusicDisc@CUSTOM:Level0MusicDisc"
+      "~Level0MusicDisc@CUSTOM:Level0MusicDisc",
+      "~Level0ManilaRoomMusicDisc@CUSTOM:Level0ManilaRoomMusicDisc"
+    ],
+    "BLOCKS:minecraft:mineable/pickaxe": [
+      "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
+      "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs",
+      "~WhiteDrywallBlock@CUSTOM:WhiteDrywallBlock"
     ],
     "BLOCKS:minecraft:overworld_carver_replaceables": [
       "~Level0@Blocks.AIR",
@@ -21985,7 +22149,8 @@
       "WhiteDrywallSlab",
       "Level0Ceiling",
       "RemovableCeilingPanels",
-      "FluorescentLamp"
+      "FluorescentLamp",
+      "TheTormentStatue"
     ],
     "CUSTOM:BackroomsItems": [
       "WoodBoards",
@@ -22000,11 +22165,13 @@
       "NotWater",
       "PowderedPlaster",
       "PlasterPaste",
+      "CrossNecklace",
       "Level0MusicDisc",
       "Level0MusicDisc1",
       "Level0ManilaRoomMusicDisc",
       "Level0RedRoomsMusicDisc",
-      "Level0TheOfficeMusicDisc"
+      "Level0TheOfficeMusicDisc",
+      "Level0TheTormentMusicDisc"
     ],
     "TRANSPORTATION": [
       "WoodBoards",
@@ -22172,11 +22339,21 @@
       "item.backrooms.level_0_the_office_music_disc": "Music Disc",
       "item.backrooms.level_0_the_office_music_disc.desc": "Mexican Furry – The Present Is Here",
       "subtitles.backrooms.record.the_present_is_here": "By: Mexican Furry",
-      "subtitles.backrooms.music.work_environment": "By: Mexican Furry"
+      "subtitles.backrooms.music.work_environment": "By: Mexican Furry",
+      "block.backrooms.the_torment_statue": "The Torment Statue",
+      "item.backrooms.cross_necklace": "Cross Necklace",
+      "item.backrooms.cross_necklace.description_0": "Wearing this necklace can prevent the Eternal Torment effect from occurring when you touch the statue.",
+      "item.backrooms.level_0_the_torment_music_disc": "Music Disc",
+      "item.backrooms.level_0_the_torment_music_disc.desc": "Mexican Furry – Eternal Sorrow",
+      "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry"
     }
   },
   "metadata": {
     "files": [
+      "src/main/resources/data/curios/tags/item/necklace.json",
+      "src/main/resources/data/backrooms/curios/entities/slots.json",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModCuriosCompat.java",
+      "src/main/resources/data/backrooms/curios/slots/necklace.json",
       "src/main/java/net/mexicanfurry/backrooms/world/features/StructureFeature.java",
       "src/main/java/net/mexicanfurry/backrooms/world/features/configurations/StructureFeatureConfiguration.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluids.java",
@@ -22263,10 +22440,6 @@
                         "children": []
                       },
                       {
-                        "name": "The Dullness",
-                        "children": []
-                      },
-                      {
                         "name": "The Office",
                         "children": [
                           {
@@ -22305,7 +22478,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.4.1.000",
+    "version": "0.5.0.000",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
@@ -22314,7 +22487,8 @@
     "modPicture": "backrooms_icon",
     "requiredMods": [
       "immersive_portals_core",
-      "dimworldborder"
+      "dimworldborder",
+      "curios"
     ],
     "dependencies": [
       "mcwdoors",
@@ -22322,6 +22496,7 @@
     ],
     "dependants": [],
     "mcreatorDependencies": [
+      "curios_api",
       "jei"
     ],
     "currentGenerator": "neoforge-1.21.1",

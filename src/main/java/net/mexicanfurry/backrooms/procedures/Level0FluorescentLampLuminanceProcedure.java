@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class Level0FluorescentLampLuminanceProcedure {
 	public static double execute(BlockState blockstate) {
 		double LightLevel = 0;
-		if ((getPropertyByName(blockstate, "light_event") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1)) == true) {
+		if ((getPropertyByName(blockstate, "light_event") instanceof BooleanProperty _getbp2 && blockstate.getValue(_getbp2)) == true) {
 			LightLevel = 15;
 		} else {
 			LightLevel = 0;

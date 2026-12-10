@@ -75,6 +75,9 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> LEVEL_0_MANILA_ROOM_MUSIC_DISC;
 	public static final DeferredItem<Item> LEVEL_0_RED_ROOMS_MUSIC_DISC;
 	public static final DeferredItem<Item> LEVEL_0_THE_OFFICE_MUSIC_DISC;
+	public static final DeferredItem<Item> THE_TORMENT_STATUE;
+	public static final DeferredItem<Item> CROSS_NECKLACE;
+	public static final DeferredItem<Item> LEVEL_0_THE_TORMENT_MUSIC_DISC;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -128,6 +131,9 @@ public class BackroomsModItems {
 		LEVEL_0_MANILA_ROOM_MUSIC_DISC = REGISTRY.register("level_0_manila_room_music_disc", Level0ManilaRoomMusicDiscItem::new);
 		LEVEL_0_RED_ROOMS_MUSIC_DISC = REGISTRY.register("level_0_red_rooms_music_disc", Level0RedRoomsMusicDiscItem::new);
 		LEVEL_0_THE_OFFICE_MUSIC_DISC = REGISTRY.register("level_0_the_office_music_disc", Level0TheOfficeMusicDiscItem::new);
+		THE_TORMENT_STATUE = block(BackroomsModBlocks.THE_TORMENT_STATUE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+		CROSS_NECKLACE = REGISTRY.register("cross_necklace", CrossNecklaceItem::new);
+		LEVEL_0_THE_TORMENT_MUSIC_DISC = REGISTRY.register("level_0_the_torment_music_disc", Level0TheTormentMusicDiscItem::new);
 	}
 
 	// Start of user code block custom items

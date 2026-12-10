@@ -153,5 +153,11 @@
   "item.backrooms.level_0_the_office_music_disc": "Music Disc",
   "item.backrooms.level_0_the_office_music_disc.desc": "Mexican Furry – The Present Is Here",
   "subtitles.backrooms.record.the_present_is_here": "By: Mexican Furry",
-  "subtitles.backrooms.music.work_environment": "By: Mexican Furry"
+  "subtitles.backrooms.music.work_environment": "By: Mexican Furry",
+  "block.backrooms.the_torment_statue": "The Torment Statue",
+  "item.backrooms.cross_necklace": "Cross Necklace",
+  "item.backrooms.cross_necklace.description_0": "Wearing this necklace can prevent the Eternal Torment effect from occurring when you touch the statue.",
+  "item.backrooms.level_0_the_torment_music_disc": "Music Disc",
+  "item.backrooms.level_0_the_torment_music_disc.desc": "Mexican Furry – Eternal Sorrow",
+  "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry"
 }
