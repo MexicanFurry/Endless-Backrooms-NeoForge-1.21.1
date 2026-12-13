@@ -9,6 +9,8 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.CreativeModeTab;
@@ -77,6 +79,27 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.LEVEL_0_THE_OFFICE_MUSIC_DISC.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_THE_TORMENT_MUSIC_DISC.get());
 			}).withTabsBefore(BACKROOMS_BLOCKS.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ALL_ARCHIVES = REGISTRY.register("backrooms_all_archives",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.backrooms.backrooms_all_archives")).icon(() -> new ItemStack(Blocks.CHISELED_BOOKSHELF)).displayItems((parameters, tabData) -> {
+				tabData.accept(BackroomsModItems.MEG_LEVEL_0_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_MANILA_ROOM_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_RED_ROOMS_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_THE_TORMENT_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_OFFICE_BOOK.get());
+				tabData.accept(BackroomsModItems.IMBH_BASIC_SURVIVAL_GUIDE.get());
+			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ALL_ORIGINALS = REGISTRY.register("backrooms_all_originals",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.backrooms.backrooms_all_originals")).icon(() -> new ItemStack(Items.BOOK)).displayItems((parameters, tabData) -> {
+				tabData.accept(BackroomsModItems.MEG_LEVEL_0_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_MANILA_ROOM_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_RED_ROOMS_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_THE_TORMENT_BOOK.get());
+				tabData.accept(BackroomsModItems.MEG_OFFICE_BOOK.get());
+			}).withTabsBefore(BACKROOMS_ALL_ARCHIVES.getId()).build());
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ALL_COPIES = REGISTRY.register("backrooms_all_copies",
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.backrooms.backrooms_all_copies")).icon(() -> new ItemStack(Items.WRITABLE_BOOK)).displayItems((parameters, tabData) -> {
+				tabData.accept(BackroomsModItems.IMBH_BASIC_SURVIVAL_GUIDE.get());
+			}).withTabsBefore(BACKROOMS_ALL_ORIGINALS.getId()).build());
 
 	@SubscribeEvent
 	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {

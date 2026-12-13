@@ -4,7 +4,7 @@ license="MIT License"
 
 [[mods]]
 modId="backrooms"
-version="0.5.0.000"
+version="0.5.0.001"
 displayName="Endless Backrooms"
 displayURL="https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1"
 logoFile="logo.png"
@@ -53,7 +53,19 @@ description="Just a Backrooms mod"
     side="BOTH"
 
 [[dependencies.backrooms]]
+    modId="tombstone"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.backrooms]]
     modId="curios_api"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.backrooms]]
+    modId="pfm"
     type="optional"
     versionRange="[0,)"
     ordering="NONE"

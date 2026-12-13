@@ -14,7 +14,72 @@
     "enablePitch": false,
     "emissiveRendering": true,
     "displayFluidOverlay": false,
-    "states": [],
+    "states": [
+      {
+        "texture": "fluorescent_lamp_off",
+        "textureTop": "",
+        "textureLeft": "",
+        "textureFront": "",
+        "textureRight": "",
+        "textureBack": "",
+        "renderType": 11,
+        "customModelName": "Single texture",
+        "particleTexture": "",
+        "hasCustomBoundingBox": false,
+        "boundingBoxes": [
+          {
+            "mx": 0.0,
+            "my": 0.0,
+            "mz": 0.0,
+            "Mx": 16.0,
+            "My": 16.0,
+            "Mz": 16.0,
+            "subtract": false
+          }
+        ],
+        "stateMap": [
+          {
+            "property": {
+              "name": "CUSTOM:light_level",
+              "type": "logic"
+            },
+            "value": false
+          }
+        ]
+      },
+      {
+        "texture": "light_orange_texture",
+        "textureTop": "",
+        "textureLeft": "",
+        "textureFront": "",
+        "textureRight": "",
+        "textureBack": "",
+        "renderType": 11,
+        "customModelName": "Single texture",
+        "particleTexture": "",
+        "hasCustomBoundingBox": false,
+        "boundingBoxes": [
+          {
+            "mx": 0.0,
+            "my": 0.0,
+            "mz": 0.0,
+            "Mx": 16.0,
+            "My": 16.0,
+            "Mz": 16.0,
+            "subtract": false
+          }
+        ],
+        "stateMap": [
+          {
+            "property": {
+              "name": "CUSTOM:light_level",
+              "type": "logic"
+            },
+            "value": true
+          }
+        ]
+      }
+    ],
     "animations": [],
     "itemTexture": "",
     "particleTexture": "",
@@ -37,7 +102,13 @@
         "subtract": false
       }
     ],
-    "customProperties": [],
+    "customProperties": [
+      {
+        "name": "CUSTOM:light_level",
+        "type": "logic",
+        "value": true
+      }
+    ],
     "name": "Fluorescent Lamp",
     "specialInformation": {
       "fixedValue": []
@@ -63,7 +134,7 @@
     "canRedstoneConnect": false,
     "hasCustomOpacity": false,
     "lightOpacity": 15,
-    "tickRate": 10,
+    "tickRate": 0,
     "tickRandomly": true,
     "isReplaceable": false,
     "canProvidePower": false,
@@ -93,7 +164,8 @@
     "placeSound": "",
     "stepSound": "",
     "luminance": {
-      "fixedValue": 10.0
+      "fixedValue": 10.0,
+      "name": "Level0RedRoomsFluorescentLampLuminance"
     },
     "unbreakable": false,
     "vanillaToolTier": "NONE",
@@ -119,6 +191,7 @@
     "isFluidTank": false,
     "fluidCapacity": 8000,
     "fluidRestrictions": [],
+    "onTickUpdate": "Level0RedRoomsFluorescentLampOnTickUpdate",
     "generateFeature": false,
     "restrictionBiomes": [],
     "blocksToReplace": [

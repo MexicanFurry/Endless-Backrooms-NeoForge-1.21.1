@@ -78,6 +78,12 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> THE_TORMENT_STATUE;
 	public static final DeferredItem<Item> CROSS_NECKLACE;
 	public static final DeferredItem<Item> LEVEL_0_THE_TORMENT_MUSIC_DISC;
+	public static final DeferredItem<Item> MEG_LEVEL_0_BOOK;
+	public static final DeferredItem<Item> IMBH_BASIC_SURVIVAL_GUIDE;
+	public static final DeferredItem<Item> MEG_MANILA_ROOM_BOOK;
+	public static final DeferredItem<Item> MEG_RED_ROOMS_BOOK;
+	public static final DeferredItem<Item> MEG_THE_TORMENT_BOOK;
+	public static final DeferredItem<Item> MEG_OFFICE_BOOK;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -134,6 +140,12 @@ public class BackroomsModItems {
 		THE_TORMENT_STATUE = block(BackroomsModBlocks.THE_TORMENT_STATUE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 		CROSS_NECKLACE = REGISTRY.register("cross_necklace", CrossNecklaceItem::new);
 		LEVEL_0_THE_TORMENT_MUSIC_DISC = REGISTRY.register("level_0_the_torment_music_disc", Level0TheTormentMusicDiscItem::new);
+		MEG_LEVEL_0_BOOK = REGISTRY.register("meg_level_0_book", MEGLevel0BookItem::new);
+		IMBH_BASIC_SURVIVAL_GUIDE = REGISTRY.register("imbh_basic_survival_guide", IMBHBasicSurvivalGuideItem::new);
+		MEG_MANILA_ROOM_BOOK = REGISTRY.register("meg_manila_room_book", MEGManilaRoomBookItem::new);
+		MEG_RED_ROOMS_BOOK = REGISTRY.register("meg_red_rooms_book", MEGRedRoomsBookItem::new);
+		MEG_THE_TORMENT_BOOK = REGISTRY.register("meg_the_torment_book", MEGTheTormentBookItem::new);
+		MEG_OFFICE_BOOK = REGISTRY.register("meg_office_book", MEGOfficeBookItem::new);
 	}
 
 	// Start of user code block custom items

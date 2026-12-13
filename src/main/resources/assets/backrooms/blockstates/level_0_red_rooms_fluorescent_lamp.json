@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms:block/level_0_red_rooms_fluorescent_lamp"
+    "light_level=false": {
+      "model": "backrooms:block/level_0_red_rooms_fluorescent_lamp_0"
+    },
+    "light_level=true": {
+      "model": "backrooms:block/level_0_red_rooms_fluorescent_lamp_1"
     }
   }
 }

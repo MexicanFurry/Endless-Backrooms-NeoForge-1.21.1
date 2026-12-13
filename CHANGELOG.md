@@ -1,3 +1,29 @@
+# 0.5.0.001
+
+## ❇️ Added
+- If any of these structures suddenly disappear or are updated, you can use this command to restore the structure: `/restore-structure`. ⚠️ **If you have items inside the structure, we recommend removing them before running the command, or they will disappear.**
+- Informational books that serve as encyclopedias. Here you'll find: books, survival guides, folders with documents, survivors' logs, etc., which will be added gradually with each update.
+- The "Hands in the Dark" effect can now manifest in the dimension of the Red Rooms.
+## 🔄️ Changed
+- Re-textured Carpet items.
+- Timers in procedures now trigger under more specific conditions to prevent these timers from running in the background when they are not needed.
+- The lights within the dimension of the Red Rooms can gradually turn off.
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+*[N/A]*
+## 🛠️ Fixed
+*[N/A]*
+
+***
+
+##### Structures we recommend restoring:
+- The Manila Room.
+
+###### *We recommend adding one of these two mods: MrCrayfish's Furniture Mod: Refurbished, Paladin's Furniture.*
+
+***
+
 # 0.5.0.000
 
 ## ❇️ Added

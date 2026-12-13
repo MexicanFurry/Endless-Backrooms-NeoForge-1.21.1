@@ -45,7 +45,7 @@ public class SpontaneousNoClipEventProcedure {
 	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
-		if (world.getLevelData().getGameRules().getBoolean(BackroomsModGameRules.SPONTANEOUS_NO_CLIP) == true) {
+		if (world.getLevelData().getGameRules().getBoolean(BackroomsModGameRules.SPONTANEOUS_NO_CLIP) == true && getEntityGameType(entity) == GameType.SURVIVAL) {
 			if (entity.getData(BackroomsModVariables.PLAYER_VARIABLES).SpontaneousNoClip == 0) {
 				{
 					BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);

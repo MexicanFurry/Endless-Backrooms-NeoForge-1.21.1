@@ -159,5 +159,14 @@
   "item.backrooms.cross_necklace.description_0": "Wearing this necklace can prevent the Eternal Torment effect from occurring when you touch the statue.",
   "item.backrooms.level_0_the_torment_music_disc": "Music Disc",
   "item.backrooms.level_0_the_torment_music_disc.desc": "Mexican Furry – Eternal Sorrow",
-  "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry"
+  "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry",
+  "item.backrooms.meg_level_0_book": "M.E.G. – Level 0",
+  "item_group.backrooms.backrooms_all_archives": "Backrooms | All Archives",
+  "item_group.backrooms.backrooms_all_originals": "Backrooms | All Originals",
+  "item_group.backrooms.backrooms_all_copies": "Backrooms | All Copies",
+  "item.backrooms.imbh_basic_survival_guide": "I.M.B.H. – Survival Guide",
+  "item.backrooms.meg_manila_room_book": "M.E.G. – The Manila Room",
+  "item.backrooms.meg_red_rooms_book": "M.E.G. – The Red Rooms",
+  "item.backrooms.meg_the_torment_book": "M.E.G. – The Torment",
+  "item.backrooms.meg_office_book": "M.E.G. – The Office"
 }

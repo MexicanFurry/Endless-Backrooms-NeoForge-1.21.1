@@ -7717,6 +7717,10 @@
       "metadata": {
         "dependencies": [
           {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -8976,9 +8980,11 @@
       "registry_name": "level_0_red_rooms_fluorescent_lamp",
       "metadata": {
         "files": [
+          "src/main/resources/assets/backrooms/models/block/level_0_red_rooms_fluorescent_lamp_1.json",
           "src/main/resources/data/backrooms/loot_table/blocks/level_0_red_rooms_fluorescent_lamp.json",
           "src/main/resources/assets/backrooms/models/block/level_0_red_rooms_fluorescent_lamp.json",
           "src/main/java/net/mexicanfurry/backrooms/block/Level0RedRoomsFluorescentLampBlock.java",
+          "src/main/resources/assets/backrooms/models/block/level_0_red_rooms_fluorescent_lamp_0.json",
           "src/main/resources/assets/backrooms/blockstates/level_0_red_rooms_fluorescent_lamp.json"
         ]
       },
@@ -21770,6 +21776,252 @@
         ]
       },
       "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "RestoreStructure",
+      "type": "command",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "restore_structure",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/command/RestoreStructureCommand.java"
+        ]
+      }
+    },
+    {
+      "name": "RestoreTheManilaRoom",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "restore_the_manila_room",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/RestoreTheManilaRoomProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "RestoreLevel0Exit",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "restore_level_0_exit",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/RestoreLevel0ExitProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "RestoreRedRoomsExit",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "restore_red_rooms_exit",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/RestoreRedRoomsExitProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "MEGLevel0Book",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "meg_level_0_book",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/client/MEGLevel0BookBookClientEvents.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/MEGLevel0BookItem.java",
+          "src/main/resources/assets/backrooms/models/item/meg_level_0_book.json",
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGLevel0BookBookScreen.java"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+    },
+    {
+      "name": "BackroomsAllArchives",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "backrooms_all_archives",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Archives"
+    },
+    {
+      "name": "BackroomsAllOriginals",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "backrooms_all_originals",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Archives/Originals"
+    },
+    {
+      "name": "BackroomsAllCopies",
+      "type": "tab",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "backrooms_all_copies",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Archives/Copies of Originals"
+    },
+    {
+      "name": "IMBHBasicSurvivalGuide",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "imbh_basic_survival_guide",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/IMBHBasicSurvivalGuideBookScreen.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/IMBHBasicSurvivalGuideBookClientEvents.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/IMBHBasicSurvivalGuideItem.java",
+          "src/main/resources/assets/backrooms/models/item/imbh_basic_survival_guide.json"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Copies of Originals/I.M.B.H. Archives"
+    },
+    {
+      "name": "MEGManilaRoomBook",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "meg_manila_room_book",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGManilaRoomBookBookScreen.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/MEGManilaRoomBookItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/MEGManilaRoomBookBookClientEvents.java",
+          "src/main/resources/assets/backrooms/models/item/meg_manila_room_book.json"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+    },
+    {
+      "name": "Level0RedRoomsFluorescentLampLuminance",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "level_0_red_rooms_fluorescent_lamp_luminance",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          }
+        ],
+        "return_type": "number",
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/Level0RedRoomsFluorescentLampLuminanceProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Red Rooms"
+    },
+    {
+      "name": "Level0RedRoomsFluorescentLampOnTickUpdate",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "level_0_red_rooms_fluorescent_lamp_on_tick_update",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/Level0RedRoomsFluorescentLampOnTickUpdateProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Red Rooms"
+    },
+    {
+      "name": "MEGRedRoomsBook",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "meg_red_rooms_book",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/MEGRedRoomsBookItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/MEGRedRoomsBookBookClientEvents.java",
+          "src/main/resources/assets/backrooms/models/item/meg_red_rooms_book.json",
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGRedRoomsBookBookScreen.java"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+    },
+    {
+      "name": "MEGTheTormentBook",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "meg_the_torment_book",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/meg_the_torment_book.json",
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGTheTormentBookBookScreen.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/MEGTheTormentBookItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/MEGTheTormentBookBookClientEvents.java"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+    },
+    {
+      "name": "MEGOfficeBook",
+      "type": "custombook",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "meg_office_book",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/MEGOfficeBookItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/MEGOfficeBookBookClientEvents.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGOfficeBookBookScreen.java",
+          "src/main/resources/assets/backrooms/models/item/meg_office_book.json"
+        ]
+      },
+      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
     }
   ],
   "variable_elements": [
@@ -21813,7 +22065,7 @@
       "name": "Level0EventBlackoutTimer",
       "type": "number",
       "scope": "world",
-      "value": "6000.0"
+      "value": "600.0"
     },
     {
       "name": "Level0EventFlickeringLightsTimer",
@@ -22050,6 +22302,7 @@
       "CUSTOM:Level0RedCarpet"
     ],
     "BLOCKS:minecraft:mineable/axe": [
+      "~Level0YellowWetCarpetBlock@CUSTOM:Level0YellowWetCarpetBlock",
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
       "~VinylWoodBlock@CUSTOM:VinylWoodBlock",
@@ -22073,7 +22326,6 @@
       "~WoodenSlab@CUSTOM:WoodenSlab",
       "~WoodenStairs@CUSTOM:WoodenStairs",
       "~WoodenBlock@CUSTOM:WoodenBlock",
-      "~Level0YellowWetCarpetBlock@CUSTOM:Level0YellowWetCarpetBlock",
       "~Level0YellowWallpaperBlock@CUSTOM:Level0YellowWallpaperBlock"
     ],
     "BLOCKS:minecraft:stairs": [
@@ -22100,9 +22352,9 @@
       "~NotWater@CUSTOM:NotWater"
     ],
     "ITEMS:minecraft:music_discs": [
+      "~Level0RedRoomsMusicDisc@CUSTOM:Level0RedRoomsMusicDisc",
       "~Level0TheTormentMusicDisc@CUSTOM:Level0TheTormentMusicDisc",
       "~Level0TheOfficeMusicDisc@CUSTOM:Level0TheOfficeMusicDisc",
-      "~Level0RedRoomsMusicDisc@CUSTOM:Level0RedRoomsMusicDisc",
       "~Level0MusicDisc1@CUSTOM:Level0MusicDisc1",
       "~Level0MusicDisc@CUSTOM:Level0MusicDisc",
       "~Level0ManilaRoomMusicDisc@CUSTOM:Level0ManilaRoomMusicDisc"
@@ -22115,9 +22367,26 @@
     "BLOCKS:minecraft:overworld_carver_replaceables": [
       "~Level0@Blocks.AIR",
       "~Level0@Blocks.STONE#0"
+    ],
+    "BLOCKS:minecraft:planks": [
+      "CUSTOM:WoodenBlock",
+      "CUSTOM:VinylWoodBlock"
+    ],
+    "ITEMS:minecraft:planks": [
+      "CUSTOM:WoodenBlock",
+      "CUSTOM:VinylWoodBlock"
     ]
   },
   "tab_element_order": {
+    "TRANSPORTATION": [
+      "WoodBoards",
+      "FluorescentLamp"
+    ],
+    "MATERIALS": [
+      "WoodBoards",
+      "FluorescentLampShard",
+      "Battery"
+    ],
     "CUSTOM:BackroomsBlocks": [
       "WoodenBlock",
       "WoodenStairs",
@@ -22173,14 +22442,23 @@
       "Level0TheOfficeMusicDisc",
       "Level0TheTormentMusicDisc"
     ],
-    "TRANSPORTATION": [
-      "WoodBoards",
-      "FluorescentLamp"
+    "CUSTOM:BackroomsAllArchives": [
+      "MEGLevel0Book",
+      "MEGManilaRoomBook",
+      "MEGRedRoomsBook",
+      "MEGTheTormentBook",
+      "MEGOfficeBook",
+      "IMBHBasicSurvivalGuide"
     ],
-    "MATERIALS": [
-      "WoodBoards",
-      "FluorescentLampShard",
-      "Battery"
+    "CUSTOM:BackroomsAllOriginals": [
+      "MEGLevel0Book",
+      "MEGManilaRoomBook",
+      "MEGRedRoomsBook",
+      "MEGTheTormentBook",
+      "MEGOfficeBook"
+    ],
+    "CUSTOM:BackroomsAllCopies": [
+      "IMBHBasicSurvivalGuide"
     ]
   },
   "language_map": {
@@ -22345,7 +22623,16 @@
       "item.backrooms.cross_necklace.description_0": "Wearing this necklace can prevent the Eternal Torment effect from occurring when you touch the statue.",
       "item.backrooms.level_0_the_torment_music_disc": "Music Disc",
       "item.backrooms.level_0_the_torment_music_disc.desc": "Mexican Furry – Eternal Sorrow",
-      "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry"
+      "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry",
+      "item.backrooms.meg_level_0_book": "M.E.G. – Level 0",
+      "item_group.backrooms.backrooms_all_archives": "Backrooms | All Archives",
+      "item_group.backrooms.backrooms_all_originals": "Backrooms | All Originals",
+      "item_group.backrooms.backrooms_all_copies": "Backrooms | All Copies",
+      "item.backrooms.imbh_basic_survival_guide": "I.M.B.H. – Survival Guide",
+      "item.backrooms.meg_manila_room_book": "M.E.G. – The Manila Room",
+      "item.backrooms.meg_red_rooms_book": "M.E.G. – The Red Rooms",
+      "item.backrooms.meg_the_torment_book": "M.E.G. – The Torment",
+      "item.backrooms.meg_office_book": "M.E.G. – The Office"
     }
   },
   "metadata": {
@@ -22470,6 +22757,37 @@
                 "children": []
               }
             ]
+          },
+          {
+            "name": "Archives",
+            "children": [
+              {
+                "name": "Originals",
+                "children": [
+                  {
+                    "name": "M.E.G. Archives",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Copies of Originals",
+                "children": [
+                  {
+                    "name": "I.M.B.H. Archives",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Copies of Copies",
+                "children": []
+              },
+              {
+                "name": "Tattered",
+                "children": []
+              }
+            ]
           }
         ]
       }
@@ -22478,7 +22796,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.000",
+    "version": "0.5.0.001",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
@@ -22491,6 +22809,8 @@
       "curios"
     ],
     "dependencies": [
+      "tombstone",
+      "pfm",
       "mcwdoors",
       "refurbished_furniture"
     ],

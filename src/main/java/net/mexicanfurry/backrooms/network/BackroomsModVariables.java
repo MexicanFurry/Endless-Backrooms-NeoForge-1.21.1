@@ -127,7 +127,7 @@ public class BackroomsModVariables {
 		public boolean Level0Events = false;
 		public boolean Level0EventBlackout = false;
 		public boolean Level0EventFlickeringLights = false;
-		public double Level0EventBlackoutTimer = 6000.0;
+		public double Level0EventBlackoutTimer = 600.0;
 		public double Level0EventFlickeringLightsTimer = 600.0;
 		public double Level0MovingWallsTimer = 600.0;
 		public boolean isTheManilaRoomPresent = false;

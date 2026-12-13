@@ -1,13 +1,19 @@
 package net.mexicanfurry.backrooms.procedures;
 
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.Event;
 
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.Minecraft;
 
 import net.mexicanfurry.backrooms.network.BackroomsModVariables;
 
@@ -16,16 +22,18 @@ import javax.annotation.Nullable;
 @EventBusSubscriber
 public class Level0EventsProcedure {
 	@SubscribeEvent
-	public static void onWorldTick(LevelTickEvent.Post event) {
-		execute(event, event.getLevel());
+	public static void onPlayerTick(PlayerTickEvent.Post event) {
+		execute(event, event.getEntity().level(), event.getEntity());
 	}
 
-	public static void execute(LevelAccessor world) {
-		execute(null, world);
+	public static void execute(LevelAccessor world, Entity entity) {
+		execute(null, world, entity);
 	}
 
-	private static void execute(@Nullable Event event, LevelAccessor world) {
-		if (BackroomsModVariables.WorldVariables.get(world).Level0Events == true) {
+	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity) {
+		if (entity == null)
+			return;
+		if (BackroomsModVariables.WorldVariables.get(world).Level0Events == true && getEntityGameType(entity) == GameType.SURVIVAL) {
 			if (BackroomsModVariables.WorldVariables.get(world).Level0EventsTimer == 0 && BackroomsModVariables.WorldVariables.get(world).Level0EventBlackout == false
 					&& BackroomsModVariables.WorldVariables.get(world).Level0EventFlickeringLights == false) {
 				BackroomsModVariables.WorldVariables.get(world).Level0EventsTimer = 6000;
@@ -62,5 +70,16 @@ public class Level0EventsProcedure {
 				}
 			}
 		}
+	}
+
+	private static GameType getEntityGameType(Entity entity) {
+		if (entity instanceof ServerPlayer serverPlayer) {
+			return serverPlayer.gameMode.getGameModeForPlayer();
+		} else if (entity instanceof Player player && player.level().isClientSide()) {
+			PlayerInfo playerInfo = Minecraft.getInstance().getConnection().getPlayerInfo(player.getGameProfile().getId());
+			if (playerInfo != null)
+				return playerInfo.getGameMode();
+		}
+		return null;
 	}
 }
