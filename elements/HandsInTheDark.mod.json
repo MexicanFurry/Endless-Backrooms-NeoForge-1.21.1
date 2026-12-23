@@ -3,7 +3,7 @@
   "_type": "potioneffect",
   "definition": {
     "effectName": "Hands In The Dark",
-    "icon": "candle",
+    "icon": "hands_in_the_dark",
     "color": {
       "value": -16777216,
       "falpha": 0.0

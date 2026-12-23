@@ -4,7 +4,7 @@ license="MIT License"
 
 [[mods]]
 modId="backrooms"
-version="0.5.0.001"
+version="0.5.0.002"
 displayName="Endless Backrooms"
 displayURL="https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1"
 logoFile="logo.png"
@@ -22,7 +22,7 @@ description="Just a Backrooms mod"
 [[dependencies.backrooms]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.238,)"
+    versionRange="[21.1.232,)"
     ordering="AFTER"
     side="BOTH"
 
@@ -34,19 +34,25 @@ description="Just a Backrooms mod"
     side="BOTH"
 
 [[dependencies.backrooms]]
+    modId="farmersdelight"
+    type="required"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.backrooms]]
     modId="immersive_portals_core"
     type="required"
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.backrooms]]
-    modId="dimworldborder"
+    modId="curios"
     type="required"
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.backrooms]]
-    modId="curios"
+    modId="croptopiadelight"
     type="required"
     versionRange="[0,)"
     ordering="NONE"
@@ -66,6 +72,12 @@ description="Just a Backrooms mod"
     side="BOTH"
 [[dependencies.backrooms]]
     modId="pfm"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.backrooms]]
+    modId="dimworldborder"
     type="optional"
     versionRange="[0,)"
     ordering="NONE"

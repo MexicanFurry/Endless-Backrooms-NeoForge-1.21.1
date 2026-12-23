@@ -57,7 +57,7 @@ public class NotWaterFluidType extends FluidType {
 				Level world = entity.level();
 				RenderSystem.setShaderFogShape(FogShape.SPHERE);
 				RenderSystem.setShaderFogStart(0f);
-				RenderSystem.setShaderFogEnd(Math.min(48f, renderDistance));
+				RenderSystem.setShaderFogEnd(Math.min(24f, renderDistance));
 			}
 		}, BackroomsModFluidTypes.NOT_WATER_TYPE.get());
 	}

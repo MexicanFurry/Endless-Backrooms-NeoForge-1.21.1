@@ -34,8 +34,6 @@ public class BackroomsModFuels {
 			event.setBurnTime(300);
 		else if (itemstack.getItem() == BackroomsModBlocks.WOOD_SLAB.get().asItem())
 			event.setBurnTime(150);
-		else if (itemstack.getItem() == BackroomsModBlocks.WOOD_BOARDS.get().asItem())
-			event.setBurnTime(75);
 		else if (itemstack.getItem() == BackroomsModBlocks.LEVEL_0_MANILA_WALLPAPER_BLOCK.get().asItem())
 			event.setBurnTime(300);
 		else if (itemstack.getItem() == BackroomsModBlocks.LEVEL_0_MANILA_WALLPAPER_BLOCK_1.get().asItem())

@@ -1,3 +1,55 @@
+# 0.5.0.002
+
+## ❇️ Added
+- **Almond pack:**
+  - Almonds.
+  - Almond Water (grey, green, red, and blue containers).
+    - *Almond Water fluid.*
+  - Altered Almond Water.
+  - Expired Almond Water.
+  - Almond Water: Victoria's Kitchen.
+  - Almond Antivenom.
+  - Almond Cake Slice.
+  - Almond Cake.
+  - Warny's Almond Candy.
+  - Almond Coffee.
+  - Almond-Crusted Cod Filet.
+  - Almond-Crusted Salmon Filet.
+  - Almond Cupcake.
+  - Almond Jelly.
+  - Almond Soda.
+  - Almond Tea.
+  - Almond Toothpaste.
+  - Almond Wine.
+  - Almond Rum.
+  - AlmondCorp NRG.
+  - Masked Ink.
+  - Almond Milk Bottle
+    - *Almond Milk Fluid.*
+  - Almond Dew.
+    - *Almond Dew Gel.*
+  - Alom Wotor.
+- **Extra items:**
+  - Toothbrush.
+  - Metalic Bottile.
+  - Large Glass Bottle.
+- **New Potion Effects:**
+  - Insomnia.
+  - Sleepiness.
+  - Addiction.
+  - Abstinence.
+## 🔄️ Changed
+- Retextured items & potion effect icons (now only 16x px).
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+- Wood Boards.
+- Backrooms M.E.G. Documentation.
+## 🛠️ Fixed
+*[N/A]*
+
+***
+
 # 0.5.0.001
 
 ## ❇️ Added

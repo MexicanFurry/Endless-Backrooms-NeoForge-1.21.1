@@ -3,7 +3,7 @@
   "_type": "potioneffect",
   "definition": {
     "effectName": "Isolation",
-    "icon": "eye",
+    "icon": "isolation",
     "color": {
       "value": -26215,
       "falpha": 0.0

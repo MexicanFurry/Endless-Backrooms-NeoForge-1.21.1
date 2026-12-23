@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "backrooms:not_water"
+    "backrooms:not_water",
+    "backrooms:almond_milk",
+    "backrooms:almond_water"
   ]
 }

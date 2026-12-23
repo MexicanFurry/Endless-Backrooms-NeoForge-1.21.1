@@ -17,12 +17,18 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 
 import net.mexicanfurry.backrooms.fluid.NotWaterFluid;
+import net.mexicanfurry.backrooms.fluid.AlmondWaterFluid;
+import net.mexicanfurry.backrooms.fluid.AlmondMilkFluid;
 import net.mexicanfurry.backrooms.BackroomsMod;
 
 public class BackroomsModFluids {
 	public static final DeferredRegister<Fluid> REGISTRY = DeferredRegister.create(BuiltInRegistries.FLUID, BackroomsMod.MODID);
 	public static final DeferredHolder<Fluid, FlowingFluid> NOT_WATER = REGISTRY.register("not_water", NotWaterFluid.Source::new);
 	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NOT_WATER = REGISTRY.register("flowing_not_water", NotWaterFluid.Flowing::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> ALMOND_WATER = REGISTRY.register("almond_water", AlmondWaterFluid.Source::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ALMOND_WATER = REGISTRY.register("flowing_almond_water", AlmondWaterFluid.Flowing::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> ALMOND_MILK = REGISTRY.register("almond_milk", AlmondMilkFluid.Source::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ALMOND_MILK = REGISTRY.register("flowing_almond_milk", AlmondMilkFluid.Flowing::new);
 
 	@EventBusSubscriber(Dist.CLIENT)
 	public static class FluidsClientSideHandler {
@@ -30,6 +36,10 @@ public class BackroomsModFluids {
 		public static void clientSetup(FMLClientSetupEvent event) {
 			ItemBlockRenderTypes.setRenderLayer(NOT_WATER.get(), RenderType.translucent());
 			ItemBlockRenderTypes.setRenderLayer(FLOWING_NOT_WATER.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(ALMOND_WATER.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(FLOWING_ALMOND_WATER.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(ALMOND_MILK.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(FLOWING_ALMOND_MILK.get(), RenderType.translucent());
 		}
 	}
 }

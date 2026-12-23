@@ -10,6 +10,9 @@
 - The Torment
 
 ## 🔨 In Development
+- Backrooms Objects
+- Backrooms Entities
+- Backrooms Phenomena
 
 ## 📅 Planned
 - Uses for items obtained from Level 0

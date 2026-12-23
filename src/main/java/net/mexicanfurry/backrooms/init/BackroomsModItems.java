@@ -38,7 +38,6 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> FLUORESCENT_LAMP;
 	public static final DeferredItem<Item> LEVEL_0_CEILING;
 	public static final DeferredItem<Item> LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE;
-	public static final DeferredItem<Item> WOOD_BOARDS;
 	public static final DeferredItem<Item> FLASHLIGHT_OFF;
 	public static final DeferredItem<Item> FLASHLIGHT_ON;
 	public static final DeferredItem<Item> BATTERY;
@@ -78,12 +77,39 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> THE_TORMENT_STATUE;
 	public static final DeferredItem<Item> CROSS_NECKLACE;
 	public static final DeferredItem<Item> LEVEL_0_THE_TORMENT_MUSIC_DISC;
-	public static final DeferredItem<Item> MEG_LEVEL_0_BOOK;
-	public static final DeferredItem<Item> IMBH_BASIC_SURVIVAL_GUIDE;
-	public static final DeferredItem<Item> MEG_MANILA_ROOM_BOOK;
-	public static final DeferredItem<Item> MEG_RED_ROOMS_BOOK;
-	public static final DeferredItem<Item> MEG_THE_TORMENT_BOOK;
-	public static final DeferredItem<Item> MEG_OFFICE_BOOK;
+	public static final DeferredItem<Item> ALMONDS;
+	public static final DeferredItem<Item> METALIC_BOTTLE;
+	public static final DeferredItem<Item> GREY_ALMOND_WATER;
+	public static final DeferredItem<Item> GREEN_ALMOND_WATER;
+	public static final DeferredItem<Item> RED_ALMOND_WATER;
+	public static final DeferredItem<Item> BLUE_ALMOND_WATER;
+	public static final DeferredItem<Item> ALTERED_ALMOND_WATER;
+	public static final DeferredItem<Item> EXPIRED_ALMOND_WATER;
+	public static final DeferredItem<Item> LARGE_GLASS_WATER;
+	public static final DeferredItem<Item> ALMOND_WATER_VICTORIAS_KITCHEN;
+	public static final DeferredItem<Item> ALMOND_WATER_BUCKET;
+	public static final DeferredItem<Item> ALMOND_CAKE_SLICE;
+	public static final DeferredItem<Item> ALMOND_CAKE;
+	public static final DeferredItem<Item> ALMOND_COFFEE;
+	public static final DeferredItem<Item> ALMOND_ANTIVENOM;
+	public static final DeferredItem<Item> WARNYS_ALMOND_CANDY;
+	public static final DeferredItem<Item> ALMOND_CRUSTED_COD_FILET;
+	public static final DeferredItem<Item> ALMOND_CRUSTED_SALMON_FILET;
+	public static final DeferredItem<Item> ALMOND_CUPCAKE;
+	public static final DeferredItem<Item> ALMOND_JELLY;
+	public static final DeferredItem<Item> ALMOND_SODA;
+	public static final DeferredItem<Item> ALMOND_TEA;
+	public static final DeferredItem<Item> ALMOND_TOOTHPASTE;
+	public static final DeferredItem<Item> ALMOND_WINE;
+	public static final DeferredItem<Item> ALMOND_RUM;
+	public static final DeferredItem<Item> ALMOND_CORP_NRG;
+	public static final DeferredItem<Item> MASKED_INK;
+	public static final DeferredItem<Item> ALMOND_MILK_BUCKET;
+	public static final DeferredItem<Item> ALMOND_MILK_BOTTLE;
+	public static final DeferredItem<Item> ALMOND_DEW;
+	public static final DeferredItem<Item> ALMOND_DEW_GEL;
+	public static final DeferredItem<Item> TOOTHBRUSH;
+	public static final DeferredItem<Item> ALOM_WOTOR;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -100,7 +126,6 @@ public class BackroomsModItems {
 		FLUORESCENT_LAMP = block(BackroomsModBlocks.FLUORESCENT_LAMP);
 		LEVEL_0_CEILING = block(BackroomsModBlocks.LEVEL_0_CEILING);
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE = block(BackroomsModBlocks.LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE);
-		WOOD_BOARDS = block(BackroomsModBlocks.WOOD_BOARDS);
 		FLASHLIGHT_OFF = REGISTRY.register("flashlight_off", FlashlightOffItem::new);
 		FLASHLIGHT_ON = REGISTRY.register("flashlight_on", FlashlightOnItem::new);
 		BATTERY = REGISTRY.register("battery", BatteryItem::new);
@@ -140,12 +165,39 @@ public class BackroomsModItems {
 		THE_TORMENT_STATUE = block(BackroomsModBlocks.THE_TORMENT_STATUE, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 		CROSS_NECKLACE = REGISTRY.register("cross_necklace", CrossNecklaceItem::new);
 		LEVEL_0_THE_TORMENT_MUSIC_DISC = REGISTRY.register("level_0_the_torment_music_disc", Level0TheTormentMusicDiscItem::new);
-		MEG_LEVEL_0_BOOK = REGISTRY.register("meg_level_0_book", MEGLevel0BookItem::new);
-		IMBH_BASIC_SURVIVAL_GUIDE = REGISTRY.register("imbh_basic_survival_guide", IMBHBasicSurvivalGuideItem::new);
-		MEG_MANILA_ROOM_BOOK = REGISTRY.register("meg_manila_room_book", MEGManilaRoomBookItem::new);
-		MEG_RED_ROOMS_BOOK = REGISTRY.register("meg_red_rooms_book", MEGRedRoomsBookItem::new);
-		MEG_THE_TORMENT_BOOK = REGISTRY.register("meg_the_torment_book", MEGTheTormentBookItem::new);
-		MEG_OFFICE_BOOK = REGISTRY.register("meg_office_book", MEGOfficeBookItem::new);
+		ALMONDS = REGISTRY.register("almonds", AlmondsItem::new);
+		METALIC_BOTTLE = REGISTRY.register("metalic_bottle", MetalicBottleItem::new);
+		GREY_ALMOND_WATER = REGISTRY.register("grey_almond_water", GreyAlmondWaterItem::new);
+		GREEN_ALMOND_WATER = REGISTRY.register("green_almond_water", GreenAlmondWaterItem::new);
+		RED_ALMOND_WATER = REGISTRY.register("red_almond_water", RedAlmondWaterItem::new);
+		BLUE_ALMOND_WATER = REGISTRY.register("blue_almond_water", BlueAlmondWaterItem::new);
+		ALTERED_ALMOND_WATER = REGISTRY.register("altered_almond_water", AlteredAlmondWaterItem::new);
+		EXPIRED_ALMOND_WATER = REGISTRY.register("expired_almond_water", ExpiredAlmondWaterItem::new);
+		LARGE_GLASS_WATER = REGISTRY.register("large_glass_water", LargeGlassWaterItem::new);
+		ALMOND_WATER_VICTORIAS_KITCHEN = REGISTRY.register("almond_water_victorias_kitchen", AlmondWaterVictoriasKitchenItem::new);
+		ALMOND_WATER_BUCKET = REGISTRY.register("almond_water_bucket", AlmondWaterItem::new);
+		ALMOND_CAKE_SLICE = REGISTRY.register("almond_cake_slice", AlmondCakeSliceItem::new);
+		ALMOND_CAKE = block(BackroomsModBlocks.ALMOND_CAKE);
+		ALMOND_COFFEE = REGISTRY.register("almond_coffee", AlmondCoffeeItem::new);
+		ALMOND_ANTIVENOM = REGISTRY.register("almond_antivenom", AlmondAntivenomItem::new);
+		WARNYS_ALMOND_CANDY = REGISTRY.register("warnys_almond_candy", WarnysAlmondCandyItem::new);
+		ALMOND_CRUSTED_COD_FILET = REGISTRY.register("almond_crusted_cod_filet", AlmondCrustedCodFiletItem::new);
+		ALMOND_CRUSTED_SALMON_FILET = REGISTRY.register("almond_crusted_salmon_filet", AlmondCrustedSalmonFiletItem::new);
+		ALMOND_CUPCAKE = REGISTRY.register("almond_cupcake", AlmondCupcakeItem::new);
+		ALMOND_JELLY = REGISTRY.register("almond_jelly", AlmondJellyItem::new);
+		ALMOND_SODA = REGISTRY.register("almond_soda", AlmondSodaItem::new);
+		ALMOND_TEA = REGISTRY.register("almond_tea", AlmondTeaItem::new);
+		ALMOND_TOOTHPASTE = REGISTRY.register("almond_toothpaste", AlmondToothpasteItem::new);
+		ALMOND_WINE = REGISTRY.register("almond_wine", AlmondWineItem::new);
+		ALMOND_RUM = REGISTRY.register("almond_rum", AlmondRumItem::new);
+		ALMOND_CORP_NRG = REGISTRY.register("almond_corp_nrg", AlmondCorpNRGItem::new);
+		MASKED_INK = REGISTRY.register("masked_ink", MaskedInkItem::new);
+		ALMOND_MILK_BUCKET = REGISTRY.register("almond_milk_bucket", AlmondMilkItem::new);
+		ALMOND_MILK_BOTTLE = REGISTRY.register("almond_milk_bottle", AlmondMilkBottleItem::new);
+		ALMOND_DEW = block(BackroomsModBlocks.ALMOND_DEW);
+		ALMOND_DEW_GEL = REGISTRY.register("almond_dew_gel", AlmondDewGelItem::new);
+		TOOTHBRUSH = REGISTRY.register("toothbrush", ToothbrushItem::new);
+		ALOM_WOTOR = REGISTRY.register("alom_wotor", AlomWotorItem::new);
 	}
 
 	// Start of user code block custom items
@@ -153,6 +205,8 @@ public class BackroomsModItems {
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), NOT_WATER_BUCKET.get());
+		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_WATER_BUCKET.get());
+		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_MILK_BUCKET.get());
 	}
 
 	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {

@@ -12,7 +12,7 @@
     "name": "Flashlight",
     "rarity": "COMMON",
     "creativeTabs": [
-      "TOOLS"
+      "CUSTOM:BackroomsItems"
     ],
     "stackSize": 1,
     "enchantability": 0,

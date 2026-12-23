@@ -51,8 +51,7 @@
     "rarity": "COMMON",
     "immuneToFire": false,
     "creativeTabs": [
-      "CUSTOM:BackroomsBlocks",
-      "BUILDING_BLOCKS"
+      "CUSTOM:BackroomsBlocks"
     ],
     "destroyTool": "axe",
     "customDrop": "",

@@ -12,7 +12,7 @@
     "name": "Battery",
     "rarity": "COMMON",
     "creativeTabs": [
-      "MATERIALS"
+      "CUSTOM:BackroomsItems"
     ],
     "stackSize": 16,
     "enchantability": 0,

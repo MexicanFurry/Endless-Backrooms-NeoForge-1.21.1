@@ -51,8 +51,7 @@
     "rarity": "COMMON",
     "immuneToFire": false,
     "creativeTabs": [
-      "CUSTOM:BackroomsBlocks",
-      "TRANSPORTATION"
+      "CUSTOM:BackroomsBlocks"
     ],
     "destroyTool": "Not specified",
     "customDrop": "CUSTOM:FluorescentLampShard",

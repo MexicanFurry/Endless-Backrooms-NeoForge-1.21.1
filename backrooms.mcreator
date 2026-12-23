@@ -654,48 +654,6 @@
       "path": "~/Backrooms/Levels/Level 0"
     },
     {
-      "name": "WoodBoards",
-      "type": "block",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wood_boards",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/backrooms/loot_table/blocks/wood_boards.json",
-          "src/main/java/net/mexicanfurry/backrooms/block/WoodBoardsBlock.java",
-          "src/main/resources/assets/backrooms/blockstates/wood_boards.json",
-          "src/main/resources/assets/backrooms/models/block/wood_boards.json",
-          "src/main/resources/assets/backrooms/models/item/wood_boards.json"
-        ]
-      },
-      "path": "~/Frontrooms"
-    },
-    {
-      "name": "WoodBoardsRecipe",
-      "type": "recipe",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wood_boards_recipe",
-      "metadata": {
-        "files": [
-          "src/main/resources/data/backrooms/advancement/recipes/wood_boards_recipe.json",
-          "src/main/resources/data/backrooms/recipe/wood_boards.json"
-        ]
-      },
-      "path": "~/Frontrooms"
-    },
-    {
-      "name": "WoodBoardsExtension",
-      "type": "itemextension",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "wood_boards_extension",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/Frontrooms"
-    },
-    {
       "name": "Level0",
       "type": "dimension",
       "compiles": true,
@@ -720,7 +678,7 @@
         "type": "logic",
         "files": []
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "SpontaneousNoClipEvent",
@@ -743,7 +701,7 @@
           "src/main/java/net/mexicanfurry/backrooms/procedures/SpontaneousNoClipEventProcedure.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "NoClip",
@@ -756,7 +714,7 @@
           "src/main/java/net/mexicanfurry/backrooms/command/NoClipCommand.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "NoClipCommandFrontrooms",
@@ -775,7 +733,7 @@
           "src/main/java/net/mexicanfurry/backrooms/procedures/NoClipCommandFrontroomsProcedure.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "Level0FluorescentLampLuminance",
@@ -857,7 +815,7 @@
           "src/main/java/net/mexicanfurry/backrooms/procedures/NoClipEventProcedure.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "Level0TheLobby",
@@ -8095,8 +8053,7 @@
         "files": [
           "src/main/java/net/mexicanfurry/backrooms/potion/StomachDiscomfortMobEffect.java"
         ]
-      },
-      "path": "~/Backrooms"
+      }
     },
     {
       "name": "NotWaterBottlePlayerFinishesUsingItem",
@@ -8137,8 +8094,7 @@
         "files": [
           "src/main/java/net/mexicanfurry/backrooms/procedures/StomachDiscomfortEffectStartedappliedProcedure.java"
         ]
-      },
-      "path": "~/Backrooms"
+      }
     },
     {
       "name": "StomachDiscomfortOnEffectActiveTick",
@@ -8156,8 +8112,7 @@
         "files": [
           "src/main/java/net/mexicanfurry/backrooms/procedures/StomachDiscomfortOnEffectActiveTickProcedure.java"
         ]
-      },
-      "path": "~/Backrooms"
+      }
     },
     {
       "name": "Level0ManilaWallpaperBlock",
@@ -8457,7 +8412,7 @@
           "src/main/java/net/mexicanfurry/backrooms/procedures/NoClipCommandBackroomsLevelsProcedure.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "NoClipCommandBackroomsRooms",
@@ -8480,7 +8435,7 @@
           "src/main/java/net/mexicanfurry/backrooms/procedures/NoClipCommandBackroomsRoomsProcedure.java"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "SpawnLevel0Room5",
@@ -8512,7 +8467,7 @@
           "src/main/resources/data/backrooms/advancement/first_no_clip.json"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "AccidentalNoClip",
@@ -8525,7 +8480,7 @@
           "src/main/resources/data/backrooms/advancement/accidental_no_clip.json"
         ]
       },
-      "path": "~/Backrooms/Phenomena/No Clip"
+      "path": "~/Backrooms/Phenomena/Regular Phenomena/No Clip"
     },
     {
       "name": "EnterLevel0",
@@ -21844,87 +21799,6 @@
       }
     },
     {
-      "name": "MEGLevel0Book",
-      "type": "custombook",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "meg_level_0_book",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/client/MEGLevel0BookBookClientEvents.java",
-          "src/main/java/net/mexicanfurry/backrooms/item/MEGLevel0BookItem.java",
-          "src/main/resources/assets/backrooms/models/item/meg_level_0_book.json",
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGLevel0BookBookScreen.java"
-        ]
-      },
-      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
-    },
-    {
-      "name": "BackroomsAllArchives",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "backrooms_all_archives",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/Backrooms/Archives"
-    },
-    {
-      "name": "BackroomsAllOriginals",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "backrooms_all_originals",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/Backrooms/Archives/Originals"
-    },
-    {
-      "name": "BackroomsAllCopies",
-      "type": "tab",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "backrooms_all_copies",
-      "metadata": {
-        "files": []
-      },
-      "path": "~/Backrooms/Archives/Copies of Originals"
-    },
-    {
-      "name": "IMBHBasicSurvivalGuide",
-      "type": "custombook",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "imbh_basic_survival_guide",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/IMBHBasicSurvivalGuideBookScreen.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/IMBHBasicSurvivalGuideBookClientEvents.java",
-          "src/main/java/net/mexicanfurry/backrooms/item/IMBHBasicSurvivalGuideItem.java",
-          "src/main/resources/assets/backrooms/models/item/imbh_basic_survival_guide.json"
-        ]
-      },
-      "path": "~/Backrooms/Archives/Copies of Originals/I.M.B.H. Archives"
-    },
-    {
-      "name": "MEGManilaRoomBook",
-      "type": "custombook",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "meg_manila_room_book",
-      "metadata": {
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGManilaRoomBookBookScreen.java",
-          "src/main/java/net/mexicanfurry/backrooms/item/MEGManilaRoomBookItem.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/MEGManilaRoomBookBookClientEvents.java",
-          "src/main/resources/assets/backrooms/models/item/meg_manila_room_book.json"
-        ]
-      },
-      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
-    },
-    {
       "name": "Level0RedRoomsFluorescentLampLuminance",
       "type": "procedure",
       "compiles": true,
@@ -21976,52 +21850,1722 @@
       "path": "~/Backrooms/Levels/Level 0/Rooms/The Red Rooms"
     },
     {
-      "name": "MEGRedRoomsBook",
-      "type": "custombook",
+      "name": "BackroomsObjects",
+      "type": "tab",
       "compiles": true,
       "locked_code": false,
-      "registry_name": "meg_red_rooms_book",
+      "registry_name": "backrooms_objects",
       "metadata": {
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/item/MEGRedRoomsBookItem.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/MEGRedRoomsBookBookClientEvents.java",
-          "src/main/resources/assets/backrooms/models/item/meg_red_rooms_book.json",
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGRedRoomsBookBookScreen.java"
-        ]
+        "files": []
       },
-      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+      "path": "~/Backrooms/Objects"
     },
     {
-      "name": "MEGTheTormentBook",
-      "type": "custombook",
+      "name": "Almonds",
+      "type": "item",
       "compiles": true,
       "locked_code": false,
-      "registry_name": "meg_the_torment_book",
+      "registry_name": "almonds",
       "metadata": {
         "files": [
-          "src/main/resources/assets/backrooms/models/item/meg_the_torment_book.json",
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGTheTormentBookBookScreen.java",
-          "src/main/java/net/mexicanfurry/backrooms/item/MEGTheTormentBookItem.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/MEGTheTormentBookBookClientEvents.java"
+          "src/main/resources/assets/backrooms/models/item/almonds.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondsItem.java"
         ]
       },
-      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
     },
     {
-      "name": "MEGOfficeBook",
-      "type": "custombook",
+      "name": "MetalicBottle",
+      "type": "item",
       "compiles": true,
       "locked_code": false,
-      "registry_name": "meg_office_book",
+      "registry_name": "metalic_bottle",
       "metadata": {
         "files": [
-          "src/main/java/net/mexicanfurry/backrooms/item/MEGOfficeBookItem.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/MEGOfficeBookBookClientEvents.java",
-          "src/main/java/net/mexicanfurry/backrooms/client/gui/MEGOfficeBookBookScreen.java",
-          "src/main/resources/assets/backrooms/models/item/meg_office_book.json"
+          "src/main/resources/assets/backrooms/models/item/metalic_bottle.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/MetalicBottleItem.java"
         ]
       },
-      "path": "~/Backrooms/Archives/Originals/M.E.G. Archives"
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "GreyAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "grey_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/GreyAlmondWaterItem.java",
+          "src/main/resources/assets/backrooms/models/item/grey_almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "GreenAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/GreenAlmondWaterItem.java",
+          "src/main/resources/assets/backrooms/models/item/green_almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "RedAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/red_almond_water.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/RedAlmondWaterItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "BlueAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/BlueAlmondWaterItem.java",
+          "src/main/resources/assets/backrooms/models/item/blue_almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlteredAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "altered_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/altered_almond_water.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlteredAlmondWaterItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "ExpiredAlmondWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "expired_almond_water",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/expired_almond_water.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/ExpiredAlmondWaterItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "LargeGlassWater",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "large_glass_water",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/large_glass_water.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/LargeGlassWaterItem.java"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "LargeGlassWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "large_glass_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/large_glass_water.json",
+          "src/main/resources/data/backrooms/advancement/recipes/large_glass_water_recipe.json"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "AlmondWaterVictoriasKitchen",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_water_victorias_kitchen",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondWaterVictoriasKitchenItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_water_victorias_kitchen.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWater",
+      "type": "fluid",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_water",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/block/AlmondWaterBlock.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondWaterItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_water_bucket.json",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/types/AlmondWaterFluidType.java",
+          "src/main/resources/assets/backrooms/blockstates/almond_water.json",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/AlmondWaterFluid.java",
+          "src/main/resources/assets/backrooms/models/block/almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "MetalicBottleRightclickedOnBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metalic_bottle_rightclicked_on_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/MetalicBottleRightclickedOnBlockProcedure.java"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "AlmondCakeSlice",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_slice",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/almond_cake_slice.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCakeSliceItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCake",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/block/almond_cake.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_1.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_3.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_6.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_2.json",
+          "src/main/resources/assets/backrooms/blockstates/almond_cake.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/AlmondCakeBlock.java",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_5.json",
+          "src/main/resources/assets/backrooms/models/item/almond_cake.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_0.json",
+          "src/main/resources/data/backrooms/loot_table/blocks/almond_cake.json",
+          "src/main/resources/assets/backrooms/models/block/almond_cake_4.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCoffee",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_coffee",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/almond_coffee.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCoffeeItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondAntivenom",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_antivenom",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondAntivenomItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_antivenom.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "WarnysAlmondCandy",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warnys_almond_candy",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/warnys_almond_candy.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/WarnysAlmondCandyItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedCodFilet",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_crusted_cod_filet",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCrustedCodFiletItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_crusted_cod_filet.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedSalmonFilet",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_crusted_salmon_filet",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCrustedSalmonFiletItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_crusted_salmon_filet.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCupcake",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cupcake",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCupcakeItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_cupcake.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondJelly",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_jelly",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondJellyItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_jelly.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondSoda",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_soda",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondSodaItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_soda.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondTea",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_tea",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondTeaItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_tea.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "MetalicBottleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "metalic_bottle_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/metalic_bottle_recipe.json",
+          "src/main/resources/data/backrooms/recipe/metalic_bottle.json"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "AlmondToothpaste",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_toothpaste",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondToothpasteItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_toothpaste.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWine",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_wine",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/almond_wine.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondWineItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondRum",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_rum",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondRumItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_rum.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCorpNRG",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_corp_nrg",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondCorpNRGItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_corp_nrg.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "MaskedInk",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "masked_ink",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/masked_ink.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/MaskedInkItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondMilk",
+      "type": "fluid",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_milk",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/fluid/AlmondMilkFluid.java",
+          "src/main/resources/assets/backrooms/blockstates/almond_milk.json",
+          "src/main/resources/assets/backrooms/models/item/almond_milk_bucket.json",
+          "src/main/resources/assets/backrooms/models/block/almond_milk.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/AlmondMilkBlock.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondMilkItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/types/AlmondMilkFluidType.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondMilkBottle",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_milk_bottle",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondMilkBottleItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_milk_bottle.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondDew",
+      "type": "plant",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_dew",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/almond_dew.json",
+          "src/main/resources/assets/backrooms/models/block/almond_dew.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/AlmondDewBlock.java",
+          "src/main/resources/data/backrooms/loot_table/blocks/almond_dew.json",
+          "src/main/resources/assets/backrooms/blockstates/almond_dew.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondDewGel",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_dew_gel",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondDewGelItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_dew_gel.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "GreyAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "grey_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/grey_almond_water.json",
+          "src/main/resources/data/backrooms/advancement/recipes/grey_almond_water_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "GreenAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "green_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/green_almond_water_recipe.json",
+          "src/main/resources/data/backrooms/recipe/green_almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "RedAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "red_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/red_almond_water.json",
+          "src/main/resources/data/backrooms/advancement/recipes/red_almond_water_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "BlueAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "blue_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/blue_almond_water_recipe.json",
+          "src/main/resources/data/backrooms/recipe/blue_almond_water.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlteredAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "altered_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/altered_almond_water.json",
+          "src/main/resources/data/backrooms/advancement/recipes/altered_almond_water_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWaterVictoriasKitchenRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_water_victorias_kitchen_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_water_victorias_kitchen_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_water_victorias_kitchen.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "GreyAlmondWaterRecipe1",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "grey_almond_water_recipe_1",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/grey_almond_water_recipe_1.json",
+          "src/main/resources/data/backrooms/recipe/grey_almond_water_1.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeSliceRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_cake_slice_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_cake_slice.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_cake_slice_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_cake_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_cake.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCoffeeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_coffee_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_coffee_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_coffee.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondAntivenomRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_antivenom_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_antivenom_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_antivenom.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "WarnysAlmondCandyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "warnys_almond_candy_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/warnys_almond_candy.json",
+          "src/main/resources/data/backrooms/advancement/recipes/warnys_almond_candy_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeRecipe1",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_recipe_1",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_cake_recipe_1.json",
+          "src/main/resources/data/backrooms/recipe/almond_cake_1.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeRecipe2",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_recipe_2",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_cake_2.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_cake_recipe_2.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedCodFiletRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_crusted_cod_filet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_crusted_cod_filet_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_crusted_cod_filet.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedSalmonFiletRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_crusted_salmon_filet_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_crusted_salmon_filet_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_crusted_salmon_filet.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCupcakeRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_cupcake_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_cupcake_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_cupcake.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondJellyRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_jelly_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_jelly.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_jelly_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondSodaRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_soda_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_soda.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_soda_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondTeaRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_tea_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_tea.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_tea_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWineRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_wine_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_wine.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_wine_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondRumRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_rum_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_rum.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_rum_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCorpNRGRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": true,
+      "registry_name": "almond_corp_nrg_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almondcorp_nrg.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_corp_nrg_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "MaskedInkRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "masked_ink_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/masked_ink.json",
+          "src/main/resources/data/backrooms/advancement/recipes/masked_ink_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondMilkBottleRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_milk_bottle_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_milk_bottle.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_milk_bottle_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondMilkBucketRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_milk_bucket_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/almond_milk_bucket_recipe.json",
+          "src/main/resources/data/backrooms/recipe/almond_milk_bucket.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondDewGelRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_dew_gel_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/almond_dew_gel.json",
+          "src/main/resources/data/backrooms/advancement/recipes/almond_dew_gel_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "GreenAlmondWaterPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_almond_water_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GreenAlmondWaterPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "RedAlmondWaterPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "red_almond_water_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/RedAlmondWaterPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "BlueAlmondWaterPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_almond_water_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/BlueAlmondWaterPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlteredAlmondWaterPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "altered_almond_water_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlteredAlmondWaterPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "ExpiredAlmondWaterRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "expired_almond_water_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/expired_almond_water.json",
+          "src/main/resources/data/backrooms/advancement/recipes/expired_almond_water_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "ExpiredAlmondWaterPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "expired_almond_water_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/ExpiredAlmondWaterPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWaterMobplayerCollidesBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_water_mobplayer_collides_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondWaterMobplayerCollidesBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeSlicePlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_slice_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCakeSlicePlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCakeOnBlockRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cake_on_block_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "blockstate",
+            "type": "blockstate"
+          },
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCakeOnBlockRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCoffeePlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_coffee_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCoffeePlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondAntivenomPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_antivenom_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondAntivenomPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "WarnysAlmondCandyPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "warnys_almond_candy_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/WarnysAlmondCandyPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedCodFiletPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_crusted_cod_filet_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCrustedCodFiletPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCrustedSalmonFiletPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_crusted_salmon_filet_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCrustedSalmonFiletPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondCupcakePlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_cupcake_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCupcakePlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondJellyPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_jelly_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondJellyPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondSodaPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_soda_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondSodaPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondTeaPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_tea_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondTeaPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondWinePlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_wine_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondWinePlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlmondRumPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_rum_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondRumPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "Abstinence",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "abstinence",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/AbstinenceMobEffect.java"
+        ]
+      }
+    },
+    {
+      "name": "AbstinenceEffectStartedapplied",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "abstinence_effect_startedapplied",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AbstinenceEffectStartedappliedProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AbstinenceOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "abstinence_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AbstinenceOnEffectActiveTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AlmondCorpNRGPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_corp_nrg_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondCorpNRGPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AbstinenceEffectExpires",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "abstinence_effect_expires",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AbstinenceEffectExpiresProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AlmondMilkBottlePlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_milk_bottle_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlmondMilkBottlePlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "Toothbrush",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "toothbrush",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/toothbrush.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/ToothbrushItem.java"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "ToothbrushPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "toothbrush_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/ToothbrushPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "ToothbrushRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "toothbrush_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/toothbrush_recipe.json",
+          "src/main/resources/data/backrooms/recipe/toothbrush.json"
+        ]
+      },
+      "path": "~/Frontrooms"
+    },
+    {
+      "name": "Insomnia",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "insomnia",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/InsomniaMobEffect.java"
+        ]
+      }
+    },
+    {
+      "name": "InsomniaOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "insomnia_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/InsomniaOnEffectActiveTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "Addiction",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "addiction",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/AddictionMobEffect.java"
+        ]
+      }
+    },
+    {
+      "name": "AddictionEffectExpires",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "addiction_effect_expires",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AddictionEffectExpiresProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AddictionOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "addiction_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AddictionOnEffectActiveTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "Sleepiness",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sleepiness",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/SleepinessMobEffect.java"
+        ]
+      }
+    },
+    {
+      "name": "SleepinessOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sleepiness_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/SleepinessOnEffectActiveTickProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "InsomniaNSlepinessCondition",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "insomnia_n_slepiness_condition",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/InsomniaNSlepinessConditionProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AddictionEffectStartedapplied",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "addiction_effect_startedapplied",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AddictionEffectStartedappliedProcedure.java"
+        ]
+      }
+    },
+    {
+      "name": "AlomWotor",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "alom_wotor",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlomWotorItem.java",
+          "src/main/resources/assets/backrooms/models/item/alom_wotor.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "AlomWotorPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "alom_wotor_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/AlomWotorPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Almond Water"
+    },
+    {
+      "name": "SleepinessWhileSleeping",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "sleepiness_while_sleeping",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/SleepinessWhileSleepingProcedure.java"
+        ]
+      }
     }
   ],
   "variable_elements": [
@@ -22302,6 +23846,9 @@
       "CUSTOM:Level0RedCarpet"
     ],
     "BLOCKS:minecraft:mineable/axe": [
+      "~WoodenSlab@CUSTOM:WoodenSlab",
+      "~WoodenStairs@CUSTOM:WoodenStairs",
+      "~WoodenBlock@CUSTOM:WoodenBlock",
       "~Level0YellowWetCarpetBlock@CUSTOM:Level0YellowWetCarpetBlock",
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
@@ -22317,56 +23864,50 @@
       "~Level0ManilaWallpaperSlab@CUSTOM:Level0ManilaWallpaperSlab",
       "~Level0ManilaWallpaperStairs@CUSTOM:Level0ManilaWallpaperStairs",
       "~Level0ManilaWallpaperBlock@CUSTOM:Level0ManilaWallpaperBlock",
-      "~WoodBoards@CUSTOM:WoodBoards",
       "~Level0YellowWallpaperBlockBase@CUSTOM:Level0YellowWallpaperBlockBase",
       "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
       "~Level0YellowWetCarpetStairs@CUSTOM:Level0YellowWetCarpetStairs",
       "~Level0YellowWallpaperSlab@CUSTOM:Level0YellowWallpaperSlab",
       "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
-      "~WoodenSlab@CUSTOM:WoodenSlab",
-      "~WoodenStairs@CUSTOM:WoodenStairs",
-      "~WoodenBlock@CUSTOM:WoodenBlock",
       "~Level0YellowWallpaperBlock@CUSTOM:Level0YellowWallpaperBlock"
     ],
     "BLOCKS:minecraft:stairs": [
+      "~WoodenStairs@CUSTOM:WoodenStairs",
       "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
       "~Level0RedCarpetStairs@CUSTOM:Level0RedCarpetStairs",
       "~Level0RedWallpaperStairs@CUSTOM:Level0RedWallpaperStairs",
       "~Level0ManilaWallpaperStairs@CUSTOM:Level0ManilaWallpaperStairs",
       "~Level0YellowWetCarpetStairs@CUSTOM:Level0YellowWetCarpetStairs",
-      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs",
-      "~WoodenStairs@CUSTOM:WoodenStairs"
+      "~Level0YellowWallpaperStairs@CUSTOM:Level0YellowWallpaperStairs"
     ],
     "BLOCKS:minecraft:slabs": [
+      "~WoodenSlab@CUSTOM:WoodenSlab",
       "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
       "~Level0RedCarpetSlab@CUSTOM:Level0RedCarpetSlab",
       "~Level0RedWallpaperSlab@CUSTOM:Level0RedWallpaperSlab",
       "~Level0ManilaWallpaperSlab@CUSTOM:Level0ManilaWallpaperSlab",
       "~Level0YellowWetCarpetSlab@CUSTOM:Level0YellowWetCarpetSlab",
-      "~Level0YellowWallpaperSlab@CUSTOM:Level0YellowWallpaperSlab",
-      "~WoodenSlab@CUSTOM:WoodenSlab"
+      "~Level0YellowWallpaperSlab@CUSTOM:Level0YellowWallpaperSlab"
     ],
     "BLOCKS:minecraft:replaceable": [
-      "~NotWater@CUSTOM:NotWater"
+      "~NotWater@CUSTOM:NotWater",
+      "~AlmondMilk@CUSTOM:AlmondMilk",
+      "~AlmondWater@CUSTOM:AlmondWater"
     ],
     "ITEMS:minecraft:music_discs": [
+      "~Level0ManilaRoomMusicDisc@CUSTOM:Level0ManilaRoomMusicDisc",
       "~Level0RedRoomsMusicDisc@CUSTOM:Level0RedRoomsMusicDisc",
       "~Level0TheTormentMusicDisc@CUSTOM:Level0TheTormentMusicDisc",
       "~Level0TheOfficeMusicDisc@CUSTOM:Level0TheOfficeMusicDisc",
       "~Level0MusicDisc1@CUSTOM:Level0MusicDisc1",
-      "~Level0MusicDisc@CUSTOM:Level0MusicDisc",
-      "~Level0ManilaRoomMusicDisc@CUSTOM:Level0ManilaRoomMusicDisc"
+      "~Level0MusicDisc@CUSTOM:Level0MusicDisc"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
       "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
       "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs",
       "~WhiteDrywallBlock@CUSTOM:WhiteDrywallBlock"
-    ],
-    "BLOCKS:minecraft:overworld_carver_replaceables": [
-      "~Level0@Blocks.AIR",
-      "~Level0@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:planks": [
       "CUSTOM:WoodenBlock",
@@ -22375,23 +23916,100 @@
     "ITEMS:minecraft:planks": [
       "CUSTOM:WoodenBlock",
       "CUSTOM:VinylWoodBlock"
+    ],
+    "ITEMS:mod:almond_water": [
+      "CUSTOM:GreyAlmondWater",
+      "CUSTOM:GreenAlmondWater",
+      "CUSTOM:RedAlmondWater",
+      "CUSTOM:BlueAlmondWater"
+    ],
+    "ITEMS:minecraft:no_food_items": [
+      "Items.SLIME_BALL",
+      "Items.ROTTEN_FLESH",
+      "Items.ENDER_PEARL",
+      "Items.GHAST_TEAR",
+      "Items.NETHER_WART",
+      "Items.SPIDER_EYE",
+      "Items.FERMENTED_SPIDER_EYE",
+      "Items.BLAZE_POWDER",
+      "Items.MAGMA_CREAM"
+    ],
+    "ITEMS:c:fruits/almond": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:croptopiadelight:nuts": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:almonds": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:nuts": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:croptopia:nuts": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:crops/almond": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:nuts/almond": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:farm_and_charm:crops": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:crops": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:farm_and_charm:chop_sounds/vegetable": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:c:fruits": [
+      "CUSTOM:Almonds"
+    ],
+    "ITEMS:croptopiadelight:fruits": [
+      "CUSTOM:Almonds"
+    ],
+    "BLOCKS:minecraft:overworld_carver_replaceables": [
+      "~Level0@Blocks.AIR",
+      "~Level0@Blocks.STONE#0"
+    ],
+    "ITEMS:c:coffee_beans": [
+      "EXTERNAL:herbalbrews:coffee_beans"
+    ],
+    "ITEMS:c:flour": [
+      "EXTERNAL:refurbished_furniture:wheat_flour",
+      "EXTERNAL:create:wheat_flour"
+    ],
+    "ITEMS:c:dough": [
+      "EXTERNAL:refurbished_furniture:dough",
+      "EXTERNAL:create:dough",
+      "EXTERNAL:farmersdelight:wheat_dough",
+      "EXTERNAL:croptopia:dough"
+    ],
+    "ITEMS:c:drinks/milk": [
+      "CUSTOM:AlmondMilk.bucket",
+      "CUSTOM:AlmondMilkBottle"
+    ],
+    "ITEMS:croptopiadelight:milk": [
+      "CUSTOM:AlmondMilkBottle",
+      "CUSTOM:AlmondMilk.bucket"
+    ],
+    "ITEMS:c:drinks": [
+      "CUSTOM:AlmondMilk.bucket",
+      "CUSTOM:AlmondMilkBottle"
+    ],
+    "ITEMS:minecraft:enchantable/durability": [
+      "~Toothbrush@CUSTOM:Toothbrush"
     ]
   },
   "tab_element_order": {
-    "TRANSPORTATION": [
-      "WoodBoards",
-      "FluorescentLamp"
-    ],
-    "MATERIALS": [
-      "WoodBoards",
-      "FluorescentLampShard",
-      "Battery"
-    ],
+    "TRANSPORTATION": [],
+    "MATERIALS": [],
     "CUSTOM:BackroomsBlocks": [
       "WoodenBlock",
       "WoodenStairs",
       "WoodenSlab",
-      "WoodBoards",
       "Level0YellowWallpaperBlockBase",
       "Level0YellowWallpaperBlock",
       "Level0YellowWallpaperStairs",
@@ -22422,8 +24040,11 @@
       "TheTormentStatue"
     ],
     "CUSTOM:BackroomsItems": [
-      "WoodBoards",
-      "FluorescentLampShard",
+      "Battery",
+      "FlashlightOff",
+      "Toothbrush",
+      "MetalicBottle",
+      "LargeGlassWater",
       "Level0YellowWallpaperRoll",
       "Level0ManilaWallpaperRoll",
       "Level0ManilaWallpaperRoll1",
@@ -22432,6 +24053,7 @@
       "Level0RedCarpet",
       "NotWaterBottle",
       "NotWater",
+      "FluorescentLampShard",
       "PowderedPlaster",
       "PlasterPaste",
       "CrossNecklace",
@@ -22442,23 +24064,37 @@
       "Level0TheOfficeMusicDisc",
       "Level0TheTormentMusicDisc"
     ],
-    "CUSTOM:BackroomsAllArchives": [
-      "MEGLevel0Book",
-      "MEGManilaRoomBook",
-      "MEGRedRoomsBook",
-      "MEGTheTormentBook",
-      "MEGOfficeBook",
-      "IMBHBasicSurvivalGuide"
-    ],
-    "CUSTOM:BackroomsAllOriginals": [
-      "MEGLevel0Book",
-      "MEGManilaRoomBook",
-      "MEGRedRoomsBook",
-      "MEGTheTormentBook",
-      "MEGOfficeBook"
-    ],
-    "CUSTOM:BackroomsAllCopies": [
-      "IMBHBasicSurvivalGuide"
+    "CUSTOM:BackroomsObjects": [
+      "Almonds",
+      "GreyAlmondWater",
+      "GreenAlmondWater",
+      "RedAlmondWater",
+      "BlueAlmondWater",
+      "AlteredAlmondWater",
+      "ExpiredAlmondWater",
+      "AlmondWaterVictoriasKitchen",
+      "AlmondWater",
+      "AlmondAntivenom",
+      "AlmondCakeSlice",
+      "AlmondCake",
+      "WarnysAlmondCandy",
+      "AlmondCoffee",
+      "AlmondCrustedCodFilet",
+      "AlmondCrustedSalmonFilet",
+      "AlmondCupcake",
+      "AlmondJelly",
+      "AlmondSoda",
+      "AlmondTea",
+      "AlmondToothpaste",
+      "AlmondWine",
+      "AlmondRum",
+      "AlmondCorpNRG",
+      "MaskedInk",
+      "AlmondMilkBottle",
+      "AlmondMilk",
+      "AlmondDew",
+      "AlmondDewGel",
+      "AlomWotor"
     ]
   },
   "language_map": {
@@ -22481,7 +24117,6 @@
       "block.backrooms.level_0_fluorescent_lamp": "Fluorescent Lamp",
       "block.backrooms.level_0_ceiling": "Suspended Ceiling",
       "block.backrooms.level_0_yellow_wallpaper_block_base": "Yellow Upholstered Block",
-      "block.backrooms.wood_boards": "Wood Boards",
       "gamerule.spontaneousNoClip.description": "Enables or disables the option to do NoClip spontaneously",
       "gamerule.spontaneousNoClip": "doSpontaneousNoClip",
       "biome.backrooms.level_0_the_lobby": "Lobby",
@@ -22624,15 +24259,82 @@
       "item.backrooms.level_0_the_torment_music_disc": "Music Disc",
       "item.backrooms.level_0_the_torment_music_disc.desc": "Mexican Furry – Eternal Sorrow",
       "subtitles.backrooms.record.eternal_sorrow": "By: Mexican Furry",
-      "item.backrooms.meg_level_0_book": "M.E.G. – Level 0",
-      "item_group.backrooms.backrooms_all_archives": "Backrooms | All Archives",
-      "item_group.backrooms.backrooms_all_originals": "Backrooms | All Originals",
-      "item_group.backrooms.backrooms_all_copies": "Backrooms | All Copies",
-      "item.backrooms.imbh_basic_survival_guide": "I.M.B.H. – Survival Guide",
-      "item.backrooms.meg_manila_room_book": "M.E.G. – The Manila Room",
-      "item.backrooms.meg_red_rooms_book": "M.E.G. – The Red Rooms",
-      "item.backrooms.meg_the_torment_book": "M.E.G. – The Torment",
-      "item.backrooms.meg_office_book": "M.E.G. – The Office"
+      "item_group.backrooms.backrooms_objects": "Backrooms | Objects",
+      "gui.backrooms.back_os_level_0_wiki_1.label_level_0_also_known_as_yellow_h": "Level 0, also known as “Yellow Hell,” is the",
+      "gui.backrooms.back_os_level_0_wiki_1.label_first_documented_level_in_the_ba": "first documented level in the Backrooms",
+      "gui.backrooms.back_os_level_0_wiki_1.label_and_the_most_common_entry_point": "and the most common entry point",
+      "gui.backrooms.back_os_level_0_wiki_1.label_while_attempting_to_retrace_one": "personal belongings of explorers have been found.",
+      "gui.backrooms.back_os_level_0_wiki_4.label_safe": "yellow wallpaper. The carpet, which is a",
+      "gui.backrooms.back_os_level_0_wiki_4.label_line_and_end_up_back_at_the_star": "are easy to remove. The lighting on this",
+      "gui.backrooms.back_os_level_0_wiki_4.label_unsecured": "single piece, remains constantly damp and may",
+      "gui.backrooms.back_os_level_0_wiki_4.label_while_attempting_to_retrace_one": "level consists of fluorescent lamps, which",
+      "gui.backrooms.back_os_level_0_wiki_4.label_own_it_is_possible_to_walk_in_a": "ceiling consists of drop ceiling panels that",
+      "gui.backrooms.back_os_level_0_wiki_4.label_unconfirmed_entities": "harbor mold; the liquid soaking it is not",
+      "gui.backrooms.back_os_level_0_wiki_4.label_within_the_level_the_structure": "water, so it is unfit for consumption. The",
+      "gui.backrooms.back_os_level_0_wiki_3.button_empty": "\u003e\u003e",
+      "gui.backrooms.back_os_level_0_wiki_3.label_line_and_end_up_back_at_the_star": "though the lack of records could be a",
+      "gui.backrooms.back_os_level_0_wiki_3.label_while_attempting_to_retrace_one": "consequence of that very isolation.",
+      "gui.backrooms.back_os_manila_room_wiki_2.label_line_and_end_up_back_at_the_star": "with support from the M.E.G., uses the room",
+      "gui.backrooms.back_os_manila_room_wiki_2.label_unsecured": "is furnished with armchairs, a desk, a table",
+      "gui.backrooms.back_os_manila_room_wiki_2.label_unconfirmed_entities": "with two chairs, and a counter with drawers—a",
+      "gui.backrooms.back_os_manila_room_wiki_2.label_within_the_level_the_structure": "place where notes left by explorers and",
+      "gui.backrooms.back_os_manila_room_wiki_2.label_own_it_is_possible_to_walk_in_a": "wanderers have been discovered. The I.M.B.H.,",
+      "gui.backrooms.back_os_manila_room_wiki_5.label_within_the_level_the_structure": "of continuous walking, the probability of",
+      "gui.backrooms.back_os_manila_room_wiki_5.button_empty": "\u003e\u003e",
+      "gui.backrooms.back_os_manila_room_wiki_5.label_own_it_is_possible_to_walk_in_a": "finding it is a mere 15%, and only 12% of",
+      "gui.backrooms.back_os_manila_room_wiki_5.label_line_and_end_up_back_at_the_star": "those who enter the level ever succeed.",
+      "gui.backrooms.back_os_manila_room_wiki_5.label_unconfirmed_entities": "the level’s shifting layout. After 24 hours",
+      "gui.backrooms.back_os_red_rooms_wiki_2.label_own_it_is_possible_to_walk_in_a": "entirely; what little is known is that the",
+      "gui.backrooms.back_os_red_rooms_wiki_2.label_unconfirmed_entities": "communications from M.E.G. explorers",
+      "gui.backrooms.back_os_red_rooms_wiki_2.label_within_the_level_the_structure": "gradually degraded until they were lost",
+      "gui.backrooms.back_os_red_rooms_wiki_2.label_line_and_end_up_back_at_the_star": "lighting is dim and fades away, leaving the",
+      "gui.backrooms.back_os_red_rooms_wiki_3.label_line_and_end_up_back_at_the_star": "lighting is dim and fades away, leaving the",
+      "gui.backrooms.back_os_red_rooms_wiki_3.button_empty": "\u003e\u003e",
+      "item.backrooms.almonds": "Almonds",
+      "item.backrooms.metalic_bottle": "Metalic Bottle",
+      "item.backrooms.grey_almond_water": "Almond Water",
+      "item.backrooms.green_almond_water": "Almond Water",
+      "item.backrooms.red_almond_water": "Almond Water",
+      "item.backrooms.blue_almond_water": "Almond Water",
+      "item.backrooms.altered_almond_water": "Almond Water",
+      "item.backrooms.expired_almond_water": "Almond Water",
+      "item.backrooms.large_glass_water": "Large Glass Water",
+      "item.backrooms.almond_water_victorias_kitchen": "Almond Water: Victoria\u0027s Kitchen",
+      "fluid_type.backrooms.almond_water": "Almond Water",
+      "item.backrooms.almond_water_bucket": "Almond Water Bucket",
+      "block.backrooms.almond_water": "Almond Water",
+      "fluid.backrooms.almond_water": "Almond Water",
+      "item.backrooms.almond_cake_slice": "Almond Cake Slice",
+      "block.backrooms.almond_cake": "Almond Cake",
+      "item.backrooms.almond_coffee": "Almond Coffee",
+      "item.backrooms.almond_antivenom": "Almond Antivenom",
+      "item.backrooms.warnys_almond_candy": "Warny\u0027s Almond Candy",
+      "item.backrooms.almond_crusted_cod_filet": "Almond-Crusted Cod Filet",
+      "item.backrooms.almond_crusted_salmon_filet": "Almond-Crusted Salmon Filet",
+      "item.backrooms.almond_cupcake": "Almond Cupcake",
+      "item.backrooms.almond_jelly": "Almond Jelly",
+      "item.backrooms.almond_soda": "Almond Soda",
+      "item.backrooms.almond_tea": "Almond Tea",
+      "item.backrooms.almond_toothpaste": "Almond Toothpaste",
+      "item.backrooms.almond_wine": "Almond Wine",
+      "item.backrooms.almond_rum": "Almond Rum",
+      "item.backrooms.almond_corp_nrg": "AlmondCorp NRG",
+      "item.backrooms.masked_ink": "Masked Ink",
+      "block.backrooms.almond_milk": "Almond Milk",
+      "fluid.backrooms.almond_milk": "Almond Milk",
+      "fluid_type.backrooms.almond_milk": "Almond Milk",
+      "item.backrooms.almond_milk_bucket": "Almond Milk Bucket",
+      "item.backrooms.almond_milk_bottle": "Almond Milk Bottle",
+      "block.backrooms.almond_dew": "Almond Dew",
+      "item.backrooms.almond_dew_gel": "Almond Dew Gel",
+      "effect.backrooms.abstinence": "Abstinence",
+      "item.backrooms.almond_toothpaste.description_0": "You need a toothbrush.",
+      "item.backrooms.toothbrush": "Toothbrush",
+      "item.backrooms.toothbrush.description_0": "You need toothpaste.",
+      "effect.backrooms.insomnia": "Insomnia",
+      "effect.backrooms.addiction": "Addiction",
+      "effect.backrooms.sleepiness": "Sleepiness",
+      "item.backrooms.alom_wotor": "Alom Wotor"
     }
   },
   "metadata": {
@@ -22670,8 +24372,8 @@
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModTabs.java",
       "src/main/java/net/mexicanfurry/backrooms/world/BlackHoleManager.java",
       "src/main/resources/backrooms.mixins.json",
-      "src/main/java/net/mexicanfurry/backrooms/ai/MoveToStructureGoal.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModSounds.java",
+      "src/main/java/net/mexicanfurry/backrooms/ai/MoveToStructureGoal.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mexicanfurry/backrooms/client/RenderUtils.java",
       "src/main/resources/assets/backrooms/sounds.json",
@@ -22743,18 +24445,149 @@
           },
           {
             "name": "Entities",
-            "children": []
+            "children": [
+              {
+                "name": "Regular Entities",
+                "children": [
+                  {
+                    "name": "Windows",
+                    "children": []
+                  },
+                  {
+                    "name": "Smilers",
+                    "children": [
+                      {
+                        "name": "Frowners",
+                        "children": []
+                      },
+                      {
+                        "name": "Rattlers",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Deathmoths",
+                    "children": []
+                  },
+                  {
+                    "name": "Clumps",
+                    "children": [
+                      {
+                        "name": "Amalgamations",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Cameraman",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           {
             "name": "Objects",
-            "children": []
+            "children": [
+              {
+                "name": "Regular Objects",
+                "children": [
+                  {
+                    "name": "Almond Water",
+                    "children": []
+                  },
+                  {
+                    "name": "Level Keys",
+                    "children": []
+                  },
+                  {
+                    "name": "Smiler Repellent",
+                    "children": []
+                  },
+                  {
+                    "name": "Deuclidators",
+                    "children": []
+                  },
+                  {
+                    "name": "Somnium Mortuorum",
+                    "children": []
+                  },
+                  {
+                    "name": "Percentage Gauges",
+                    "children": []
+                  },
+                  {
+                    "name": "Candy",
+                    "children": []
+                  },
+                  {
+                    "name": "Greek Fire",
+                    "children": []
+                  },
+                  {
+                    "name": "Candies of Sanity",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           {
             "name": "Phenomena",
             "children": [
               {
-                "name": "No Clip",
-                "children": []
+                "name": "Regular Phenomena",
+                "children": [
+                  {
+                    "name": "No Clip",
+                    "children": []
+                  },
+                  {
+                    "name": "Directed Control",
+                    "children": []
+                  },
+                  {
+                    "name": "Blood Moons",
+                    "children": []
+                  },
+                  {
+                    "name": "Happy Dance",
+                    "children": []
+                  },
+                  {
+                    "name": "Spiderposting",
+                    "children": []
+                  },
+                  {
+                    "name": "Back-Net",
+                    "children": []
+                  },
+                  {
+                    "name": "Antigravity",
+                    "children": []
+                  },
+                  {
+                    "name": "Cameras Obscurity",
+                    "children": []
+                  },
+                  {
+                    "name": "Variable Flow",
+                    "children": []
+                  },
+                  {
+                    "name": "Agglomeration",
+                    "children": []
+                  },
+                  {
+                    "name": "Wireless Network",
+                    "children": []
+                  },
+                  {
+                    "name": "Zeitdilatation",
+                    "children": []
+                  }
+                ]
               }
             ]
           },
@@ -22763,21 +24596,11 @@
             "children": [
               {
                 "name": "Originals",
-                "children": [
-                  {
-                    "name": "M.E.G. Archives",
-                    "children": []
-                  }
-                ]
+                "children": []
               },
               {
                 "name": "Copies of Originals",
-                "children": [
-                  {
-                    "name": "I.M.B.H. Archives",
-                    "children": []
-                  }
-                ]
+                "children": []
               },
               {
                 "name": "Copies of Copies",
@@ -22796,7 +24619,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.001",
+    "version": "0.5.0.002",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
@@ -22804,13 +24627,15 @@
     "serverSideOnly": false,
     "modPicture": "backrooms_icon",
     "requiredMods": [
+      "farmersdelight",
       "immersive_portals_core",
-      "dimworldborder",
-      "curios"
+      "curios",
+      "croptopiadelight"
     ],
     "dependencies": [
       "tombstone",
       "pfm",
+      "dimworldborder",
       "mcwdoors",
       "refurbished_furniture"
     ],

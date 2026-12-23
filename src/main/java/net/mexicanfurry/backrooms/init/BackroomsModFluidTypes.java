@@ -9,9 +9,13 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.fluids.FluidType;
 
 import net.mexicanfurry.backrooms.fluid.types.NotWaterFluidType;
+import net.mexicanfurry.backrooms.fluid.types.AlmondWaterFluidType;
+import net.mexicanfurry.backrooms.fluid.types.AlmondMilkFluidType;
 import net.mexicanfurry.backrooms.BackroomsMod;
 
 public class BackroomsModFluidTypes {
 	public static final DeferredRegister<FluidType> REGISTRY = DeferredRegister.create(NeoForgeRegistries.FLUID_TYPES, BackroomsMod.MODID);
 	public static final DeferredHolder<FluidType, FluidType> NOT_WATER_TYPE = REGISTRY.register("not_water", NotWaterFluidType::new);
+	public static final DeferredHolder<FluidType, FluidType> ALMOND_WATER_TYPE = REGISTRY.register("almond_water", AlmondWaterFluidType::new);
+	public static final DeferredHolder<FluidType, FluidType> ALMOND_MILK_TYPE = REGISTRY.register("almond_milk", AlmondMilkFluidType::new);
 }

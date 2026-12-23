@@ -26,7 +26,6 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> LEVEL_0_FLUORESCENT_LAMP;
 	public static final DeferredBlock<Block> LEVEL_0_CEILING;
 	public static final DeferredBlock<Block> LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE;
-	public static final DeferredBlock<Block> WOOD_BOARDS;
 	public static final DeferredBlock<Block> FLASHLIGHT_LIGHT;
 	public static final DeferredBlock<Block> NOT_WATER;
 	public static final DeferredBlock<Block> LEVEL_0_MANILA_WALLPAPER_BLOCK;
@@ -51,6 +50,10 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> REMOVABLE_CEILING_PANELS;
 	public static final DeferredBlock<Block> LEVEL_0_OFFICE_FLUORESCENT_LAMP;
 	public static final DeferredBlock<Block> THE_TORMENT_STATUE;
+	public static final DeferredBlock<Block> ALMOND_WATER;
+	public static final DeferredBlock<Block> ALMOND_CAKE;
+	public static final DeferredBlock<Block> ALMOND_MILK;
+	public static final DeferredBlock<Block> ALMOND_DEW;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -65,7 +68,6 @@ public class BackroomsModBlocks {
 		LEVEL_0_FLUORESCENT_LAMP = REGISTRY.register("level_0_fluorescent_lamp", Level0FluorescentLampBlock::new);
 		LEVEL_0_CEILING = REGISTRY.register("level_0_ceiling", Level0CeilingBlock::new);
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK_BASE = REGISTRY.register("level_0_yellow_wallpaper_block_base", Level0YellowWallpaperBlockBaseBlock::new);
-		WOOD_BOARDS = REGISTRY.register("wood_boards", WoodBoardsBlock::new);
 		FLASHLIGHT_LIGHT = REGISTRY.register("flashlight_light", FlashlightLightBlock::new);
 		NOT_WATER = REGISTRY.register("not_water", NotWaterBlock::new);
 		LEVEL_0_MANILA_WALLPAPER_BLOCK = REGISTRY.register("level_0_manila_wallpaper_block", Level0ManilaWallpaperBlockBlock::new);
@@ -90,6 +92,10 @@ public class BackroomsModBlocks {
 		REMOVABLE_CEILING_PANELS = REGISTRY.register("removable_ceiling_panels", RemovableCeilingPanelsBlock::new);
 		LEVEL_0_OFFICE_FLUORESCENT_LAMP = REGISTRY.register("level_0_office_fluorescent_lamp", Level0OfficeFluorescentLampBlock::new);
 		THE_TORMENT_STATUE = REGISTRY.register("the_torment_statue", TheTormentStatueBlock::new);
+		ALMOND_WATER = REGISTRY.register("almond_water", AlmondWaterBlock::new);
+		ALMOND_CAKE = REGISTRY.register("almond_cake", AlmondCakeBlock::new);
+		ALMOND_MILK = REGISTRY.register("almond_milk", AlmondMilkBlock::new);
+		ALMOND_DEW = REGISTRY.register("almond_dew", AlmondDewBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

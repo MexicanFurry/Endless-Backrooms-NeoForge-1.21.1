@@ -12,8 +12,7 @@
     "name": "Fluorescent Lamp Shards",
     "rarity": "COMMON",
     "creativeTabs": [
-      "CUSTOM:BackroomsItems",
-      "MATERIALS"
+      "CUSTOM:BackroomsItems"
     ],
     "stackSize": 64,
     "enchantability": 0,

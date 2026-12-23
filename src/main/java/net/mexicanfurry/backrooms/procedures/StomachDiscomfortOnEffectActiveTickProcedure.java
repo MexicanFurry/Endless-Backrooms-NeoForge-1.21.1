@@ -10,6 +10,6 @@ public class StomachDiscomfortOnEffectActiveTickProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-			_entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 20, 0, false, false));
+			_entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, 0, false, false));
 	}
 }
