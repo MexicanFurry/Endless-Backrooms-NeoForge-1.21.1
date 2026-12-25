@@ -5,14 +5,19 @@ package net.mexicanfurry.backrooms.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 
 import net.mexicanfurry.backrooms.BackroomsMod;
 
+@EventBusSubscriber
 public class BackroomsModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BackroomsMod.MODID);
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_BLOCKS = REGISTRY.register("backrooms_blocks",
@@ -32,6 +37,9 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_WALLPAPER_BLOCK.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_WALLPAPER_STAIRS.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_RED_WALLPAPER_SLAB.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_BLOCK.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_STAIRS.get().asItem());
+				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_SLAB.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_YELLOW_WET_CARPET_BLOCK.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_YELLOW_WET_CARPET_STAIRS.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_YELLOW_WET_CARPET_SLAB.get().asItem());
@@ -41,11 +49,10 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.VINYL_WOOD_BLOCK.get().asItem());
 				tabData.accept(BackroomsModBlocks.VINYL_WOOD_STAIRS.get().asItem());
 				tabData.accept(BackroomsModBlocks.VINYL_WOOD_SLAB.get().asItem());
-				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_BLOCK.get().asItem());
-				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_STAIRS.get().asItem());
-				tabData.accept(BackroomsModBlocks.WHITE_DRYWALL_SLAB.get().asItem());
 				tabData.accept(BackroomsModBlocks.LEVEL_0_CEILING.get().asItem());
 				tabData.accept(BackroomsModBlocks.REMOVABLE_CEILING_PANELS.get().asItem());
+				tabData.accept(BackroomsModBlocks.VENTILATION.get().asItem());
+				tabData.accept(BackroomsModBlocks.VENTILATION_GRILLE.get().asItem());
 				tabData.accept(BackroomsModBlocks.FLUORESCENT_LAMP.get().asItem());
 				tabData.accept(BackroomsModBlocks.THE_TORMENT_STATUE.get().asItem());
 			}).build());
@@ -107,5 +114,15 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.ALMOND_DEW.get().asItem());
 				tabData.accept(BackroomsModItems.ALMOND_DEW_GEL.get());
 				tabData.accept(BackroomsModItems.ALOM_WOTOR.get());
+				tabData.accept(BackroomsModItems.LEVEL_0_KEY.get());
 			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
+
+	@SubscribeEvent
+	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
+		if (tabData.getTabKey() == CreativeModeTabs.OP_BLOCKS) {
+			if (tabData.hasPermissions()) {
+				tabData.accept(BackroomsModBlocks.LEVEL_0_DOOR.get().asItem());
+			}
+		}
+	}
 }

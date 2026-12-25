@@ -234,5 +234,10 @@
   "effect.backrooms.insomnia": "Insomnia",
   "effect.backrooms.addiction": "Addiction",
   "effect.backrooms.sleepiness": "Sleepiness",
-  "item.backrooms.alom_wotor": "Alom Wotor"
+  "item.backrooms.alom_wotor": "Alom Wotor",
+  "block.backrooms.level_0_door": "Level Door",
+  "item.backrooms.level_0_key": "Level Key",
+  "block.backrooms.ventilation": "Ventilation",
+  "block.backrooms.ventilation_grille": "Ventilation Grille",
+  "subtitles.backrooms.entity.player.brushing_teeth": "A player brushing his teeth."
 }

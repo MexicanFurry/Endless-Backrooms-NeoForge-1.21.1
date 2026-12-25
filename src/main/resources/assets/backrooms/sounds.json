@@ -178,5 +178,14 @@
         "stream": true
       }
     ]
+  },
+  "backrooms.entity.player.brushing_teeth": {
+    "subtitle": "subtitles.backrooms.entity.player.brushing_teeth",
+    "sounds": [
+      {
+        "name": "backrooms:brushing_teeth",
+        "stream": false
+      }
+    ]
   }
 }

@@ -29,4 +29,8 @@ public class FlashlightOnItem extends Item {
 		if (selected)
 			FlashlightOnItemInHandTickProcedure.execute(world, entity);
 	}
+
+	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+		return slotChanged && !oldStack.equals(newStack);
+	}
 }

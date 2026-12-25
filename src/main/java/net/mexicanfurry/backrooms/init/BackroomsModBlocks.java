@@ -54,6 +54,9 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> ALMOND_CAKE;
 	public static final DeferredBlock<Block> ALMOND_MILK;
 	public static final DeferredBlock<Block> ALMOND_DEW;
+	public static final DeferredBlock<Block> LEVEL_0_DOOR;
+	public static final DeferredBlock<Block> VENTILATION;
+	public static final DeferredBlock<Block> VENTILATION_GRILLE;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -96,6 +99,9 @@ public class BackroomsModBlocks {
 		ALMOND_CAKE = REGISTRY.register("almond_cake", AlmondCakeBlock::new);
 		ALMOND_MILK = REGISTRY.register("almond_milk", AlmondMilkBlock::new);
 		ALMOND_DEW = REGISTRY.register("almond_dew", AlmondDewBlock::new);
+		LEVEL_0_DOOR = REGISTRY.register("level_0_door", Level0DoorBlock::new);
+		VENTILATION = REGISTRY.register("ventilation", VentilationBlock::new);
+		VENTILATION_GRILLE = REGISTRY.register("ventilation_grille", VentilationGrilleBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

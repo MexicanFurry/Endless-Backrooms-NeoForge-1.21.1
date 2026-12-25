@@ -53,4 +53,8 @@ public class NotWaterBottleItem extends Item {
 			return itemstack;
 		}
 	}
+
+	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+		return slotChanged && !oldStack.equals(newStack);
+	}
 }

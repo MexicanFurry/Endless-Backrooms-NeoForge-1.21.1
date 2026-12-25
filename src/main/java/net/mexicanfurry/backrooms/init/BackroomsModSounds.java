@@ -53,4 +53,6 @@ public class BackroomsModSounds {
 			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("backrooms", "backrooms.music.work_environment")));
 	public static final DeferredHolder<SoundEvent, SoundEvent> BACKROOMS_RECORD_ETERNAL_SORROW = REGISTRY.register("backrooms.record.eternal_sorrow",
 			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("backrooms", "backrooms.record.eternal_sorrow")));
+	public static final DeferredHolder<SoundEvent, SoundEvent> BACKROOMS_ENTITY_PLAYER_BRUSHING_TEETH = REGISTRY.register("backrooms.entity.player.brushing_teeth",
+			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("backrooms", "backrooms.entity.player.brushing_teeth")));
 }

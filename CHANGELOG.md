@@ -1,3 +1,24 @@
+# 0.5.0.003
+
+## ❇️ Added
+- **Objects:**
+  - Level Keys
+    - Level 0 Key & Door
+- **Structures:**
+  - Small Office in the Frontrooms (Surface)
+- **Others:**
+  - A new sound when brushing your teeth.
+## 🔄️ Changed
+*[N/A]*
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+- Objects recipes.
+## 🛠️ Fixed
+*[N/A]*
+
+***
+
 # 0.5.0.002
 
 ## ❇️ Added
