@@ -15853,25 +15853,6 @@
       "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
     },
     {
-      "name": "EternalTormentOnEffectActiveTick",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "eternal_torment_on_effect_active_tick",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/procedures/EternalTormentOnEffectActiveTickProcedure.java"
-        ]
-      },
-      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
-    },
-    {
       "name": "Level0CustomWorldSize",
       "type": "procedure",
       "compiles": true,
@@ -23176,30 +23157,6 @@
       }
     },
     {
-      "name": "Level0Door",
-      "type": "block",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "level_0_door",
-      "metadata": {
-        "files": [
-          "src/main/resources/assets/backrooms/models/block/level_0_door_top_left_open.json",
-          "src/main/resources/data/backrooms/loot_table/blocks/level_0_door.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_top_right_open.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_bottom_left.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_top_right.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_bottom_left_open.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_bottom_right.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_bottom_right_open.json",
-          "src/main/resources/assets/backrooms/blockstates/level_0_door.json",
-          "src/main/resources/assets/backrooms/models/block/level_0_door_top_left.json",
-          "src/main/java/net/mexicanfurry/backrooms/block/Level0DoorBlock.java",
-          "src/main/resources/assets/backrooms/models/item/level_0_door.json"
-        ]
-      },
-      "path": "~/Backrooms/Objects/Regular Objects/Level Keys/Level Doors"
-    },
-    {
       "name": "Level0Key",
       "type": "item",
       "compiles": true,
@@ -23209,41 +23166,6 @@
         "files": [
           "src/main/java/net/mexicanfurry/backrooms/item/Level0KeyItem.java",
           "src/main/resources/assets/backrooms/models/item/level_0_key.json"
-        ]
-      },
-      "path": "~/Backrooms/Objects/Regular Objects/Level Keys"
-    },
-    {
-      "name": "Level0KeyRightclickedOnBlock",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "level_0_key_rightclicked_on_block",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          },
-          {
-            "name": "x",
-            "type": "number"
-          },
-          {
-            "name": "y",
-            "type": "number"
-          },
-          {
-            "name": "z",
-            "type": "number"
-          },
-          {
-            "name": "world",
-            "type": "world"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/procedures/Level0KeyRightclickedOnBlockProcedure.java"
         ]
       },
       "path": "~/Backrooms/Objects/Regular Objects/Level Keys"
@@ -23311,25 +23233,6 @@
         ]
       },
       "path": "~/Frontrooms"
-    },
-    {
-      "name": "Level0DoorOnBlockRightclicked",
-      "type": "procedure",
-      "compiles": true,
-      "locked_code": false,
-      "registry_name": "level_0_door_on_block_rightclicked",
-      "metadata": {
-        "dependencies": [
-          {
-            "name": "entity",
-            "type": "entity"
-          }
-        ],
-        "files": [
-          "src/main/java/net/mexicanfurry/backrooms/procedures/Level0DoorOnBlockRightclickedProcedure.java"
-        ]
-      },
-      "path": "~/Backrooms/Objects/Regular Objects/Level Keys/Level Doors"
     },
     {
       "name": "SmallOffice",
@@ -23426,6 +23329,236 @@
         ]
       },
       "path": "~/Frontrooms"
+    },
+    {
+      "name": "Level0KeyRightclickedOnBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "level_0_key_rightclicked_on_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/Level0KeyRightclickedOnBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Level Keys"
+    },
+    {
+      "name": "NullGlass",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "null_glass",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/block/null_glass.json",
+          "src/main/resources/data/backrooms/loot_table/blocks/null_glass.json",
+          "src/main/resources/assets/backrooms/models/item/null_glass.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/NullGlassBlock.java",
+          "src/main/resources/assets/backrooms/blockstates/null_glass.json"
+        ]
+      },
+      "path": "~/Backrooms/Null Blocks"
+    },
+    {
+      "name": "PercentageMeter",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "percentage_meter",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/percentage_meter.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/PercentageMeterItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Percentage Meters"
+    },
+    {
+      "name": "PercentageMeterScreen",
+      "type": "gui",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "percentage_meter_screen",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/network/PercentageMeterScreenButtonMessage.java",
+          "src/main/java/net/mexicanfurry/backrooms/world/inventory/PercentageMeterScreenMenu.java",
+          "src/main/java/net/mexicanfurry/backrooms/client/gui/PercentageMeterScreenScreen.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Percentage Meters"
+    },
+    {
+      "name": "PercentageMeterRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "percentage_meter_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/PercentageMeterRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Percentage Meters"
+    },
+    {
+      "name": "GetBetaValue",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "get_beta_value",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GetBetaValueProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Percentage Meters"
+    },
+    {
+      "name": "GetGammaValue",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "get_gamma_value",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GetGammaValueProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Percentage Meters"
+    },
+    {
+      "name": "EternalTormentOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "eternal_torment_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/EternalTormentOnEffectActiveTickProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "FindTheTorment",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "find_the_torment",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/find_the_torment.json"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "EscapeTheTorment",
+      "type": "achievement",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "escape_the_torment",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/escape_the_torment.json"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "FindTheTormentAdvancement",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "find_the_torment_advancement",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/FindTheTormentAdvancementProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
     }
   ],
   "variable_elements": [
@@ -23530,6 +23663,24 @@
       "type": "logic",
       "scope": "world",
       "value": "false"
+    },
+    {
+      "name": "PercentageMeterBetaValueX",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "PercentageMeterGammaValueX",
+      "type": "number",
+      "scope": "player_persistent",
+      "value": "0"
+    },
+    {
+      "name": "PercentageMeterXiValue",
+      "type": "number",
+      "scope": "map",
+      "value": "2.959"
     }
   ],
   "sound_elements": [
@@ -23727,78 +23878,6 @@
       "CUSTOM:RedAlmondWater",
       "CUSTOM:BlueAlmondWater"
     ],
-    "ITEMS:minecraft:no_food_items": [
-      "Items.SLIME_BALL",
-      "Items.ROTTEN_FLESH",
-      "Items.ENDER_PEARL",
-      "Items.GHAST_TEAR",
-      "Items.NETHER_WART",
-      "Items.SPIDER_EYE",
-      "Items.FERMENTED_SPIDER_EYE",
-      "Items.BLAZE_POWDER",
-      "Items.MAGMA_CREAM"
-    ],
-    "ITEMS:c:fruits/almond": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:croptopiadelight:nuts": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:almonds": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:nuts": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:croptopia:nuts": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:crops/almond": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:nuts/almond": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:farm_and_charm:crops": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:crops": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:farm_and_charm:chop_sounds/vegetable": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:fruits": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:croptopiadelight:fruits": [
-      "CUSTOM:Almonds"
-    ],
-    "ITEMS:c:coffee_beans": [
-      "EXTERNAL:herbalbrews:coffee_beans"
-    ],
-    "ITEMS:c:flour": [
-      "EXTERNAL:refurbished_furniture:wheat_flour",
-      "EXTERNAL:create:wheat_flour"
-    ],
-    "ITEMS:c:dough": [
-      "EXTERNAL:refurbished_furniture:dough",
-      "EXTERNAL:create:dough",
-      "EXTERNAL:farmersdelight:wheat_dough",
-      "EXTERNAL:croptopia:dough"
-    ],
-    "ITEMS:c:drinks/milk": [
-      "CUSTOM:AlmondMilk.bucket",
-      "CUSTOM:AlmondMilkBottle"
-    ],
-    "ITEMS:croptopiadelight:milk": [
-      "CUSTOM:AlmondMilkBottle",
-      "CUSTOM:AlmondMilk.bucket"
-    ],
-    "ITEMS:c:drinks": [
-      "CUSTOM:AlmondMilk.bucket",
-      "CUSTOM:AlmondMilkBottle"
-    ],
     "BLOCKS:minecraft:mineable/axe": [
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
@@ -23869,17 +23948,15 @@
       "~WhiteDrywallStairs@CUSTOM:WhiteDrywallStairs",
       "~WhiteDrywallBlock@CUSTOM:WhiteDrywallBlock"
     ],
+    "ITEMS:minecraft:enchantable/durability": [
+      "~PercentageMeter@CUSTOM:PercentageMeter",
+      "~Toothbrush@CUSTOM:Toothbrush"
+    ],
     "BLOCKS:minecraft:needs_stone_tool": [
       "~Ventilation@CUSTOM:Ventilation"
     ],
     "BLOCKS:minecraft:trapdoors": [
       "~VentilationGrille@CUSTOM:VentilationGrille"
-    ],
-    "BLOCKS:minecraft:doors": [
-      "~Level0Door@CUSTOM:Level0Door"
-    ],
-    "ITEMS:minecraft:enchantable/durability": [
-      "~Toothbrush@CUSTOM:Toothbrush"
     ]
   },
   "tab_element_order": {
@@ -23918,6 +23995,7 @@
       "Ventilation",
       "VentilationGrille",
       "FluorescentLamp",
+      "NullGlass",
       "TheTormentStatue"
     ],
     "CUSTOM:BackroomsItems": [
@@ -23976,7 +24054,8 @@
       "AlmondDew",
       "AlmondDewGel",
       "AlomWotor",
-      "Level0Key"
+      "Level0Key",
+      "PercentageMeter"
     ]
   },
   "language_map": {
@@ -24217,11 +24296,56 @@
       "effect.backrooms.addiction": "Addiction",
       "effect.backrooms.sleepiness": "Sleepiness",
       "item.backrooms.alom_wotor": "Alom Wotor",
-      "block.backrooms.level_0_door": "Level Door",
       "item.backrooms.level_0_key": "Level Key",
       "block.backrooms.ventilation": "Ventilation",
       "block.backrooms.ventilation_grille": "Ventilation Grille",
-      "subtitles.backrooms.entity.player.brushing_teeth": "A player brushing his teeth."
+      "subtitles.backrooms.entity.player.brushing_teeth": "A player brushing his teeth.",
+      "item.backrooms.level_0_key.description_0": "Level 0 Key",
+      "block.backrooms.null_glass": "Null Glass",
+      "item.backrooms.percentage_meter": "Percentage Meter",
+      "gui.backrooms.percentage_meter_screen.button_get_level_values": "Beta Value X",
+      "gui.backrooms.percentage_meter_screen.EnterALevel": "Enigmatic Level, Room or Reality",
+      "gui.backrooms.percentage_meter_screen.NumeredLevelsBar_prefix": "Level ",
+      "gui.backrooms.percentage_meter_screen.NumeredLevelsBar_suffix": "",
+      "gui.backrooms.percentage_meter_screen.label_get_the_beta_value_for_your_area": "Get the Beta value for your area",
+      "gui.backrooms.percentage_meter_screen.button_general_value": "General Value",
+      "gui.backrooms.percentage_meter_screen.label_get_the_overall_value_of_your_ar": "Get the overall value of your area",
+      "gui.backrooms.percentage_meter_screen.button_beta_value_x": "Beta Value X",
+      "gui.backrooms.percentage_meter_screen.button_clear_values": "Clear Values",
+      "gui.backrooms.percentage_meter_screen.label_a_level": "Obtain the Beta value",
+      "gui.backrooms.percentage_meter_screen.GetLevelNumber_suffix": "",
+      "gui.backrooms.percentage_meter_screen.GetLevelNumber_prefix": "",
+      "gui.backrooms.percentage_meter_screen.button_send": "Send",
+      "gui.backrooms.percentage_meter_screen.button_empty": "",
+      "gui.backrooms.percentage_meter_screen.IsTheAreaNumeric": "Is the area numerical?",
+      "gui.backrooms.percentage_meter_screen.button_get_value": "Get Value",
+      "gui.backrooms.percentage_meter_screen.IsTheAreaNumericalGamma": "Is the area numerical?",
+      "gui.backrooms.percentage_meter_screen.IsTheAreaNumericalBeta": "Is the area numerical?",
+      "gui.backrooms.percentage_meter_screen.label_obtain_the_gamma_value": "Obtain the Gamma value",
+      "gui.backrooms.percentage_meter_screen.button_get_value1": "Get Value",
+      "gui.backrooms.percentage_meter_screen.YourLocationName": "Example: The Manila Room",
+      "gui.backrooms.percentage_meter_screen.YourLocationBar_suffix": "",
+      "gui.backrooms.percentage_meter_screen.IsYourLocationNumerical": "Is your location numerical?",
+      "gui.backrooms.percentage_meter_screen.label_probability_of_traveling_between": "Probability of traveling between areas",
+      "gui.backrooms.percentage_meter_screen.button_obtain_probability": "Obtain probability",
+      "gui.backrooms.percentage_meter_screen.YourLocationBar_prefix": "Level ",
+      "gui.backrooms.percentage_meter_screen.IsYourDestinationNumerical": "Is your destination numerical?",
+      "gui.backrooms.percentage_meter_screen.label_your_location": "Your location",
+      "gui.backrooms.percentage_meter_screen.YourDestinyBar_prefix": "Level ",
+      "gui.backrooms.percentage_meter_screen.label_your_destiny": "Your destiny",
+      "gui.backrooms.percentage_meter_screen.YourDestinyName": "Example: The Manila Room",
+      "gui.backrooms.percentage_meter_screen.YourDestinyBar_suffix": "",
+      "gui.backrooms.percentage_meter_screen.IsTheTripAccidental": "Is the trip accidental?",
+      "gui.backrooms.percentage_meter_screen.PositiveEnigmaticDestiny": "Positive Enigmatic Destiny",
+      "gui.backrooms.percentage_meter_screen.PositiveEnigmaticLocation": "Positive Enigmatic Location",
+      "gui.backrooms.percentage_meter_screen.button_get_beta_value": "Get Beta Value",
+      "gui.backrooms.percentage_meter_screen.button_get_gamma_value": "Get Gamma Value",
+      "gui.backrooms.percentage_meter_screen.button_g": "γ",
+      "gui.backrooms.percentage_meter_screen.button_b": "β",
+      "advancements.find_the_torment.title": "Find The Torment",
+      "advancements.find_the_torment.descr": "Find the statue in Level 0",
+      "advancements.escape_the_torment.descr": "Escape eternal torment by wearing the cross.",
+      "advancements.escape_the_torment.title": "Escape The Torment"
     }
   },
   "metadata": {
@@ -24234,6 +24358,9 @@
       "src/main/java/net/mexicanfurry/backrooms/world/features/configurations/StructureFeatureConfiguration.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluids.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluidTypes.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMenus.java",
+      "src/main/java/net/mexicanfurry/backrooms/network/MenuStateUpdateMessage.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModScreens.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModGameRules.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFuels.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMobEffects.java",
@@ -24386,12 +24513,7 @@
                   },
                   {
                     "name": "Level Keys",
-                    "children": [
-                      {
-                        "name": "Level Doors",
-                        "children": []
-                      }
-                    ]
+                    "children": []
                   },
                   {
                     "name": "Smiler Repellent",
@@ -24406,7 +24528,7 @@
                     "children": []
                   },
                   {
-                    "name": "Percentage Gauges",
+                    "name": "Percentage Meters",
                     "children": []
                   },
                   {
@@ -24415,10 +24537,6 @@
                   },
                   {
                     "name": "Greek Fire",
-                    "children": []
-                  },
-                  {
-                    "name": "Candies of Sanity",
                     "children": []
                   }
                 ]
@@ -24503,6 +24621,10 @@
                 "children": []
               }
             ]
+          },
+          {
+            "name": "Null Blocks",
+            "children": []
           }
         ]
       }
@@ -24511,7 +24633,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.003",
+    "version": "0.5.0.004",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
@@ -24529,7 +24651,9 @@
       "mcwdoors",
       "refurbished_furniture"
     ],
-    "dependants": [],
+    "dependants": [
+      "backrooms_extensions"
+    ],
     "mcreatorDependencies": [
       "curios_api",
       "jei"

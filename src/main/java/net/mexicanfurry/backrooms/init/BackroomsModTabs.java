@@ -5,19 +5,14 @@ package net.mexicanfurry.backrooms.init;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.bus.api.SubscribeEvent;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.Registries;
 
 import net.mexicanfurry.backrooms.BackroomsMod;
 
-@EventBusSubscriber
 public class BackroomsModTabs {
 	public static final DeferredRegister<CreativeModeTab> REGISTRY = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, BackroomsMod.MODID);
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_BLOCKS = REGISTRY.register("backrooms_blocks",
@@ -54,6 +49,7 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.VENTILATION.get().asItem());
 				tabData.accept(BackroomsModBlocks.VENTILATION_GRILLE.get().asItem());
 				tabData.accept(BackroomsModBlocks.FLUORESCENT_LAMP.get().asItem());
+				tabData.accept(BackroomsModBlocks.NULL_GLASS.get().asItem());
 				tabData.accept(BackroomsModBlocks.THE_TORMENT_STATUE.get().asItem());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ITEMS = REGISTRY.register("backrooms_items",
@@ -115,14 +111,6 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.ALMOND_DEW_GEL.get());
 				tabData.accept(BackroomsModItems.ALOM_WOTOR.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_KEY.get());
+				tabData.accept(BackroomsModItems.PERCENTAGE_METER.get());
 			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
-
-	@SubscribeEvent
-	public static void buildTabContentsVanilla(BuildCreativeModeTabContentsEvent tabData) {
-		if (tabData.getTabKey() == CreativeModeTabs.OP_BLOCKS) {
-			if (tabData.hasPermissions()) {
-				tabData.accept(BackroomsModBlocks.LEVEL_0_DOOR.get().asItem());
-			}
-		}
-	}
 }

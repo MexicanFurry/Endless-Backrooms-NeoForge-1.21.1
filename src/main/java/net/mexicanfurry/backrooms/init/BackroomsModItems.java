@@ -15,7 +15,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.BlockItem;
 
 import net.mexicanfurry.backrooms.item.*;
@@ -111,10 +110,11 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> ALMOND_DEW_GEL;
 	public static final DeferredItem<Item> TOOTHBRUSH;
 	public static final DeferredItem<Item> ALOM_WOTOR;
-	public static final DeferredItem<Item> LEVEL_0_DOOR;
 	public static final DeferredItem<Item> LEVEL_0_KEY;
 	public static final DeferredItem<Item> VENTILATION;
 	public static final DeferredItem<Item> VENTILATION_GRILLE;
+	public static final DeferredItem<Item> NULL_GLASS;
+	public static final DeferredItem<Item> PERCENTAGE_METER;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -203,10 +203,11 @@ public class BackroomsModItems {
 		ALMOND_DEW_GEL = REGISTRY.register("almond_dew_gel", AlmondDewGelItem::new);
 		TOOTHBRUSH = REGISTRY.register("toothbrush", ToothbrushItem::new);
 		ALOM_WOTOR = REGISTRY.register("alom_wotor", AlomWotorItem::new);
-		LEVEL_0_DOOR = doubleBlock(BackroomsModBlocks.LEVEL_0_DOOR, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 		LEVEL_0_KEY = REGISTRY.register("level_0_key", Level0KeyItem::new);
 		VENTILATION = block(BackroomsModBlocks.VENTILATION);
 		VENTILATION_GRILLE = block(BackroomsModBlocks.VENTILATION_GRILLE);
+		NULL_GLASS = block(BackroomsModBlocks.NULL_GLASS);
+		PERCENTAGE_METER = REGISTRY.register("percentage_meter", PercentageMeterItem::new);
 	}
 
 	// Start of user code block custom items
@@ -224,13 +225,5 @@ public class BackroomsModItems {
 
 	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block, Item.Properties properties) {
 		return REGISTRY.register(block.getId().getPath(), () -> new BlockItem(block.get(), properties));
-	}
-
-	private static DeferredItem<Item> doubleBlock(DeferredHolder<Block, Block> block) {
-		return doubleBlock(block, new Item.Properties());
-	}
-
-	private static DeferredItem<Item> doubleBlock(DeferredHolder<Block, Block> block, Item.Properties properties) {
-		return REGISTRY.register(block.getId().getPath(), () -> new DoubleHighBlockItem(block.get(), properties));
 	}
 }

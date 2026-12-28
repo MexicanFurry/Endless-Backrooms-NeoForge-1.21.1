@@ -1,3 +1,22 @@
+# 0.5.0.004
+
+## ❇️ Added
+- **Objects:**
+  - Percentage Meter
+- **Advancements:**
+  - Find The Torment
+  - Escape The Torment
+## 🔄️ Changed
+*[N/A]*
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+*[N/A]*
+## 🛠️ Fixed
+*[N/A]*
+
+***
+
 # 0.5.0.003
 
 ## ❇️ Added

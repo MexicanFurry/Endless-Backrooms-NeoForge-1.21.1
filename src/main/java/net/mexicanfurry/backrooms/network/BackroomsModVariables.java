@@ -78,6 +78,8 @@ public class BackroomsModVariables {
 		clone.Level0PlayerCurrentFloor = original.Level0PlayerCurrentFloor;
 		clone.FlashlightEnergy = original.FlashlightEnergy;
 		clone.FlashlightEnergyTimer = original.FlashlightEnergyTimer;
+		clone.PercentageMeterBetaValueX = original.PercentageMeterBetaValueX;
+		clone.PercentageMeterGammaValueX = original.PercentageMeterGammaValueX;
 		if (!event.isWasDeath()) {
 		}
 		event.getEntity().setData(PLAYER_VARIABLES, clone);
@@ -193,6 +195,7 @@ public class BackroomsModVariables {
 	public static class MapVariables extends SavedData {
 		public static final String DATA_NAME = "backrooms_mapvars";
 		boolean _syncDirty = false;
+		public double PercentageMeterXiValue = 2.959;
 
 		public static MapVariables load(CompoundTag tag, HolderLookup.Provider lookupProvider) {
 			MapVariables data = new MapVariables();
@@ -201,10 +204,12 @@ public class BackroomsModVariables {
 		}
 
 		public void read(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+			PercentageMeterXiValue = nbt.getDouble("PercentageMeterXiValue");
 		}
 
 		@Override
 		public CompoundTag save(CompoundTag nbt, HolderLookup.Provider lookupProvider) {
+			nbt.putDouble("PercentageMeterXiValue", PercentageMeterXiValue);
 			return nbt;
 		}
 
@@ -271,6 +276,8 @@ public class BackroomsModVariables {
 		public double Level0PlayerCurrentFloor = 100.0;
 		public double FlashlightEnergy = 100.0;
 		public double FlashlightEnergyTimer = 6000.0;
+		public double PercentageMeterBetaValueX = 0;
+		public double PercentageMeterGammaValueX = 0;
 
 		@Override
 		public CompoundTag serializeNBT(HolderLookup.Provider lookupProvider) {
@@ -280,6 +287,8 @@ public class BackroomsModVariables {
 			nbt.putDouble("Level0PlayerCurrentFloor", Level0PlayerCurrentFloor);
 			nbt.putDouble("FlashlightEnergy", FlashlightEnergy);
 			nbt.putDouble("FlashlightEnergyTimer", FlashlightEnergyTimer);
+			nbt.putDouble("PercentageMeterBetaValueX", PercentageMeterBetaValueX);
+			nbt.putDouble("PercentageMeterGammaValueX", PercentageMeterGammaValueX);
 			return nbt;
 		}
 
@@ -290,6 +299,8 @@ public class BackroomsModVariables {
 			Level0PlayerCurrentFloor = nbt.getDouble("Level0PlayerCurrentFloor");
 			FlashlightEnergy = nbt.getDouble("FlashlightEnergy");
 			FlashlightEnergyTimer = nbt.getDouble("FlashlightEnergyTimer");
+			PercentageMeterBetaValueX = nbt.getDouble("PercentageMeterBetaValueX");
+			PercentageMeterGammaValueX = nbt.getDouble("PercentageMeterGammaValueX");
 		}
 
 		public void markSyncDirty() {

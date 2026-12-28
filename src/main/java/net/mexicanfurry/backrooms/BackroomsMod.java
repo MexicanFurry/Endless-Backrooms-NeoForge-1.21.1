@@ -60,6 +60,7 @@ public class BackroomsMod {
 		BackroomsModVariables.ATTACHMENT_TYPES.register(modEventBus);
 		StructureFeature.REGISTRY.register(modEventBus);
 		BackroomsModMobEffects.REGISTRY.register(modEventBus);
+		BackroomsModMenus.REGISTRY.register(modEventBus);
 		BackroomsModFluids.REGISTRY.register(modEventBus);
 		BackroomsModFluidTypes.REGISTRY.register(modEventBus);
 		// Start of user code block mod init
