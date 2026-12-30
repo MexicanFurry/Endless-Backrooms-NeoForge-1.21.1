@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.fluids.FluidType;
 
+import net.mexicanfurry.backrooms.fluid.types.SomniumMortuorumFluidType;
 import net.mexicanfurry.backrooms.fluid.types.NotWaterFluidType;
 import net.mexicanfurry.backrooms.fluid.types.AlmondWaterFluidType;
 import net.mexicanfurry.backrooms.fluid.types.AlmondMilkFluidType;
@@ -18,4 +19,5 @@ public class BackroomsModFluidTypes {
 	public static final DeferredHolder<FluidType, FluidType> NOT_WATER_TYPE = REGISTRY.register("not_water", NotWaterFluidType::new);
 	public static final DeferredHolder<FluidType, FluidType> ALMOND_WATER_TYPE = REGISTRY.register("almond_water", AlmondWaterFluidType::new);
 	public static final DeferredHolder<FluidType, FluidType> ALMOND_MILK_TYPE = REGISTRY.register("almond_milk", AlmondMilkFluidType::new);
+	public static final DeferredHolder<FluidType, FluidType> SOMNIUM_MORTUORUM_TYPE = REGISTRY.register("somnium_mortuorum", SomniumMortuorumFluidType::new);
 }

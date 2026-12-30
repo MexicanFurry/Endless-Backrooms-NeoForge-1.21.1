@@ -16,6 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 
+import net.mexicanfurry.backrooms.fluid.SomniumMortuorumFluid;
 import net.mexicanfurry.backrooms.fluid.NotWaterFluid;
 import net.mexicanfurry.backrooms.fluid.AlmondWaterFluid;
 import net.mexicanfurry.backrooms.fluid.AlmondMilkFluid;
@@ -29,6 +30,8 @@ public class BackroomsModFluids {
 	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ALMOND_WATER = REGISTRY.register("flowing_almond_water", AlmondWaterFluid.Flowing::new);
 	public static final DeferredHolder<Fluid, FlowingFluid> ALMOND_MILK = REGISTRY.register("almond_milk", AlmondMilkFluid.Source::new);
 	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ALMOND_MILK = REGISTRY.register("flowing_almond_milk", AlmondMilkFluid.Flowing::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> SOMNIUM_MORTUORUM = REGISTRY.register("somnium_mortuorum", SomniumMortuorumFluid.Source::new);
+	public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_SOMNIUM_MORTUORUM = REGISTRY.register("flowing_somnium_mortuorum", SomniumMortuorumFluid.Flowing::new);
 
 	@EventBusSubscriber(Dist.CLIENT)
 	public static class FluidsClientSideHandler {
@@ -40,6 +43,8 @@ public class BackroomsModFluids {
 			ItemBlockRenderTypes.setRenderLayer(FLOWING_ALMOND_WATER.get(), RenderType.translucent());
 			ItemBlockRenderTypes.setRenderLayer(ALMOND_MILK.get(), RenderType.translucent());
 			ItemBlockRenderTypes.setRenderLayer(FLOWING_ALMOND_MILK.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(SOMNIUM_MORTUORUM.get(), RenderType.translucent());
+			ItemBlockRenderTypes.setRenderLayer(FLOWING_SOMNIUM_MORTUORUM.get(), RenderType.translucent());
 		}
 	}
 }

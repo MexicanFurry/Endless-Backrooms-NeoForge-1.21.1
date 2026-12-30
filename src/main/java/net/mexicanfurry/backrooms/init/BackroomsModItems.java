@@ -115,6 +115,12 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> VENTILATION_GRILLE;
 	public static final DeferredItem<Item> NULL_GLASS;
 	public static final DeferredItem<Item> PERCENTAGE_METER;
+	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_DUST;
+	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_ORE;
+	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_BLOCK;
+	public static final DeferredItem<Item> DEEPSLATE_SOMNIUM_MORTUORUM_ORE;
+	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_BOTTLE;
+	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_BUCKET;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -208,6 +214,12 @@ public class BackroomsModItems {
 		VENTILATION_GRILLE = block(BackroomsModBlocks.VENTILATION_GRILLE);
 		NULL_GLASS = block(BackroomsModBlocks.NULL_GLASS);
 		PERCENTAGE_METER = REGISTRY.register("percentage_meter", PercentageMeterItem::new);
+		SOMNIUM_MORTUORUM_DUST = REGISTRY.register("somnium_mortuorum_dust", SomniumMortuorumDustItem::new);
+		SOMNIUM_MORTUORUM_ORE = block(BackroomsModBlocks.SOMNIUM_MORTUORUM_ORE);
+		SOMNIUM_MORTUORUM_BLOCK = block(BackroomsModBlocks.SOMNIUM_MORTUORUM_BLOCK);
+		DEEPSLATE_SOMNIUM_MORTUORUM_ORE = block(BackroomsModBlocks.DEEPSLATE_SOMNIUM_MORTUORUM_ORE);
+		SOMNIUM_MORTUORUM_BOTTLE = REGISTRY.register("somnium_mortuorum_bottle", SomniumMortuorumBottleItem::new);
+		SOMNIUM_MORTUORUM_BUCKET = REGISTRY.register("somnium_mortuorum_bucket", SomniumMortuorumItem::new);
 	}
 
 	// Start of user code block custom items
@@ -217,6 +229,7 @@ public class BackroomsModItems {
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), NOT_WATER_BUCKET.get());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_WATER_BUCKET.get());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_MILK_BUCKET.get());
+		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), SOMNIUM_MORTUORUM_BUCKET.get());
 	}
 
 	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {

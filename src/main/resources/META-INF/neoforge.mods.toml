@@ -4,7 +4,7 @@ license="MIT License"
 
 [[mods]]
 modId="backrooms"
-version="0.5.0.004"
+version="0.5.0.005"
 displayName="Endless Backrooms"
 displayURL="https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1"
 logoFile="logo.png"
@@ -22,7 +22,7 @@ description="Just a Backrooms mod"
 [[dependencies.backrooms]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.232,)"
+    versionRange="[21.1.265,)"
     ordering="AFTER"
     side="BOTH"
 

@@ -23559,6 +23559,199 @@
         ]
       },
       "path": "~/Backrooms/Levels/Level 0/Rooms/The Torment"
+    },
+    {
+      "name": "SomniumMortuorumDust",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_dust",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/somnium_mortuorum_dust.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/SomniumMortuorumDustItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumOre",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_ore",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/somnium_mortuorum_ore.json",
+          "src/main/resources/assets/backrooms/blockstates/somnium_mortuorum_ore.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/SomniumMortuorumOreBlock.java",
+          "src/main/resources/assets/backrooms/models/block/somnium_mortuorum_ore.json",
+          "src/main/resources/data/backrooms/loot_table/blocks/somnium_mortuorum_ore.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumBlock",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_block",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/block/SomniumMortuorumBlockBlock.java",
+          "src/main/resources/assets/backrooms/models/item/somnium_mortuorum_block.json",
+          "src/main/resources/assets/backrooms/models/block/somnium_mortuorum_block.json",
+          "src/main/resources/data/backrooms/loot_table/blocks/somnium_mortuorum_block.json",
+          "src/main/resources/assets/backrooms/blockstates/somnium_mortuorum_block.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumOreBlockRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_ore_block_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/somnium_mortuorum_ore_block_recipe.json",
+          "src/main/resources/data/backrooms/advancement/recipes/somnium_mortuorum_ore_block_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumBlockOreRecipe",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_block_ore_recipe",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/advancement/recipes/somnium_mortuorum_block_ore_recipe.json",
+          "src/main/resources/data/backrooms/recipe/somnium_mortuorum_block_ore_recipe.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumOreSmelting",
+      "type": "recipe",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_ore_smelting",
+      "metadata": {
+        "files": [
+          "src/main/resources/data/backrooms/recipe/somnium_mortuorum_ore_smelting.json",
+          "src/main/resources/data/backrooms/advancement/recipes/somnium_mortuorum_ore_smelting.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "DeepslateSomniumMortuorumOre",
+      "type": "block",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "deepslate_somnium_mortuorum_ore",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/blockstates/deepslate_somnium_mortuorum_ore.json",
+          "src/main/resources/data/backrooms/loot_table/blocks/deepslate_somnium_mortuorum_ore.json",
+          "src/main/resources/assets/backrooms/models/block/deepslate_somnium_mortuorum_ore.json",
+          "src/main/resources/assets/backrooms/models/item/deepslate_somnium_mortuorum_ore.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/DeepslateSomniumMortuorumOreBlock.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumBottle",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_bottle",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/somnium_mortuorum_bottle.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/SomniumMortuorumBottleItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorum",
+      "type": "fluid",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/block/somnium_mortuorum.json",
+          "src/main/resources/assets/backrooms/models/item/somnium_mortuorum_bucket.json",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/types/SomniumMortuorumFluidType.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/SomniumMortuorumItem.java",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/SomniumMortuorumFluid.java",
+          "src/main/java/net/mexicanfurry/backrooms/block/SomniumMortuorumBlock.java",
+          "src/main/resources/assets/backrooms/blockstates/somnium_mortuorum.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "SomniumMortuorumFuel",
+      "type": "itemextension",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_fuel",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "ActivateIsolationEffect",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "activate_isolation_effect",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/ActivateIsolationEffectProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms"
+    },
+    {
+      "name": "SomniumMortuorumDustPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "somnium_mortuorum_dust_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/SomniumMortuorumDustPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
     }
   ],
   "variable_elements": [
@@ -23878,6 +24071,11 @@
       "CUSTOM:RedAlmondWater",
       "CUSTOM:BlueAlmondWater"
     ],
+    "ITEMS:mod:somnium_mortuorum_ore": [
+      "CUSTOM:SomniumMortuorumOre",
+      "CUSTOM:DeepslateSomniumMortuorumOre"
+    ],
+    "ITEMS:backrooms:percentage_meter_repair_items": [],
     "BLOCKS:minecraft:mineable/axe": [
       "~VinylWoodSlab@CUSTOM:VinylWoodSlab",
       "~VinylWoodStairs@CUSTOM:VinylWoodStairs",
@@ -23929,6 +24127,7 @@
       "~Level0@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:replaceable": [
+      "~SomniumMortuorum@CUSTOM:SomniumMortuorum",
       "~AlmondMilk@CUSTOM:AlmondMilk",
       "~AlmondWater@CUSTOM:AlmondWater",
       "~NotWater@CUSTOM:NotWater"
@@ -23942,6 +24141,9 @@
       "~Level0MusicDisc@CUSTOM:Level0MusicDisc"
     ],
     "BLOCKS:minecraft:mineable/pickaxe": [
+      "~DeepslateSomniumMortuorumOre@CUSTOM:DeepslateSomniumMortuorumOre",
+      "~SomniumMortuorumBlock@CUSTOM:SomniumMortuorumBlock",
+      "~SomniumMortuorumOre@CUSTOM:SomniumMortuorumOre",
       "~VentilationGrille@CUSTOM:VentilationGrille",
       "~Ventilation@CUSTOM:Ventilation",
       "~WhiteDrywallSlab@CUSTOM:WhiteDrywallSlab",
@@ -23953,10 +24155,15 @@
       "~Toothbrush@CUSTOM:Toothbrush"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
+      "~DeepslateSomniumMortuorumOre@CUSTOM:DeepslateSomniumMortuorumOre",
+      "~SomniumMortuorumOre@CUSTOM:SomniumMortuorumOre",
       "~Ventilation@CUSTOM:Ventilation"
     ],
     "BLOCKS:minecraft:trapdoors": [
       "~VentilationGrille@CUSTOM:VentilationGrille"
+    ],
+    "BLOCKS:minecraft:needs_iron_tool": [
+      "~SomniumMortuorumBlock@CUSTOM:SomniumMortuorumBlock"
     ]
   },
   "tab_element_order": {
@@ -23996,7 +24203,10 @@
       "VentilationGrille",
       "FluorescentLamp",
       "NullGlass",
-      "TheTormentStatue"
+      "TheTormentStatue",
+      "SomniumMortuorumOre",
+      "DeepslateSomniumMortuorumOre",
+      "SomniumMortuorumBlock"
     ],
     "CUSTOM:BackroomsItems": [
       "Battery",
@@ -24055,6 +24265,9 @@
       "AlmondDewGel",
       "AlomWotor",
       "Level0Key",
+      "SomniumMortuorumDust",
+      "SomniumMortuorumBottle",
+      "SomniumMortuorum",
       "PercentageMeter"
     ]
   },
@@ -24075,7 +24288,7 @@
       "block.backrooms.wood_slab": "Wood Slab",
       "item.backrooms.fluorescent_lamp_shard": "Fluorescent Lamp Shards",
       "block.backrooms.fluorescent_lamp": "Fluorescent Lamp",
-      "block.backrooms.level_0_fluorescent_lamp": "Fluorescent Lamp",
+      "block.backrooms.level_0_fluorescent_lamp": "Fluorescent Lamp [Level0]",
       "block.backrooms.level_0_ceiling": "Suspended Ceiling",
       "block.backrooms.level_0_yellow_wallpaper_block_base": "Yellow Upholstered Block",
       "gamerule.spontaneousNoClip.description": "Enables or disables the option to do NoClip spontaneously",
@@ -24112,16 +24325,16 @@
       "item.backrooms.level_0_manila_wallpaper_roll_1": "Beige Wallpaper Roll",
       "effect.backrooms.isolation": "Isolation",
       "item.backrooms.level_0_yellow_wallpaper_block": "Yellow Upholstered Block",
-      "item.backrooms.level_0_yellow_wet_carpet_block": "Yellow Carpeted Block",
+      "item.backrooms.level_0_yellow_wet_carpet_block": "Yellow Wet Carpeted Block",
       "item.backrooms.wood_block": "Wood Block",
       "item.backrooms.wood_stairs": "Wood Stairs",
       "item.backrooms.wood_slab": "Wood Slab",
       "item.backrooms.level_0_yellow_wallpaper_stairs": "Yellow Upholstered Stairs",
       "item.backrooms.level_0_yellow_wallpaper_slab": "Yellow Upholstered Slab",
-      "item.backrooms.level_0_yellow_wet_carpet_stairs": "Yellow Carpeted Stairs",
-      "item.backrooms.level_0_yellow_wet_carpet_slab": "Yellow Carpeted Slab",
+      "item.backrooms.level_0_yellow_wet_carpet_stairs": "Yellow Wet Carpeted Stairs",
+      "item.backrooms.level_0_yellow_wet_carpet_slab": "Yellow Wet Carpeted Slab",
       "item.backrooms.fluorescent_lamp": "Fluorescent Lamp",
-      "item.backrooms.level_0_fluorescent_lamp": "Fluorescent Lamp",
+      "item.backrooms.level_0_fluorescent_lamp": "Fluorescent Lamp [Level0]",
       "item.backrooms.level_0_ceiling": "Suspended Ceiling",
       "item.backrooms.level_0_yellow_wallpaper_block_base": "Yellow Upholstered Block",
       "item.backrooms.wood_boards": "Wood Boards",
@@ -24345,49 +24558,89 @@
       "advancements.find_the_torment.title": "Find The Torment",
       "advancements.find_the_torment.descr": "Find the statue in Level 0",
       "advancements.escape_the_torment.descr": "Escape eternal torment by wearing the cross.",
-      "advancements.escape_the_torment.title": "Escape The Torment"
+      "advancements.escape_the_torment.title": "Escape The Torment",
+      "item.backrooms.somnium_mortuorum_dust": "Somnium Mortuorum",
+      "block.backrooms.somnium_mortuorum_ore": "Somnium Mortuorum Ore",
+      "block.backrooms.somnium_mortuorum_block": "Block of Somnium Mortuorum",
+      "block.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore",
+      "item.backrooms.somnium_mortuorum_bottle": "Somnium Mortuorum Bottle",
+      "block.backrooms.somnium_mortuorum": "Somnium Mortuorum",
+      "fluid.backrooms.somnium_mortuorum": "Somnium Mortuorum",
+      "item.backrooms.somnium_mortuorum_bucket": "Somnium Mortuorum Bucket",
+      "fluid_type.backrooms.somnium_mortuorum": "Somnium Mortuorum",
+      "item.backrooms.level_0_red_wallpaper_block": "Red Upholstered Block",
+      "item.backrooms.level_0_red_carpet_block": "Red Carpeted Block",
+      "item.backrooms.level_0_red_wallpaper_stairs": "Red Upholstered Stairs",
+      "item.backrooms.level_0_red_wallpaper_slab": "Red Upholstered Slab",
+      "item.backrooms.level_0_red_carpet_stairs": "Red Carpeted Stairs",
+      "item.backrooms.level_0_red_carpet_slab": "Red Carpeted Slab",
+      "item.backrooms.level_0_red_rooms_fluorescent_lamp": "Fluorescent Lamp",
+      "item.backrooms.vinyl_wood_block": "Vinyl Wood Block",
+      "item.backrooms.vinyl_wood_stairs": "Vinyl Wood Stairs",
+      "item.backrooms.vinyl_wood_slab": "Vinyl Wood Slab",
+      "item.backrooms.white_drywall_block": "White Drywall Block",
+      "item.backrooms.white_drywall_stairs": "White Drywall Stairs",
+      "item.backrooms.white_drywall_slab": "White Drywall Slab",
+      "item.backrooms.removable_ceiling_panels": "Removable Ceiling Panels",
+      "item.backrooms.level_0_office_fluorescent_lamp": "Fluorescent Lamp",
+      "item.backrooms.the_torment_statue": "The Torment Statue",
+      "item.backrooms.almond_cake": "Almond Cake",
+      "item.backrooms.almond_dew": "Almond Dew",
+      "item.backrooms.ventilation": "Ventilation",
+      "item.backrooms.ventilation_grille": "Ventilation Grille",
+      "item.backrooms.null_glass": "Null Glass",
+      "item.backrooms.somnium_mortuorum_ore": "Somnium Mortuorum Ore",
+      "item.backrooms.somnium_mortuorum_block": "Block of Somnium Mortuorum",
+      "item.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore"
     }
   },
   "metadata": {
     "files": [
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFuels.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBrewingRecipes.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModGameRules.java",
+      "src/main/java/net/mexicanfurry/backrooms/world/features/StructureFeature.java",
+      "src/main/java/net/mexicanfurry/backrooms/world/features/configurations/StructureFeatureConfiguration.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMobEffects.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluids.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluidTypes.java",
       "src/main/resources/data/curios/tags/item/necklace.json",
       "src/main/resources/data/backrooms/curios/entities/slots.json",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModCuriosCompat.java",
       "src/main/resources/data/backrooms/curios/slots/necklace.json",
-      "src/main/java/net/mexicanfurry/backrooms/world/features/StructureFeature.java",
-      "src/main/java/net/mexicanfurry/backrooms/world/features/configurations/StructureFeatureConfiguration.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluids.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFluidTypes.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMenus.java",
       "src/main/java/net/mexicanfurry/backrooms/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModScreens.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModGameRules.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModFuels.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMobEffects.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBrewingRecipes.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModItems.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBlocks.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBlockEntities.java",
-      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModItems.java",
+      "src/main/resources/META-INF/accesstransformer.cfg",
       "src/main/java/net/mexicanfurry/backrooms/math/CallCooldownManager.java",
       "src/main/java/net/mexicanfurry/backrooms/client/CameraShakeManager.java",
+      "src/main/java/net/mexicanfurry/backrooms/client/WhiteFlashClient.java",
+      "src/main/java/net/mexicanfurry/backrooms/ai/EntityBehaviorManager.java",
       "src/main/java/net/mexicanfurry/backrooms/world/BlackHoleSavedData.java",
       "src/main/java/net/mexicanfurry/backrooms/world/TeleportBlockHandler.java",
       "src/main/java/net/mexicanfurry/backrooms/client/renderer/CustomFireballRenderer.java",
       "src/main/java/net/mexicanfurry/backrooms/ai/OverrideMovementGoal.java",
-      "src/main/resources/META-INF/accesstransformer.cfg",
+      "src/main/java/net/mexicanfurry/backrooms/network/EntityFacingNetwork.java",
       "src/main/java/net/mexicanfurry/backrooms/client/renderer/CustomEyeOfEnderRenderer.java",
       "src/main/java/net/mexicanfurry/backrooms/client/CameraShakeClientEvents.java",
       "src/main/java/net/mexicanfurry/backrooms/network/CameraShakePayload.java",
       "src/main/java/net/mexicanfurry/backrooms/client/renderer/SemiAquaticRenderer.java",
       "src/main/java/net/mexicanfurry/backrooms/ai/OrbitPositionGoal.java",
       "src/main/java/net/mexicanfurry/backrooms/client/ClientHelper.java",
+      "src/main/java/net/mexicanfurry/backrooms/world/LaserEffectManager.java",
       "src/main/java/net/mexicanfurry/backrooms/entity/CustomFireballEntity.java",
       "src/main/java/net/mexicanfurry/backrooms/ai/MoveToBlockGoal.java",
+      "src/main/java/net/mexicanfurry/backrooms/network/NbtArrayLists.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModTabs.java",
+      "src/main/java/net/mexicanfurry/backrooms/ai/EntityFacingManager.java",
       "src/main/java/net/mexicanfurry/backrooms/world/BlackHoleManager.java",
       "src/main/resources/backrooms.mixins.json",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModSounds.java",
       "src/main/java/net/mexicanfurry/backrooms/ai/MoveToStructureGoal.java",
+      "src/main/java/net/mexicanfurry/backrooms/client/EntityFacingClientState.java",
       "src/main/resources/META-INF/neoforge.mods.toml",
       "src/main/java/net/mexicanfurry/backrooms/client/RenderUtils.java",
       "src/main/resources/assets/backrooms/sounds.json",
@@ -24396,9 +24649,13 @@
       "src/main/java/net/mexicanfurry/backrooms/network/NetworkRegister.java",
       "src/main/java/net/mexicanfurry/backrooms/math/CallCounter.java",
       "src/main/java/net/mexicanfurry/backrooms/world/PortalSavedData.java",
+      "src/main/java/net/mexicanfurry/backrooms/client/SemiAquaticClientState.java",
       "src/main/java/net/mexicanfurry/backrooms/world/BlockDamageHandler.java",
+      "src/main/java/net/mexicanfurry/backrooms/ai/SemiAquaticManager.java",
       "src/main/java/net/mexicanfurry/backrooms/entity/CustomEyeOfEnderEntity.java",
-      "src/main/java/net/mexicanfurry/backrooms/BackroomsMod.java"
+      "src/main/java/net/mexicanfurry/backrooms/BackroomsMod.java",
+      "src/main/java/net/mexicanfurry/backrooms/network/WhiteFlashNetwork.java",
+      "src/main/java/net/mexicanfurry/backrooms/network/SemiAquaticNetwork.java"
     ],
     "resource_folders": "{\"sections\":{\"models\":{\"folders\":[],\"resourceFolders\":{}},\"sounds\":{\"folders\":[{\"id\":\"b527cb19-36fc-43c0-949c-37f0ea5acf44\",\"name\":\"Backrooms\",\"parentId\":\"root\"}],\"resourceFolders\":{\"sound:level0_ambient\":\"b527cb19-36fc-43c0-949c-37f0ea5acf44\"}},\"textures\":{\"folders\":[{\"id\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"name\":\"Backrooms\",\"parentId\":\"root\"},{\"id\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"name\":\"Frontrooms\",\"parentId\":\"root\"}],\"resourceFolders\":{\"file:src/main/resources/assets/backrooms/textures/item/level_0_yellow_wallpaper_roll.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/level_0_yellow_wallpaper.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/item/level_0_carpet.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/level_0_yellow_carpet.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/carpet_base.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/item/fluorescent_lamp_shards.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/block/light_yellow_texture.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/level_0_ceiling.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/item/wood_boards.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/block/level_0_yellow_wallpaper_block_base_1.21.1.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/wood_boards_block.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/block/fluorescent_lamp_off.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/item/not_water.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/mob_effect/candle.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/mob_effect/hands_in_the_dark.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/item/flashlight_on.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/item/flashlight_off.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/item/battery.png\":\"06a84b33-1be5-433e-8e08-2b54d7e533c3\",\"file:src/main/resources/assets/backrooms/textures/block/not_water_fluid_flow.png\":\"1375b414-7ae2-477d-8322-1f178851145b\",\"file:src/main/resources/assets/backrooms/textures/block/not_water_fluid_still.png\":\"1375b414-7ae2-477d-8322-1f178851145b\"}},\"animations\":{\"folders\":[],\"resourceFolders\":{}},\"structures\":{\"folders\":[],\"resourceFolders\":{}},\"screenshots\":{\"folders\":[],\"resourceFolders\":{}}}}"
   },
@@ -24633,7 +24890,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.004",
+    "version": "0.5.0.005",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
@@ -24662,5 +24919,5 @@
     "credits": "Created using mod maker MCreator - https://mcreator.net/about",
     "modElementsPackage": "net.mexicanfurry.backrooms"
   },
-  "mcreatorVersion": 202600233518
+  "mcreatorVersion": 202600351715
 }

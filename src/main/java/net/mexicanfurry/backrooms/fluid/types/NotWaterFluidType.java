@@ -26,7 +26,7 @@ import com.mojang.blaze3d.shaders.FogShape;
 @EventBusSubscriber
 public class NotWaterFluidType extends FluidType {
 	public NotWaterFluidType() {
-		super(FluidType.Properties.create().fallDistanceModifier(0F).canExtinguish(true).supportsBoating(true).canHydrate(true).motionScale(0.007D).sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+		super(FluidType.Properties.create().fallDistanceModifier(0F).canExtinguish(true).supportsBoating(true).canHydrate(true).motionScale(0.0105D).sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
 				.sound(SoundActions.BUCKET_EMPTY, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("item.bucket.empty"))).sound(SoundActions.FLUID_VAPORIZE, SoundEvents.FIRE_EXTINGUISH));
 	}
 
@@ -48,7 +48,7 @@ public class NotWaterFluidType extends FluidType {
 
 			@Override
 			public Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector3f fluidFogColor) {
-				return new Vector3f(0.7137254902f, 0.7529411765f, 0.5529411765f);
+				return new Vector3f(0.3215686275f, 0.3568627451f, 0.1882352941f);
 			}
 
 			@Override
@@ -57,7 +57,7 @@ public class NotWaterFluidType extends FluidType {
 				Level world = entity.level();
 				RenderSystem.setShaderFogShape(FogShape.SPHERE);
 				RenderSystem.setShaderFogStart(0f);
-				RenderSystem.setShaderFogEnd(Math.min(24f, renderDistance));
+				RenderSystem.setShaderFogEnd(5f);
 			}
 		}, BackroomsModFluidTypes.NOT_WATER_TYPE.get());
 	}

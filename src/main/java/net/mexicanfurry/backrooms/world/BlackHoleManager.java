@@ -1,6 +1,8 @@
+// Advanced Procedures MCreator Plugin Created by GotorFI
 package net.mexicanfurry.backrooms.world;
 
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;
 
@@ -24,6 +26,7 @@ import java.util.*;
 public class BlackHoleManager {
 	private static final Random RANDOM = new Random();
 	private static final Map<UUID, String> CLUSTER_MAP = new ConcurrentHashMap<>();
+	private static final Set<UUID> PENDING_GRAVITY_RESTORE = ConcurrentHashMap.newKeySet();
 
 	public record BlackHoleKey(ResourceKey<Level> dimension, BlockPos pos) {
 	}
@@ -45,6 +48,42 @@ public class BlackHoleManager {
 				saveData.getBlackHoles().remove(key);
 				saveData.setDirty();
 			}
+		}
+	}
+
+	public static synchronized void cancelAll(ServerLevel level) {
+		if (level == null)
+			return;
+		BlackHoleSavedData saved = BlackHoleSavedData.get(level);
+		if (!saved.getBlackHoles().isEmpty()) {
+			saved.getBlackHoles().clear();
+			saved.setDirty();
+		}
+		if (CLUSTER_MAP.isEmpty())
+			return;
+		Set<UUID> controlledEntities = new HashSet<>(CLUSTER_MAP.keySet());
+		Set<UUID> unresolved = new HashSet<>(controlledEntities);
+		for (ServerLevel dimension : level.getServer().getAllLevels()) {
+			for (UUID id : controlledEntities) {
+				Entity entity = dimension.getEntity(id);
+				if (entity == null)
+					continue;
+				unresolved.remove(id);
+				if (entity instanceof FallingBlockEntity falling && !falling.isRemoved()) {
+					falling.setNoGravity(false);
+					falling.hurtMarked = true;
+				}
+			}
+		}
+		PENDING_GRAVITY_RESTORE.addAll(unresolved);
+		CLUSTER_MAP.keySet().removeAll(controlledEntities);
+	}
+
+	@SubscribeEvent
+	public static void onEntityJoin(EntityJoinLevelEvent event) {
+		if (event.getEntity() instanceof FallingBlockEntity falling && PENDING_GRAVITY_RESTORE.remove(falling.getUUID())) {
+			falling.setNoGravity(false);
+			falling.hurtMarked = true;
 		}
 	}
 
@@ -97,9 +136,7 @@ public class BlackHoleManager {
 					} else {
 						double factor = (1.0 - (dist / bh.entityRadius()));
 						double currentPower = bh.power() * Math.pow(factor, 2) * 0.35;
-
 						Vec3 pullDir = center.subtract(entityPos).normalize().scale(currentPower);
-
 						entity.setDeltaMovement(entity.getDeltaMovement().scale(0.8).add(pullDir));
 						entity.hurtMarked = true;
 					}
@@ -181,7 +218,7 @@ public class BlackHoleManager {
 		if (state.isAir() || state.is(Blocks.BEDROCK) || state.getDestroySpeed(level, pos) < 0) {
 			return false;
 		}
-		return state.canOcclude();
+		return state.isSolidRender(level, pos);
 	}
 
 	private static boolean isBreakableBlock(Level level, BlockPos pos) {
@@ -228,9 +265,7 @@ public class BlackHoleManager {
 			FallingBlockEntity fallingBlock = FallingBlockEntity.fall(level, pos, state);
 			fallingBlock.dropItem = false;
 			fallingBlock.setNoGravity(true);
-
 			CLUSTER_MAP.put(fallingBlock.getUUID(), clusterId);
-
 			fallingBlock.setDeltaMovement(sharedPullVelocity);
 			fallingBlock.hurtMarked = true;
 		}

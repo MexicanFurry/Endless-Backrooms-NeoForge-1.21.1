@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 
 public class BlackHoleSavedData extends SavedData {
-	private static final String DATA_NAME = "black_hole_manager_data";
+	private static final String DATA_NAME = "backrooms_black_hole_manager_data";
 	private final ConcurrentHashMap<BlackHoleManager.BlackHoleKey, BlackHoleManager.BlackHoleData> blackHoles = new ConcurrentHashMap<>();
 	public static final SavedData.Factory<BlackHoleSavedData> FACTORY = new SavedData.Factory<>(BlackHoleSavedData::new, BlackHoleSavedData::load, null);
 

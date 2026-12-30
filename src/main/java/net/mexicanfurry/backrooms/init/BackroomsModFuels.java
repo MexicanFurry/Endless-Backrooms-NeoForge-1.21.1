@@ -64,5 +64,7 @@ public class BackroomsModFuels {
 			event.setBurnTime(300);
 		else if (itemstack.getItem() == BackroomsModBlocks.LEVEL_0_RED_CARPET_SLAB.get().asItem())
 			event.setBurnTime(150);
+		else if (itemstack.getItem() == BackroomsModItems.SOMNIUM_MORTUORUM_BUCKET.get())
+			event.setBurnTime(18000);
 	}
 }

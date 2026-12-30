@@ -1,5 +1,5 @@
 {
-  "_fv": 89,
+  "_fv": 92,
   "_type": "fluid",
   "definition": {
     "name": "Not Water",
@@ -9,14 +9,14 @@
     "textureRenderOverlay": "",
     "hasFog": true,
     "fogColor": {
-      "value": -4800371,
+      "value": -11379920,
       "falpha": 0.0
     },
     "fogStartDistance": {
       "fixedValue": 0.0
     },
     "fogEndDistance": {
-      "fixedValue": 24.0
+      "fixedValue": 5.0
     },
     "tintType": "No tint",
     "canMultiply": false,
@@ -25,7 +25,7 @@
     "slopeFindDistance": 4,
     "spawnParticles": false,
     "dripParticle": "ASH",
-    "flowStrength": 1.0,
+    "flowStrength": 1.5,
     "luminosity": 0,
     "density": 1000,
     "viscosity": 1000,

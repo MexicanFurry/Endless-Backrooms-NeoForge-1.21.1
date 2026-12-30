@@ -13,8 +13,11 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.Mth;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.Minecraft;
@@ -44,390 +48,1546 @@ public class Level0MovingWallsProcedure {
 	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		if ((entity.level().dimension()) == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0")) && getEntityGameType(entity) == GameType.SURVIVAL) {
-			if (BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer == 0) {
-				BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer = 600;
-				BackroomsModVariables.WorldVariables.get(world).markSyncDirty();
-				if (new Vec3(50, 0, 50).distanceTo(new Vec3((entity.getX()), (entity.getY()), (entity.getZ()))) > 25 && new Vec3(216, 228, 433).distanceTo(new Vec3((entity.getX()), (entity.getY()), (entity.getZ()))) > 25
-						&& new Vec3((-7537), (-60), (-337)).distanceTo(new Vec3((entity.getX()), (entity.getY()), (entity.getZ()))) > 25) {
-					if (world.getBiome(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())).is(ResourceLocation.parse("backrooms:level_0_the_lobby"))) {
-						if (Math.random() <= 0.8) {
-							if (entity.getLookAngle().x > 0 && entity.getLookAngle().z > 0) {
-								if (Math.random() < 0.1) {
+		double distance = 0;
+		if (!world.isClientSide()) {
+			distance = -17;
+			if ((entity.level().dimension()) == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0"))
+					&& world.getBiome(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())).is(ResourceLocation.parse("backrooms:level_0_the_lobby"))
+					&& (new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3(58, 0, 58)) > 25 || new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3((-7537), (-59), (-337))) > 25)
+					&& getEntityGameType(entity) == GameType.SURVIVAL) {
+				if (BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer == 0) {
+					BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer = Mth.nextInt(RandomSource.create(), 100, 600);
+					BackroomsModVariables.WorldVariables.get(world).markSyncDirty();
+					if ((world.getChunkSource()
+							.hasChunk(
+									SectionPos.blockToSectionCoord(entity.level()
+											.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY, entity)).getBlockPos().getX()),
+									SectionPos.blockToSectionCoord(
+											entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY, entity))
+													.getBlockPos().getZ()))
+							|| world.getChunkSource().hasChunk(
+									SectionPos.blockToSectionCoord(entity.level()
+											.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, entity)).getBlockPos().getX()),
+									SectionPos
+											.blockToSectionCoord(
+													entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, entity))
+															.getBlockPos().getZ())))
+							&& world.getBiome(new BlockPos(
+									entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, entity)).getBlockPos()
+											.getX(),
+									entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, entity)).getBlockPos()
+											.getY(),
+									entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, entity)).getBlockPos()
+											.getZ()))
+									.is(ResourceLocation.parse("backrooms:level_0_the_lobby"))) {
+						if (Math.random() <= 0.9) {
+							if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall1"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
 									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall2"));
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall1"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall3"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall4"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall5"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall6"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall7"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall8"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall9"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall10"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
 								}
-							} else if (entity.getLookAngle().x < 0 && entity.getLookAngle().z > 0) {
-								if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall1"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall2"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
 									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall3"));
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall2"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall4"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall5"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall6"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall7"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall8"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall9"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall10"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() - 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
 								}
-							} else if (entity.getLookAngle().x > 0 && entity.getLookAngle().z < 0) {
-								if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall1"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall2"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall3"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
 									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall4"));
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall3"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall5"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall6"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall7"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall8"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall9"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall10"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() - 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
 								}
-							} else if (entity.getLookAngle().x < 0 && entity.getLookAngle().z < 0) {
-								if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall1"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall2"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
-									if (world instanceof ServerLevel _serverworld) {
-										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall3"));
-										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
-										}
-									}
-								} else if (Math.random() < 0.1) {
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall4"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall4"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall5"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall5"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall6"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall6"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall7"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall7"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall8"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall8"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else if (Math.random() <= 0.1) {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall9"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
-								} else if (Math.random() < 0.1) {
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall9"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								}
+							} else {
+								if (Math.random() <= 0.5) {
 									if (world instanceof ServerLevel _serverworld) {
 										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall10"));
 										if (template != null) {
-											template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
-													BlockPos.containing(entity.getX() + 5, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, entity.getZ() + 5),
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMinBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMinBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMinBlockZ()),
+													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+										}
+									}
+								} else {
+									if (world instanceof ServerLevel _serverworld) {
+										StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_wall10"));
+										if (template != null) {
+											template.placeInWorld(
+													_serverworld, BlockPos
+															.containing(
+																	world.getChunk(
+																			BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockX(),
+																	entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor, world
+																			.getChunk(BlockPos.containing(
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getX()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getY()),
+																					(entity.level()
+																							.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																									ClipContext.Fluid.ANY, entity))
+																							.getBlockPos().getZ())))
+																			.getPos().getMaxBlockZ()),
+													BlockPos.containing(
+															world.getChunk(
+																	BlockPos.containing(
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getX()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getY()),
+																			(entity.level()
+																					.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																							ClipContext.Fluid.ANY, entity))
+																					.getBlockPos().getZ())))
+																	.getPos().getMaxBlockX(),
+															entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor,
+															world.getChunk(BlockPos.containing(
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getX()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getY()),
+																	(entity.level()
+																			.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																					entity))
+																			.getBlockPos().getZ())))
+																	.getPos().getMaxBlockZ()),
 													new StructurePlaceSettings().setRotation(Rotation.getRandom(_serverworld.random)).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 										}
 									}
 								}
 							}
 						} else {
-							if (Math.random() < 0.25) {
+							if (Math.random() <= 0.33) {
 								if (world instanceof ServerLevel _serverworld) {
 									StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room1"));
 									if (template != null) {
-										template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
-												BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
+										template.placeInWorld(
+												_serverworld, BlockPos
+														.containing(
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockX(),
+																entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																				ClipContext.Fluid.ANY, entity)).getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockZ()),
+												BlockPos.containing(
+														world.getChunk(
+																BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																.getPos().getMinBlockX(),
+														entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+														world.getChunk(BlockPos.containing(
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getX()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getY()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getZ())))
+																.getPos().getMinBlockZ()),
 												new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 									}
 								}
@@ -438,12 +1598,71 @@ public class Level0MovingWallsProcedure {
 										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
-							} else if (Math.random() < 0.25) {
+							} else if (Math.random() <= 0.33) {
 								if (world instanceof ServerLevel _serverworld) {
 									StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room2"));
 									if (template != null) {
-										template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
-												BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
+										template.placeInWorld(
+												_serverworld, BlockPos
+														.containing(
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockX(),
+																entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																				ClipContext.Fluid.ANY, entity)).getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockZ()),
+												BlockPos.containing(
+														world.getChunk(
+																BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																.getPos().getMinBlockX(),
+														entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+														world.getChunk(BlockPos.containing(
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getX()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getY()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getZ())))
+																.getPos().getMinBlockZ()),
 												new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 									}
 								}
@@ -454,12 +1673,71 @@ public class Level0MovingWallsProcedure {
 										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
-							} else if (Math.random() < 0.25) {
+							} else if (Math.random() <= 0.33) {
 								if (world instanceof ServerLevel _serverworld) {
 									StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room3"));
 									if (template != null) {
-										template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
-												BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
+										template.placeInWorld(
+												_serverworld, BlockPos
+														.containing(
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockX(),
+																entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																				ClipContext.Fluid.ANY, entity)).getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockZ()),
+												BlockPos.containing(
+														world.getChunk(
+																BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																.getPos().getMinBlockX(),
+														entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+														world.getChunk(BlockPos.containing(
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getX()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getY()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getZ())))
+																.getPos().getMinBlockZ()),
 												new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 									}
 								}
@@ -470,12 +1748,71 @@ public class Level0MovingWallsProcedure {
 										_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("backrooms:backrooms.ambient.industrial_lights_on")), SoundSource.AMBIENT, 1, 1, false);
 									}
 								}
-							} else if (Math.random() < 0.25) {
+							} else {
 								if (world instanceof ServerLevel _serverworld) {
 									StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room4"));
 									if (template != null) {
-										template.placeInWorld(_serverworld, BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
-												BlockPos.containing(entity.getX() - 8, entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2, entity.getZ() - 8),
+										template.placeInWorld(
+												_serverworld, BlockPos
+														.containing(
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockX(),
+																entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+																world.getChunk(BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level().clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL,
+																				ClipContext.Fluid.ANY, entity)).getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																		.getPos().getMinBlockZ()),
+												BlockPos.containing(
+														world.getChunk(
+																BlockPos.containing(
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getX()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getY()),
+																		(entity.level()
+																				.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																						entity))
+																				.getBlockPos().getZ())))
+																.getPos().getMinBlockX(),
+														entity.getData(BackroomsModVariables.PLAYER_VARIABLES).Level0PlayerCurrentFloor - 2,
+														world.getChunk(BlockPos.containing(
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getX()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getY()),
+																(entity.level()
+																		.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(distance)), ClipContext.Block.VISUAL, ClipContext.Fluid.ANY,
+																				entity))
+																		.getBlockPos().getZ())))
+																.getPos().getMinBlockZ()),
 												new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 									}
 								}
@@ -489,221 +1826,9 @@ public class Level0MovingWallsProcedure {
 							}
 						}
 					}
-				}
-			} else {
-				BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer = BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer - 1;
-				BackroomsModVariables.WorldVariables.get(world).markSyncDirty();
-			}
-			if ((entity.level().dimension()) == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0"))) {
-				if (entity.getY() == 230) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 230;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 220) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 220;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 210) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 210;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 200) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 200;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 190) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 190;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 180) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 180;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 170) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 170;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 160) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 160;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 150) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 150;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 140) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 140;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 130) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 130;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 120) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 120;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 110) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 110;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 100) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 100;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 90) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 90;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 80) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 80;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 70) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 70;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 60) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 60;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 50) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 50;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 40) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 40;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 30) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 30;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 20) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 20;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 10) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 10;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == 0) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = 0;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -10) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -10;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -20) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -20;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -30) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -30;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -40) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -40;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -50) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -50;
-						_vars.markSyncDirty();
-					}
-				}
-				if (entity.getY() == -60) {
-					{
-						BackroomsModVariables.PlayerVariables _vars = entity.getData(BackroomsModVariables.PLAYER_VARIABLES);
-						_vars.Level0PlayerCurrentFloor = -60;
-						_vars.markSyncDirty();
-					}
+				} else {
+					BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer = BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer - 1;
+					BackroomsModVariables.WorldVariables.get(world).markSyncDirty();
 				}
 			}
 		}

@@ -1,3 +1,23 @@
+# 0.5.0.005
+
+## ❇️ Added
+- **Objects:**
+  - Somnium Mortuorum
+
+*Somnium Mortuorum* comes from Latin: Dreams of the Dead. It exists in powder, block, and liquid forms; coming into contact with it increases one's resistance to pain, though it also functions as a sedative and a drug. Non-medical use can lead to addiction. (*Somnium Mortuorum* minerals do not generate naturally in the Frontrooms; they will soon appear in Backroom cave dimensions or biomes.)
+## 🔆 Updated
+*[N/A]*
+## 🔄️ Changed
+*[N/A]*
+## 🛠️ Fixed
+*[N/A]*
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+*[N/A]*
+
+***
+
 # 0.5.0.004
 
 ## ❇️ Added

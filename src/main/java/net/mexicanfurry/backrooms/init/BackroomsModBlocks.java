@@ -57,6 +57,10 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> VENTILATION;
 	public static final DeferredBlock<Block> VENTILATION_GRILLE;
 	public static final DeferredBlock<Block> NULL_GLASS;
+	public static final DeferredBlock<Block> SOMNIUM_MORTUORUM_ORE;
+	public static final DeferredBlock<Block> SOMNIUM_MORTUORUM_BLOCK;
+	public static final DeferredBlock<Block> DEEPSLATE_SOMNIUM_MORTUORUM_ORE;
+	public static final DeferredBlock<Block> SOMNIUM_MORTUORUM;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -102,6 +106,10 @@ public class BackroomsModBlocks {
 		VENTILATION = REGISTRY.register("ventilation", VentilationBlock::new);
 		VENTILATION_GRILLE = REGISTRY.register("ventilation_grille", VentilationGrilleBlock::new);
 		NULL_GLASS = REGISTRY.register("null_glass", NullGlassBlock::new);
+		SOMNIUM_MORTUORUM_ORE = REGISTRY.register("somnium_mortuorum_ore", SomniumMortuorumOreBlock::new);
+		SOMNIUM_MORTUORUM_BLOCK = REGISTRY.register("somnium_mortuorum_block", SomniumMortuorumBlockBlock::new);
+		DEEPSLATE_SOMNIUM_MORTUORUM_ORE = REGISTRY.register("deepslate_somnium_mortuorum_ore", DeepslateSomniumMortuorumOreBlock::new);
+		SOMNIUM_MORTUORUM = REGISTRY.register("somnium_mortuorum", SomniumMortuorumBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

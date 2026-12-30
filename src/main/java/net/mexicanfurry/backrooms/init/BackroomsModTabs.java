@@ -51,6 +51,9 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModBlocks.FLUORESCENT_LAMP.get().asItem());
 				tabData.accept(BackroomsModBlocks.NULL_GLASS.get().asItem());
 				tabData.accept(BackroomsModBlocks.THE_TORMENT_STATUE.get().asItem());
+				tabData.accept(BackroomsModBlocks.SOMNIUM_MORTUORUM_ORE.get().asItem());
+				tabData.accept(BackroomsModBlocks.DEEPSLATE_SOMNIUM_MORTUORUM_ORE.get().asItem());
+				tabData.accept(BackroomsModBlocks.SOMNIUM_MORTUORUM_BLOCK.get().asItem());
 			}).build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BACKROOMS_ITEMS = REGISTRY.register("backrooms_items",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.backrooms.backrooms_items")).icon(() -> new ItemStack(BackroomsModItems.LEVEL_0_YELLOW_WALLPAPER_ROLL.get())).displayItems((parameters, tabData) -> {
@@ -111,6 +114,9 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.ALMOND_DEW_GEL.get());
 				tabData.accept(BackroomsModItems.ALOM_WOTOR.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_KEY.get());
+				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_DUST.get());
+				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BOTTLE.get());
+				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BUCKET.get());
 				tabData.accept(BackroomsModItems.PERCENTAGE_METER.get());
 			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
 }
