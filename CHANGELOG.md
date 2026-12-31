@@ -1,3 +1,34 @@
+# 0.5.0.006
+
+## ❇️ Added
+- **Objects:**
+  - Candy
+    - Candy Bag
+    - Silver Tongues
+    - Biting Bullets
+    - Candy Guns
+    - Flat Stanleys
+    - Hazardous Waste
+    - Brainiacs
+    - Almond Mints
+
+*Candy* refers to a set of anomalous sweets that can grant you various abilities for a short period of time. These sweets come from a *Candy Bag*.
+## 🔆 Updated
+*[N/A]*
+## 🔄️ Changed
+*[N/A]*
+## 🛠️ Fixed
+*[N/A]*
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+*[N/A]*
+
+⚠️ Modrinth users: some additional dependencies are required because the mod is not available on the platform.
+- [BCK ≥ 0.5.3](https://www.curseforge.com/minecraft/mc-mods/bck)
+
+***
+
 # 0.5.0.005
 
 ## ❇️ Added

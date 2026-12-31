@@ -8446,6 +8446,10 @@
       "metadata": {
         "dependencies": [
           {
+            "name": "y",
+            "type": "number"
+          },
+          {
             "name": "world",
             "type": "world"
           }
@@ -23752,6 +23756,391 @@
         ]
       },
       "path": "~/Backrooms/Objects/Regular Objects/Somnium Mortuorum"
+    },
+    {
+      "name": "CandyBag",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_bag",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/candy_bag.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/CandyBagItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "SilverTongues",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "silver_tongues",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/silver_tongues.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/SilverTonguesItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "BitingBullets",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "biting_bullets",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/BitingBulletsItem.java",
+          "src/main/resources/assets/backrooms/models/item/biting_bullets.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "CandyGuns",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_guns",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/candy_guns.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/CandyGunsItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "FlatStanleys",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "flat_stanleys",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/FlatStanleysItem.java",
+          "src/main/resources/assets/backrooms/models/item/flat_stanleys.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "HazardousWaste",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazardous_waste",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/HazardousWasteItem.java",
+          "src/main/resources/assets/backrooms/models/item/hazardous_waste.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "Brainiacs",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "brainiacs",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/brainiacs.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/BrainiacsItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "AlmondMints",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "almond_mints",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/AlmondMintsItem.java",
+          "src/main/resources/assets/backrooms/models/item/almond_mints.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "SilverTonguesPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "silver_tongues_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/SilverTonguesPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "CandyBagRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_bag_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/CandyBagRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "Induce",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "induce",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/InduceMobEffect.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "InduceOnEffectActiveTick",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "induce_on_effect_active_tick",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/InduceOnEffectActiveTickProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "FlatStanleysPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "flat_stanleys_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/FlatStanleysPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "AcidThroat",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "acid_throat",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/AcidThroatMobEffect.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "HazardousWasteEntity",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazardous_waste_entity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/entity/HazardousWasteEntityEntity.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "HazardousWasteEntityProjectileHitsLivingEntity",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "hazardous_waste_entity_projectile_hits_living_entity",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/HazardousWasteEntityProjectileHitsLivingEntityProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "BitingBulletsEntity",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "biting_bullets_entity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/entity/BitingBulletsEntityEntity.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "CandyActivate",
+      "type": "keybind",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_activate",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/network/CandyActivateMessage.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "CandyActivateOnKeyPressed",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_activate_on_key_pressed",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/CandyActivateOnKeyPressedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "ChocolateShot",
+      "type": "potioneffect",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "chocolate_shot",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/potion/ChocolateShotMobEffect.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "CandyGunsPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "candy_guns_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/CandyGunsPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "BrainiacsPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "brainiacs_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/BrainiacsPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "BitingBulletsPlayerFinishesUsingItem",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "biting_bullets_player_finishes_using_item",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/BitingBulletsPlayerFinishesUsingItemProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Candy"
     }
   ],
   "variable_elements": [
@@ -24268,7 +24657,15 @@
       "SomniumMortuorumDust",
       "SomniumMortuorumBottle",
       "SomniumMortuorum",
-      "PercentageMeter"
+      "PercentageMeter",
+      "CandyBag",
+      "SilverTongues",
+      "BitingBullets",
+      "CandyGuns",
+      "FlatStanleys",
+      "HazardousWaste",
+      "Brainiacs",
+      "AlmondMints"
     ]
   },
   "language_map": {
@@ -24591,7 +24988,19 @@
       "item.backrooms.null_glass": "Null Glass",
       "item.backrooms.somnium_mortuorum_ore": "Somnium Mortuorum Ore",
       "item.backrooms.somnium_mortuorum_block": "Block of Somnium Mortuorum",
-      "item.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore"
+      "item.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore",
+      "item.backrooms.candy_bag": "Candy Bag",
+      "item.backrooms.silver_tongues": "Silver Tongues",
+      "item.backrooms.biting_bullets": "Biting Bullets",
+      "item.backrooms.candy_guns": "Candy Guns",
+      "item.backrooms.flat_stanleys": "Flat Stanleys",
+      "item.backrooms.hazardous_waste": "Hazardous Waste",
+      "item.backrooms.brainiacs": "Brainiacs",
+      "item.backrooms.almond_mints": "Almond Mints",
+      "effect.backrooms.induce": "Induce",
+      "effect.backrooms.acid_throat": "Acid Throat",
+      "key.backrooms.candy_activate": "Candy",
+      "effect.backrooms.chocolate_shot": "Chocolate Shot"
     }
   },
   "metadata": {
@@ -24611,9 +25020,12 @@
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModMenus.java",
       "src/main/java/net/mexicanfurry/backrooms/network/MenuStateUpdateMessage.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModScreens.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModKeyMappings.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModItems.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBlocks.java",
       "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModBlockEntities.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModEntities.java",
+      "src/main/java/net/mexicanfurry/backrooms/init/BackroomsModEntityRenderers.java",
       "src/main/resources/META-INF/accesstransformer.cfg",
       "src/main/java/net/mexicanfurry/backrooms/math/CallCooldownManager.java",
       "src/main/java/net/mexicanfurry/backrooms/client/CameraShakeManager.java",
@@ -24890,18 +25302,18 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.005",
+    "version": "0.5.0.006",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
     "license": "MIT License",
     "serverSideOnly": false,
-    "modPicture": "backrooms_icon",
+    "modIcon": "backrooms_icon",
     "requiredMods": [
-      "immersive_portals_core",
       "curios"
     ],
     "dependencies": [
+      "immersive_portals_core",
       "tombstone",
       "pfm",
       "dimworldborder",
@@ -24913,6 +25325,7 @@
     ],
     "mcreatorDependencies": [
       "curios_api",
+      "bck",
       "jei"
     ],
     "currentGenerator": "neoforge-1.21.1",

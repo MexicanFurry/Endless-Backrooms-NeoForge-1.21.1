@@ -56,6 +56,7 @@ public class BackroomsMod {
 		BackroomsModBlocks.REGISTRY.register(modEventBus);
 		BackroomsModBlockEntities.REGISTRY.register(modEventBus);
 		BackroomsModItems.REGISTRY.register(modEventBus);
+		BackroomsModEntities.REGISTRY.register(modEventBus);
 		BackroomsModTabs.REGISTRY.register(modEventBus);
 		BackroomsModVariables.ATTACHMENT_TYPES.register(modEventBus);
 		StructureFeature.REGISTRY.register(modEventBus);

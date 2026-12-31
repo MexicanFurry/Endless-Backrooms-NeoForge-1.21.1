@@ -53,7 +53,8 @@ public class Level0MovingWallsProcedure {
 			distance = -17;
 			if ((entity.level().dimension()) == ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0"))
 					&& world.getBiome(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())).is(ResourceLocation.parse("backrooms:level_0_the_lobby"))
-					&& (new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3(58, 0, 58)) > 25 || new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3((-7537), (-59), (-337))) > 25)
+					&& (new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3(58, 0, 58)) > 25 || new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3((-7537), (-59), (-337))) > 25
+							|| new Vec3((entity.getX()), (entity.getY()), (entity.getZ())).distanceTo(new Vec3(216, 228, 433)) > 25)
 					&& getEntityGameType(entity) == GameType.SURVIVAL) {
 				if (BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer == 0) {
 					BackroomsModVariables.WorldVariables.get(world).Level0MovingWallsTimer = Mth.nextInt(RandomSource.create(), 100, 600);

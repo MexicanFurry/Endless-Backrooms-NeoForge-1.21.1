@@ -118,5 +118,13 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BOTTLE.get());
 				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BUCKET.get());
 				tabData.accept(BackroomsModItems.PERCENTAGE_METER.get());
+				tabData.accept(BackroomsModItems.CANDY_BAG.get());
+				tabData.accept(BackroomsModItems.SILVER_TONGUES.get());
+				tabData.accept(BackroomsModItems.BITING_BULLETS.get());
+				tabData.accept(BackroomsModItems.CANDY_GUNS.get());
+				tabData.accept(BackroomsModItems.FLAT_STANLEYS.get());
+				tabData.accept(BackroomsModItems.HAZARDOUS_WASTE.get());
+				tabData.accept(BackroomsModItems.BRAINIACS.get());
+				tabData.accept(BackroomsModItems.ALMOND_MINTS.get());
 			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
 }

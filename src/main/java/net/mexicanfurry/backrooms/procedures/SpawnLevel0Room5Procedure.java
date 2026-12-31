@@ -24,19 +24,19 @@ import javax.annotation.Nullable;
 public class SpawnLevel0Room5Procedure {
 	@SubscribeEvent
 	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-		execute(event, event.getEntity().level());
+		execute(event, event.getEntity().level(), event.getEntity().getY());
 	}
 
-	public static void execute(LevelAccessor world) {
-		execute(null, world);
+	public static void execute(LevelAccessor world, double y) {
+		execute(null, world, y);
 	}
 
-	private static void execute(@Nullable Event event, LevelAccessor world) {
+	private static void execute(@Nullable Event event, LevelAccessor world, double y) {
 		if (BackroomsModVariables.WorldVariables.get(world).isLevel0Room5Present == false) {
 			if (world instanceof ServerLevel _origLevel) {
-				LevelAccessor _switchworld1 = _origLevel.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0")));
-				if (_switchworld1 != null) {
-					worldSwitch1(_switchworld1);
+				LevelAccessor _switchworld5 = _origLevel.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("backrooms:level_0")));
+				if (_switchworld5 != null) {
+					worldSwitch5(_switchworld5, y);
 				}
 			}
 			BackroomsModVariables.WorldVariables.get(world).isLevel0Room5Present = true;
@@ -44,11 +44,13 @@ public class SpawnLevel0Room5Procedure {
 		}
 	}
 
-	private static void worldSwitch1(LevelAccessor world) {
+	private static void worldSwitch5(LevelAccessor world, double y) {
 		if (world instanceof ServerLevel _serverworld) {
 			StructureTemplate template = _serverworld.getStructureManager().getOrCreate(ResourceLocation.fromNamespaceAndPath("backrooms", "level0_room5"));
 			if (template != null) {
-				template.placeInWorld(_serverworld, new BlockPos(216, 228, 433), new BlockPos(216, 228, 433), new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
+				template.placeInWorld(_serverworld, BlockPos.containing(world.getChunk(BlockPos.containing(216, y, 433)).getPos().getMinBlockX(), 228, world.getChunk(BlockPos.containing(216, y, 433)).getPos().getMinBlockZ()),
+						BlockPos.containing(world.getChunk(BlockPos.containing(216, y, 433)).getPos().getMinBlockX(), 228, world.getChunk(BlockPos.containing(216, y, 433)).getPos().getMinBlockZ()),
+						new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false), _serverworld.random, 3);
 			}
 		}
 	}

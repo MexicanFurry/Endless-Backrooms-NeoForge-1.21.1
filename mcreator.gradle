@@ -13,6 +13,17 @@ dependencies {
 
 repositories {
   maven {
+    url = 'https://www.cursemaven.com'
+    content { includeGroup 'curse.maven' }
+  }
+}
+
+// BCK 0.5.3, NeoForge 1.21.1
+dependencies { implementation 'curse.maven:bck-1694184:10666853' }
+
+
+repositories {
+  maven {
     name = "Progwml6's maven"
     url = "https://dvs1.progwml6.com/files/maven/"
   }

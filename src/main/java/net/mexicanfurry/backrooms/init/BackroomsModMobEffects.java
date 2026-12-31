@@ -30,6 +30,9 @@ public class BackroomsModMobEffects {
 	public static final DeferredHolder<MobEffect, MobEffect> INSOMNIA = REGISTRY.register("insomnia", InsomniaMobEffect::new);
 	public static final DeferredHolder<MobEffect, MobEffect> ADDICTION = REGISTRY.register("addiction", AddictionMobEffect::new);
 	public static final DeferredHolder<MobEffect, MobEffect> SLEEPINESS = REGISTRY.register("sleepiness", SleepinessMobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> INDUCE = REGISTRY.register("induce", InduceMobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> ACID_THROAT = REGISTRY.register("acid_throat", AcidThroatMobEffect::new);
+	public static final DeferredHolder<MobEffect, MobEffect> CHOCOLATE_SHOT = REGISTRY.register("chocolate_shot", ChocolateShotMobEffect::new);
 
 	@SubscribeEvent
 	public static void onEffectRemoved(MobEffectEvent.Remove event) {

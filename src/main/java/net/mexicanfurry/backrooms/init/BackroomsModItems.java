@@ -121,6 +121,14 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> DEEPSLATE_SOMNIUM_MORTUORUM_ORE;
 	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_BOTTLE;
 	public static final DeferredItem<Item> SOMNIUM_MORTUORUM_BUCKET;
+	public static final DeferredItem<Item> CANDY_BAG;
+	public static final DeferredItem<Item> SILVER_TONGUES;
+	public static final DeferredItem<Item> BITING_BULLETS;
+	public static final DeferredItem<Item> CANDY_GUNS;
+	public static final DeferredItem<Item> FLAT_STANLEYS;
+	public static final DeferredItem<Item> HAZARDOUS_WASTE;
+	public static final DeferredItem<Item> BRAINIACS;
+	public static final DeferredItem<Item> ALMOND_MINTS;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -220,6 +228,14 @@ public class BackroomsModItems {
 		DEEPSLATE_SOMNIUM_MORTUORUM_ORE = block(BackroomsModBlocks.DEEPSLATE_SOMNIUM_MORTUORUM_ORE);
 		SOMNIUM_MORTUORUM_BOTTLE = REGISTRY.register("somnium_mortuorum_bottle", SomniumMortuorumBottleItem::new);
 		SOMNIUM_MORTUORUM_BUCKET = REGISTRY.register("somnium_mortuorum_bucket", SomniumMortuorumItem::new);
+		CANDY_BAG = REGISTRY.register("candy_bag", CandyBagItem::new);
+		SILVER_TONGUES = REGISTRY.register("silver_tongues", SilverTonguesItem::new);
+		BITING_BULLETS = REGISTRY.register("biting_bullets", BitingBulletsItem::new);
+		CANDY_GUNS = REGISTRY.register("candy_guns", CandyGunsItem::new);
+		FLAT_STANLEYS = REGISTRY.register("flat_stanleys", FlatStanleysItem::new);
+		HAZARDOUS_WASTE = REGISTRY.register("hazardous_waste", HazardousWasteItem::new);
+		BRAINIACS = REGISTRY.register("brainiacs", BrainiacsItem::new);
+		ALMOND_MINTS = REGISTRY.register("almond_mints", AlmondMintsItem::new);
 	}
 
 	// Start of user code block custom items

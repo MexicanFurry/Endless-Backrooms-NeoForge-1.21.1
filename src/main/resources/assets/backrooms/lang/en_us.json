@@ -317,5 +317,17 @@
   "item.backrooms.null_glass": "Null Glass",
   "item.backrooms.somnium_mortuorum_ore": "Somnium Mortuorum Ore",
   "item.backrooms.somnium_mortuorum_block": "Block of Somnium Mortuorum",
-  "item.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore"
+  "item.backrooms.deepslate_somnium_mortuorum_ore": "Deepslate Somnium Mortuorum Ore",
+  "item.backrooms.candy_bag": "Candy Bag",
+  "item.backrooms.silver_tongues": "Silver Tongues",
+  "item.backrooms.biting_bullets": "Biting Bullets",
+  "item.backrooms.candy_guns": "Candy Guns",
+  "item.backrooms.flat_stanleys": "Flat Stanleys",
+  "item.backrooms.hazardous_waste": "Hazardous Waste",
+  "item.backrooms.brainiacs": "Brainiacs",
+  "item.backrooms.almond_mints": "Almond Mints",
+  "effect.backrooms.induce": "Induce",
+  "effect.backrooms.acid_throat": "Acid Throat",
+  "key.backrooms.candy_activate": "Candy",
+  "effect.backrooms.chocolate_shot": "Chocolate Shot"
 }
