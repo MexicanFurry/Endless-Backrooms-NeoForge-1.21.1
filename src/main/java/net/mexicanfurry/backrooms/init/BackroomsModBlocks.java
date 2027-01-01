@@ -61,6 +61,7 @@ public class BackroomsModBlocks {
 	public static final DeferredBlock<Block> SOMNIUM_MORTUORUM_BLOCK;
 	public static final DeferredBlock<Block> DEEPSLATE_SOMNIUM_MORTUORUM_ORE;
 	public static final DeferredBlock<Block> SOMNIUM_MORTUORUM;
+	public static final DeferredBlock<Block> GREEK_FIRE;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_BLOCK = REGISTRY.register("level_0_yellow_wallpaper_block", Level0YellowWallpaperBlockBlock::new);
 		LEVEL_0_YELLOW_WET_CARPET_BLOCK = REGISTRY.register("level_0_yellow_wet_carpet_block", Level0YellowWetCarpetBlockBlock::new);
@@ -110,6 +111,7 @@ public class BackroomsModBlocks {
 		SOMNIUM_MORTUORUM_BLOCK = REGISTRY.register("somnium_mortuorum_block", SomniumMortuorumBlockBlock::new);
 		DEEPSLATE_SOMNIUM_MORTUORUM_ORE = REGISTRY.register("deepslate_somnium_mortuorum_ore", DeepslateSomniumMortuorumOreBlock::new);
 		SOMNIUM_MORTUORUM = REGISTRY.register("somnium_mortuorum", SomniumMortuorumBlock::new);
+		GREEK_FIRE = REGISTRY.register("greek_fire", GreekFireBlock::new);
 	}
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

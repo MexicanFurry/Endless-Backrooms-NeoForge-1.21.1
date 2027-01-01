@@ -66,5 +66,7 @@ public class BackroomsModFuels {
 			event.setBurnTime(150);
 		else if (itemstack.getItem() == BackroomsModItems.SOMNIUM_MORTUORUM_BUCKET.get())
 			event.setBurnTime(18000);
+		else if (itemstack.getItem() == BackroomsModItems.GREEK_FIRE_BUCKET.get())
+			event.setBurnTime(30000);
 	}
 }

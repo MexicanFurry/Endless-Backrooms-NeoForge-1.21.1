@@ -129,6 +129,11 @@ public class BackroomsModItems {
 	public static final DeferredItem<Item> HAZARDOUS_WASTE;
 	public static final DeferredItem<Item> BRAINIACS;
 	public static final DeferredItem<Item> ALMOND_MINTS;
+	public static final DeferredItem<Item> BLUE_SMILER_REPELLENT;
+	public static final DeferredItem<Item> YELLOW_SMILER_REPELLENT;
+	public static final DeferredItem<Item> GREEN_SMILER_REPELLENT;
+	public static final DeferredItem<Item> DEUCLIDATOR;
+	public static final DeferredItem<Item> GREEK_FIRE_BUCKET;
 	static {
 		LEVEL_0_YELLOW_WALLPAPER_ROLL = REGISTRY.register("level_0_yellow_wallpaper_roll", Level0YellowWallpaperRollItem::new);
 		LEVEL_0_YELLOW_WET_CARPET = REGISTRY.register("level_0_yellow_wet_carpet", Level0YellowWetCarpetItem::new);
@@ -236,6 +241,11 @@ public class BackroomsModItems {
 		HAZARDOUS_WASTE = REGISTRY.register("hazardous_waste", HazardousWasteItem::new);
 		BRAINIACS = REGISTRY.register("brainiacs", BrainiacsItem::new);
 		ALMOND_MINTS = REGISTRY.register("almond_mints", AlmondMintsItem::new);
+		BLUE_SMILER_REPELLENT = REGISTRY.register("blue_smiler_repellent", BlueSmilerRepellentItem::new);
+		YELLOW_SMILER_REPELLENT = REGISTRY.register("yellow_smiler_repellent", YellowSmilerRepellentItem::new);
+		GREEN_SMILER_REPELLENT = REGISTRY.register("green_smiler_repellent", GreenSmilerRepellentItem::new);
+		DEUCLIDATOR = REGISTRY.register("deuclidator", DeuclidatorItem::new);
+		GREEK_FIRE_BUCKET = REGISTRY.register("greek_fire_bucket", GreekFireItem::new);
 	}
 
 	// Start of user code block custom items
@@ -246,6 +256,7 @@ public class BackroomsModItems {
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_WATER_BUCKET.get());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), ALMOND_MILK_BUCKET.get());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), SOMNIUM_MORTUORUM_BUCKET.get());
+		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FluidBucketWrapper(stack), GREEK_FIRE_BUCKET.get());
 	}
 
 	private static DeferredItem<Item> block(DeferredHolder<Block, Block> block) {

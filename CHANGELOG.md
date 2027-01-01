@@ -1,3 +1,32 @@
+# 0.5.0.007
+
+## ❇️ Added
+- **Objects:**
+  - Smiler Repellent
+  - Deuclidator
+  - Greek Fire
+
+*Smiler Repellent* consists of a diverse range of throwable, laminated bottles that can harm only Smilers. However, they are highly sensitive; if one hits the ground, it will trigger an explosion with a power level between 5 and 15.
+
+*Deuclidators* are devices that warp reality at the player's whim. You can use them to break blocks *(sneak + right click on block)*, launch blocks into the air *(sprint + right click on block)*, turn blocks into null zones *(right click on block)*, manifest water while you are burning *(right click on block while burning)*, push mobs away *(left click on entity)*, or pull *(sneak + right click on air)* and push *(right click on air)* various mobs within a 15-block radius. However, excessive use can result in fatigue, blindness, or weakness.
+
+*Greek Fire* is a blue fuel that is more potent than lava. If you are on fire and see a pool of *Greek Fire*, or if you have a bucket of *Greek Fire* at hand, do not submerge yourself in it; it will not extinguish the flames.
+## 🔆 Updated
+*[N/A]*
+## 🔄️ Changed
+*[N/A]*
+## 🛠️ Fixed
+*[N/A]*
+## ⭕ Deprecated
+*[N/A]*
+## ❌ Removed
+*[N/A]*
+
+⚠️ Modrinth users: some additional dependencies are required because the mod is not available on the platform.
+- [BCK ≥ 0.5.3](https://www.curseforge.com/minecraft/mc-mods/bck)
+
+***
+
 # 0.5.0.006
 
 ## ❇️ Added

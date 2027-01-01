@@ -329,5 +329,13 @@
   "effect.backrooms.induce": "Induce",
   "effect.backrooms.acid_throat": "Acid Throat",
   "key.backrooms.candy_activate": "Candy",
-  "effect.backrooms.chocolate_shot": "Chocolate Shot"
+  "effect.backrooms.chocolate_shot": "Chocolate Shot",
+  "item.backrooms.blue_smiler_repellent": "Smiler Repellent",
+  "item.backrooms.yellow_smiler_repellent": "Smiler Repellent",
+  "item.backrooms.green_smiler_repellent": "Smiler Repellent",
+  "item.backrooms.deuclidator": "Deuclidator",
+  "block.backrooms.greek_fire": "Greek Fire",
+  "fluid.backrooms.greek_fire": "Greek Fire",
+  "fluid_type.backrooms.greek_fire": "Greek Fire",
+  "item.backrooms.greek_fire_bucket": "Greek Fire Bucket"
 }

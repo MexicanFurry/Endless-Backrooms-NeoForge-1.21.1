@@ -114,6 +114,10 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.ALMOND_DEW_GEL.get());
 				tabData.accept(BackroomsModItems.ALOM_WOTOR.get());
 				tabData.accept(BackroomsModItems.LEVEL_0_KEY.get());
+				tabData.accept(BackroomsModItems.BLUE_SMILER_REPELLENT.get());
+				tabData.accept(BackroomsModItems.YELLOW_SMILER_REPELLENT.get());
+				tabData.accept(BackroomsModItems.GREEN_SMILER_REPELLENT.get());
+				tabData.accept(BackroomsModItems.DEUCLIDATOR.get());
 				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_DUST.get());
 				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BOTTLE.get());
 				tabData.accept(BackroomsModItems.SOMNIUM_MORTUORUM_BUCKET.get());
@@ -126,5 +130,6 @@ public class BackroomsModTabs {
 				tabData.accept(BackroomsModItems.HAZARDOUS_WASTE.get());
 				tabData.accept(BackroomsModItems.BRAINIACS.get());
 				tabData.accept(BackroomsModItems.ALMOND_MINTS.get());
+				tabData.accept(BackroomsModItems.GREEK_FIRE_BUCKET.get());
 			}).withTabsBefore(BACKROOMS_ITEMS.getId()).build());
 }

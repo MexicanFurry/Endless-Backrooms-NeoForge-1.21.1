@@ -24141,6 +24141,405 @@
         ]
       },
       "path": "~/Backrooms/Objects/Regular Objects/Candy"
+    },
+    {
+      "name": "BlueSmilerRepellent",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_smiler_repellent",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/blue_smiler_repellent.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/BlueSmilerRepellentItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "YellowSmilerRepellent",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellow_smiler_repellent",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/YellowSmilerRepellentItem.java",
+          "src/main/resources/assets/backrooms/models/item/yellow_smiler_repellent.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "GreenSmilerRepellent",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_smiler_repellent",
+      "metadata": {
+        "files": [
+          "src/main/resources/assets/backrooms/models/item/green_smiler_repellent.json",
+          "src/main/java/net/mexicanfurry/backrooms/item/GreenSmilerRepellentItem.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "BlueSmilerRepellentEntity",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_smiler_repellent_entity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/entity/BlueSmilerRepellentEntityEntity.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "YellowSmilerRepellentEntity",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellow_smiler_repellent_entity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/entity/YellowSmilerRepellentEntityEntity.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "GreenSmilerRepellentEntity",
+      "type": "projectile",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_smiler_repellent_entity",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/entity/GreenSmilerRepellentEntityEntity.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "BlueSmilerRepellentEntityProjectileHitsBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_smiler_repellent_entity_projectile_hits_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/BlueSmilerRepellentEntityProjectileHitsBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "BlueSmilerRepellentRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "blue_smiler_repellent_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/BlueSmilerRepellentRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "YellowSmilerRepellentRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellow_smiler_repellent_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/YellowSmilerRepellentRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "GreenSmilerRepellentRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_smiler_repellent_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GreenSmilerRepellentRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "YellowSmilerRepellentEntityProjectileHitsBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "yellow_smiler_repellent_entity_projectile_hits_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/YellowSmilerRepellentEntityProjectileHitsBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "GreenSmilerRepellentEntityProjectileHitsBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "green_smiler_repellent_entity_projectile_hits_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GreenSmilerRepellentEntityProjectileHitsBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Smiler Repellent"
+    },
+    {
+      "name": "Deuclidator",
+      "type": "item",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "deuclidator",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/item/DeuclidatorItem.java",
+          "src/main/resources/assets/backrooms/models/item/deuclidator.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Deuclidators"
+    },
+    {
+      "name": "DeuclidatorRightclickedOnBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "deuclidator_rightclicked_on_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/DeuclidatorRightclickedOnBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Deuclidators"
+    },
+    {
+      "name": "DeuclidatorHitEntity",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "deuclidator_hit_entity",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "sourceentity",
+            "type": "entity"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/DeuclidatorHitEntityProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Deuclidators"
+    },
+    {
+      "name": "DeuclidatorRightclicked",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "deuclidator_rightclicked",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          },
+          {
+            "name": "itemstack",
+            "type": "itemstack"
+          },
+          {
+            "name": "x",
+            "type": "number"
+          },
+          {
+            "name": "y",
+            "type": "number"
+          },
+          {
+            "name": "z",
+            "type": "number"
+          },
+          {
+            "name": "world",
+            "type": "world"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/DeuclidatorRightclickedProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Deuclidators"
+    },
+    {
+      "name": "GreekFire",
+      "type": "fluid",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "greek_fire",
+      "metadata": {
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/fluid/types/GreekFireFluidType.java",
+          "src/main/resources/assets/backrooms/blockstates/greek_fire.json",
+          "src/main/java/net/mexicanfurry/backrooms/fluid/GreekFireFluid.java",
+          "src/main/resources/assets/backrooms/models/item/greek_fire_bucket.json",
+          "src/main/java/net/mexicanfurry/backrooms/block/GreekFireBlock.java",
+          "src/main/java/net/mexicanfurry/backrooms/item/GreekFireItem.java",
+          "src/main/resources/assets/backrooms/models/block/greek_fire.json"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Greek Fire"
+    },
+    {
+      "name": "GreekFireFuel",
+      "type": "itemextension",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "greek_fire_fuel",
+      "metadata": {
+        "files": []
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Greek Fire"
+    },
+    {
+      "name": "GreekFireMobplayerCollidesBlock",
+      "type": "procedure",
+      "compiles": true,
+      "locked_code": false,
+      "registry_name": "greek_fire_mobplayer_collides_block",
+      "metadata": {
+        "dependencies": [
+          {
+            "name": "entity",
+            "type": "entity"
+          }
+        ],
+        "files": [
+          "src/main/java/net/mexicanfurry/backrooms/procedures/GreekFireMobplayerCollidesBlockProcedure.java"
+        ]
+      },
+      "path": "~/Backrooms/Objects/Regular Objects/Greek Fire"
     }
   ],
   "variable_elements": [
@@ -24516,6 +24915,7 @@
       "~Level0@Blocks.STONE#0"
     ],
     "BLOCKS:minecraft:replaceable": [
+      "~GreekFire@CUSTOM:GreekFire",
       "~SomniumMortuorum@CUSTOM:SomniumMortuorum",
       "~AlmondMilk@CUSTOM:AlmondMilk",
       "~AlmondWater@CUSTOM:AlmondWater",
@@ -24541,6 +24941,10 @@
     ],
     "ITEMS:minecraft:enchantable/durability": [
       "~PercentageMeter@CUSTOM:PercentageMeter",
+      "~Deuclidator@CUSTOM:Deuclidator",
+      "~GreenSmilerRepellent@CUSTOM:GreenSmilerRepellent",
+      "~YellowSmilerRepellent@CUSTOM:YellowSmilerRepellent",
+      "~BlueSmilerRepellent@CUSTOM:BlueSmilerRepellent",
       "~Toothbrush@CUSTOM:Toothbrush"
     ],
     "BLOCKS:minecraft:needs_stone_tool": [
@@ -24654,6 +25058,10 @@
       "AlmondDewGel",
       "AlomWotor",
       "Level0Key",
+      "BlueSmilerRepellent",
+      "YellowSmilerRepellent",
+      "GreenSmilerRepellent",
+      "Deuclidator",
       "SomniumMortuorumDust",
       "SomniumMortuorumBottle",
       "SomniumMortuorum",
@@ -24665,7 +25073,8 @@
       "FlatStanleys",
       "HazardousWaste",
       "Brainiacs",
-      "AlmondMints"
+      "AlmondMints",
+      "GreekFire"
     ]
   },
   "language_map": {
@@ -25000,7 +25409,15 @@
       "effect.backrooms.induce": "Induce",
       "effect.backrooms.acid_throat": "Acid Throat",
       "key.backrooms.candy_activate": "Candy",
-      "effect.backrooms.chocolate_shot": "Chocolate Shot"
+      "effect.backrooms.chocolate_shot": "Chocolate Shot",
+      "item.backrooms.blue_smiler_repellent": "Smiler Repellent",
+      "item.backrooms.yellow_smiler_repellent": "Smiler Repellent",
+      "item.backrooms.green_smiler_repellent": "Smiler Repellent",
+      "item.backrooms.deuclidator": "Deuclidator",
+      "block.backrooms.greek_fire": "Greek Fire",
+      "fluid.backrooms.greek_fire": "Greek Fire",
+      "fluid_type.backrooms.greek_fire": "Greek Fire",
+      "item.backrooms.greek_fire_bucket": "Greek Fire Bucket"
     }
   },
   "metadata": {
@@ -25209,6 +25626,10 @@
                     "children": []
                   }
                 ]
+              },
+              {
+                "name": "Manmade Objects",
+                "children": []
               }
             ]
           },
@@ -25302,7 +25723,7 @@
   "workspaceSettings": {
     "modid": "backrooms",
     "modName": "Endless Backrooms",
-    "version": "0.5.0.006",
+    "version": "0.5.0.007",
     "description": "Just a Backrooms mod",
     "author": "Mexican Furry",
     "websiteURL": "https://github.com/MexicanFurry/Endless-Backrooms-NeoForge-1.21.1",
