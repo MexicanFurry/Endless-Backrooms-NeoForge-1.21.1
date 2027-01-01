@@ -1,0 +1,50 @@
+{
+  "_fv": 92,
+  "_type": "gui",
+  "definition": {
+    "type": 0,
+    "width": 74,
+    "height": 30,
+    "inventoryOffsetX": 0,
+    "inventoryOffsetY": 0,
+    "renderBgLayer": true,
+    "doesPauseGame": false,
+    "components": [
+      {
+        "type": "button",
+        "data": {
+          "name": "button_b",
+          "text": "β",
+          "isUndecorated": false,
+          "onClick": "GetBetaValue",
+          "width": 30,
+          "height": 20,
+          "x": 183,
+          "y": 110,
+          "locked": true
+        }
+      },
+      {
+        "type": "button",
+        "data": {
+          "name": "button_g",
+          "text": "γ",
+          "isUndecorated": false,
+          "onClick": "GetGammaValue",
+          "width": 30,
+          "height": 20,
+          "x": 215,
+          "y": 110,
+          "locked": true
+        }
+      }
+    ],
+    "gridSettings": {
+      "spacingX": 9,
+      "spacingY": 9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "snapOnGrid": false
+    }
+  }
+}

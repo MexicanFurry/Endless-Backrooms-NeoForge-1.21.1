@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "experience": 0.5,
+  "cookingtime": 600,
+  "ingredient": {
+    "tag": "backrooms:somnium_mortuorum_ore"
+  },
+  "result": {
+    "id": "backrooms:somnium_mortuorum_dust"
+  }
+}

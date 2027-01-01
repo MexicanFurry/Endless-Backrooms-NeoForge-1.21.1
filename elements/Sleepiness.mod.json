@@ -1,0 +1,20 @@
+{
+  "_fv": 92,
+  "_type": "potioneffect",
+  "definition": {
+    "effectName": "Sleepiness",
+    "icon": "sleepiness",
+    "color": {
+      "value": -15064719,
+      "falpha": 0.0
+    },
+    "onAddedSound": "",
+    "isInstant": false,
+    "mobEffectCategory": "NEUTRAL",
+    "renderStatusInInventory": true,
+    "renderStatusInHUD": true,
+    "isCuredbyHoney": false,
+    "modifiers": [],
+    "onActiveTick": "SleepinessOnEffectActiveTick"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 6,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:VinylWoodBlock"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "BUILDING",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "",
+      "",
+      "CUSTOM:VinylWoodBlock",
+      "CUSTOM:VinylWoodBlock",
+      "CUSTOM:VinylWoodBlock",
+      "",
+      "",
+      ""
+    ],
+    "recipeReturnStack": "CUSTOM:VinylWoodSlab",
+    "name": "vinyl_wood_slab",
+    "namespace": "mod"
+  }
+}

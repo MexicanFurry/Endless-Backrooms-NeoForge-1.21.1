@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:the_torment_statue"
+    },
+    "title": {
+      "translate": "advancements.find_the_torment.title"
+    },
+    "description": {
+      "translate": "advancements.find_the_torment.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "find_the_torment_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "backrooms:enter_level_0"
+}

@@ -1,0 +1,22 @@
+{
+  "_fv": 92,
+  "_type": "potioneffect",
+  "definition": {
+    "effectName": "Addiction",
+    "icon": "addiction",
+    "color": {
+      "value": -7717088,
+      "falpha": 0.0
+    },
+    "onAddedSound": "",
+    "isInstant": false,
+    "mobEffectCategory": "NEUTRAL",
+    "renderStatusInInventory": true,
+    "renderStatusInHUD": true,
+    "isCuredbyHoney": false,
+    "modifiers": [],
+    "onStarted": "AddictionEffectStartedapplied",
+    "onActiveTick": "AddictionOnEffectActiveTick",
+    "onExpired": "AddictionEffectExpires"
+  }
+}

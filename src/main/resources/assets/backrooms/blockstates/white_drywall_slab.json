@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "backrooms:block/white_drywall_slab"
+    },
+    "type=top": {
+      "model": "backrooms:block/white_drywall_slab_top"
+    },
+    "type=double": {
+      "model": "backrooms:block/white_drywall_slab_full"
+    }
+  }
+}

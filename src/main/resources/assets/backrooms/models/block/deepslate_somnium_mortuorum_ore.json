@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "backrooms:block/deepslate_somnium_mortuorum_ore",
+    "particle": "backrooms:block/deepslate_somnium_mortuorum_ore"
+  },
+  "render_type": "solid"
+}

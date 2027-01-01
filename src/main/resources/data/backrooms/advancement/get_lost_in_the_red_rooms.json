@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:level_0_red_carpet_block"
+    },
+    "title": {
+      "translate": "advancements.get_lost_in_the_red_rooms.title"
+    },
+    "description": {
+      "translate": "advancements.get_lost_in_the_red_rooms.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_lost_in_the_red_rooms_0": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:the_red_rooms"
+      }
+    }
+  },
+  "parent": "backrooms:find_the_red_rooms"
+}

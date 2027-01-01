@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "item.backrooms.level_0_music_disc.desc"
+  },
+  "length_in_seconds": 170,
+  "sound_event": "backrooms:backrooms.record.yellow"
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:cross_necklace"
+    },
+    "title": {
+      "translate": "advancements.escape_the_torment.title"
+    },
+    "description": {
+      "translate": "advancements.escape_the_torment.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "escape_the_torment_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "backrooms:find_the_torment"
+}

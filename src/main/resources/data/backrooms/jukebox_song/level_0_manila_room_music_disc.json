@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "item.backrooms.level_0_manila_room_music_disc.desc"
+  },
+  "length_in_seconds": 164,
+  "sound_event": "backrooms:backrooms.record.meeting_point"
+}

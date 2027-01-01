@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "item.backrooms.level_0_the_office_music_disc.desc"
+  },
+  "length_in_seconds": 232,
+  "sound_event": "backrooms:backrooms.record.the_present_is_here"
+}

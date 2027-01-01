@@ -1,0 +1,20 @@
+{
+  "_fv": 92,
+  "_type": "achievement",
+  "definition": {
+    "achievementName": "Get Lost in the Red Rooms",
+    "achievementDescription": "You went too far into this place.",
+    "achievementIcon": "CUSTOM:Level0RedCarpetBlock",
+    "background": "Default",
+    "disableDisplay": false,
+    "showPopup": true,
+    "announceToChat": true,
+    "hideIfNotCompleted": false,
+    "rewardLoot": [],
+    "rewardRecipes": [],
+    "rewardXP": 0,
+    "achievementType": "task",
+    "parent": "CUSTOM:FindTheRedRooms",
+    "triggerxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"advancement_trigger\" deletable=\"false\" x=\"40\" y=\"80\"><next><block type=\"dimension_entered\"><field name=\"dimension\">CUSTOM:TheRedRooms</field></block><shadow type=\"custom_trigger\"></shadow></next></block></xml>"
+  }
+}

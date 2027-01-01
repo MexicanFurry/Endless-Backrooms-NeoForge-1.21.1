@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "backrooms:level_0_the_office",
+  "features": "backrooms:level_0_office_wall_9_floor_1",
+  "step": "strongholds"
+}

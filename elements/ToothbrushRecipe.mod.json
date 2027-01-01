@@ -1,0 +1,33 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "Items.STICK",
+      "Blocks.WOOL#0",
+      "Items.STRING"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "Blocks.WOOL#0",
+      "Items.STICK",
+      "",
+      "Items.STRING",
+      "Items.STICK",
+      "",
+      "",
+      "Items.STICK"
+    ],
+    "recipeReturnStack": "CUSTOM:Toothbrush",
+    "name": "toothbrush",
+    "namespace": "mod"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_fv": 92,
+  "_type": "achievement",
+  "definition": {
+    "achievementName": "Back to Level 0.",
+    "achievementDescription": "Escape from the Red Rooms.",
+    "achievementIcon": "CUSTOM:Level0RedCarpetStairs",
+    "background": "Default",
+    "disableDisplay": false,
+    "showPopup": true,
+    "announceToChat": true,
+    "hideIfNotCompleted": false,
+    "rewardLoot": [],
+    "rewardRecipes": [],
+    "rewardXP": 0,
+    "achievementType": "challenge",
+    "parent": "CUSTOM:GetLostInTheRedRooms",
+    "triggerxml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"advancement_trigger\" deletable=\"false\" x=\"40\" y=\"80\"><next><block type=\"dimension_left\"><field name=\"dimension\">CUSTOM:TheRedRooms</field><next><block type=\"dimension_entered\"><field name=\"dimension\">CUSTOM:Level0</field></block></next></block><shadow type=\"custom_trigger\"></shadow></next></block></xml>"
+  }
+}

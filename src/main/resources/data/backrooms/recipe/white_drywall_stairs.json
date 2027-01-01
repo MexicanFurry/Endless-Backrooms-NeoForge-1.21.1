@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "a  ",
+    "aa ",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "backrooms:white_drywall_block"
+    }
+  },
+  "result": {
+    "id": "backrooms:white_drywall_stairs",
+    "count": 4
+  }
+}

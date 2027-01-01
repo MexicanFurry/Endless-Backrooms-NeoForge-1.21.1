@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "backrooms:level_0_red_carpet_stairs"
+    },
+    "title": {
+      "translate": "advancements.escape_the_red_rooms.title"
+    },
+    "description": {
+      "translate": "advancements.escape_the_red_rooms.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "escape_the_red_rooms_0": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "backrooms:the_red_rooms"
+      }
+    },
+    "escape_the_red_rooms_1": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "backrooms:level_0"
+      }
+    }
+  },
+  "parent": "backrooms:get_lost_in_the_red_rooms"
+}

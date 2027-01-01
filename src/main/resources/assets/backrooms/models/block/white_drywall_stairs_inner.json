@@ -1,0 +1,10 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "backrooms:block/white_drywall",
+    "bottom": "backrooms:block/white_drywall",
+    "top": "backrooms:block/white_drywall",
+    "side": "backrooms:block/white_drywall"
+  },
+  "render_type": "solid"
+}

@@ -1,0 +1,19 @@
+{
+  "_fv": 92,
+  "_type": "projectile",
+  "definition": {
+    "projectileItem": "CUSTOM:BitingBullets",
+    "showParticles": false,
+    "actionSound": "entity.arrow.shoot",
+    "igniteFire": false,
+    "disableGravity": true,
+    "disableDiscarding": false,
+    "power": 1.5,
+    "damage": 5.0,
+    "knockback": 5,
+    "entityModel": "Default",
+    "customModelTexture": "biting_bullets.png",
+    "modelWidth": 0.5,
+    "modelHeight": 0.5
+  }
+}

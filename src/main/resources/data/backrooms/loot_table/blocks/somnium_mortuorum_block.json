@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "backrooms:blocks/somnium_mortuorum_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "backrooms:somnium_mortuorum_block"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "backrooms:ventilation"
+    }
+  },
+  "result": {
+    "id": "backrooms:ventilation_grille",
+    "count": 2
+  }
+}

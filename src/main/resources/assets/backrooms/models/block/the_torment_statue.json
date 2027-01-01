@@ -1,0 +1,9 @@
+{
+  "parent": "backrooms:custom/the_torment_statue",
+  "textures": {
+    "all": "backrooms:block/the_torment_statue",
+    "particle": "backrooms:block/the_torment_statue",
+    "1": "backrooms:block/the_torment_statue"
+  },
+  "render_type": "cutout_mipped"
+}

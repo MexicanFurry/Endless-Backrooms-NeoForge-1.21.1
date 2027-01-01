@@ -1,0 +1,32 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 9,
+    "group": "",
+    "unlockingItems": [
+      "Items.WATER_BUCKET",
+      "CUSTOM:PowderedPlaster"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster",
+      "Items.WATER_BUCKET",
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster",
+      "CUSTOM:PowderedPlaster"
+    ],
+    "recipeReturnStack": "CUSTOM:PlasterPaste",
+    "name": "plaster_paste",
+    "namespace": "mod"
+  }
+}

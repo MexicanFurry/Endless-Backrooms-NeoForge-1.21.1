@@ -1,0 +1,22 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Smelting",
+    "recipeRetstackSize": 1,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:DeepslateSomniumMortuorumOre",
+      "CUSTOM:SomniumMortuorumOre"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.5,
+    "cookingTime": 600,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "smeltingInputStack": "TAG:mod:somnium_mortuorum_ore",
+    "smeltingReturnStack": "CUSTOM:SomniumMortuorumDust",
+    "name": "somnium_mortuorum_ore_smelting",
+    "namespace": "mod"
+  }
+}

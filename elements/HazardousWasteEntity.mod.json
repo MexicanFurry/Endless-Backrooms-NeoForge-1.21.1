@@ -1,0 +1,20 @@
+{
+  "_fv": 92,
+  "_type": "projectile",
+  "definition": {
+    "projectileItem": "CUSTOM:HazardousWaste",
+    "showParticles": false,
+    "actionSound": "block.fire.extinguish",
+    "igniteFire": false,
+    "disableGravity": false,
+    "disableDiscarding": true,
+    "power": 1.0,
+    "damage": 2.0,
+    "knockback": 5,
+    "entityModel": "Default",
+    "customModelTexture": "hazardous_waste.png",
+    "modelWidth": 0.5,
+    "modelHeight": 0.5,
+    "onHitsEntity": "HazardousWasteEntityProjectileHitsLivingEntity"
+  }
+}

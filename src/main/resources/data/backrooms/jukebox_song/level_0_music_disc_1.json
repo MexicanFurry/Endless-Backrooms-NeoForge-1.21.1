@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "item.backrooms.level_0_music_disc_1.desc"
+  },
+  "length_in_seconds": 200,
+  "sound_event": "backrooms:backrooms.record.blackout"
+}

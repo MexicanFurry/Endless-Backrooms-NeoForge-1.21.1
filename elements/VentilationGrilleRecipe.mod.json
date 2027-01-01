@@ -1,0 +1,31 @@
+{
+  "_fv": 92,
+  "_type": "recipe",
+  "definition": {
+    "recipeType": "Crafting",
+    "recipeRetstackSize": 2,
+    "group": "",
+    "unlockingItems": [
+      "CUSTOM:Ventilation"
+    ],
+    "cookingBookCategory": "MISC",
+    "xpReward": 0.0,
+    "cookingTime": 200,
+    "craftingBookCategory": "MISC",
+    "recipeShapeless": false,
+    "recipeSlots": [
+      "",
+      "",
+      "",
+      "CUSTOM:Ventilation",
+      "CUSTOM:Ventilation",
+      "CUSTOM:Ventilation",
+      "CUSTOM:Ventilation",
+      "CUSTOM:Ventilation",
+      "CUSTOM:Ventilation"
+    ],
+    "recipeReturnStack": "CUSTOM:VentilationGrille",
+    "name": "ventilation_grille",
+    "namespace": "mod"
+  }
+}

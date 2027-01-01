@@ -1,0 +1,8 @@
+{
+  "comparator_output": 0,
+  "description": {
+    "translate": "item.backrooms.level_0_the_torment_music_disc.desc"
+  },
+  "length_in_seconds": 123,
+  "sound_event": "backrooms:backrooms.record.eternal_sorrow"
+}

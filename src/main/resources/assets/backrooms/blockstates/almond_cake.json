@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "eat_cake=0": {
+      "model": "backrooms:block/almond_cake_0"
+    },
+    "eat_cake=1": {
+      "model": "backrooms:block/almond_cake_1"
+    },
+    "eat_cake=2": {
+      "model": "backrooms:block/almond_cake_2"
+    },
+    "eat_cake=3": {
+      "model": "backrooms:block/almond_cake_3"
+    },
+    "eat_cake=4": {
+      "model": "backrooms:block/almond_cake_4"
+    },
+    "eat_cake=5": {
+      "model": "backrooms:block/almond_cake_5"
+    },
+    "eat_cake=6": {
+      "model": "backrooms:block/almond_cake_6"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "backrooms:block/vinyl_wood",
+    "particle": "backrooms:block/vinyl_wood"
+  },
+  "render_type": "solid"
+}

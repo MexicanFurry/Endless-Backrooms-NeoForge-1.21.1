@@ -1,0 +1,33 @@
+{
+  "_fv": 92,
+  "_type": "structure",
+  "definition": {
+    "structure": "the_torment_frontrooms_cross",
+    "projection": "rigid",
+    "ignoredBlocks": [
+      "Blocks.STRUCTURE_BLOCK"
+    ],
+    "spacing": 15,
+    "separation": 10,
+    "restrictionBiomes": [
+      "birch_forest",
+      "roofed_forest",
+      "mutated_forest",
+      "forest",
+      "mutated_birch_forest",
+      "desert",
+      "plains",
+      "meadow"
+    ],
+    "terrainAdaptation": "beard_thin",
+    "generationStep": "SURFACE_STRUCTURES",
+    "surfaceDetectionType": "WORLD_SURFACE_WG",
+    "useStartHeight": false,
+    "startHeightProviderType": "UNIFORM",
+    "startHeightMin": 0,
+    "startHeightMax": 128,
+    "size": 1,
+    "maxDistanceFromCenter": 64,
+    "jigsawPools": []
+  }
+}

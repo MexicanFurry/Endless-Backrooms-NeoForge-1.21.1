@@ -1,0 +1,22 @@
+{
+  "_fv": 92,
+  "_type": "potioneffect",
+  "definition": {
+    "effectName": "Abstinence",
+    "icon": "abstinence",
+    "color": {
+      "value": -52429,
+      "falpha": 0.0
+    },
+    "onAddedSound": "",
+    "isInstant": false,
+    "mobEffectCategory": "HARMFUL",
+    "renderStatusInInventory": true,
+    "renderStatusInHUD": true,
+    "isCuredbyHoney": false,
+    "modifiers": [],
+    "onStarted": "AbstinenceEffectStartedapplied",
+    "onActiveTick": "AbstinenceOnEffectActiveTick",
+    "onExpired": "AbstinenceEffectExpires"
+  }
+}

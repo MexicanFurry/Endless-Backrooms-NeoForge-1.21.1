@@ -1,0 +1,10 @@
+{
+  "_fv": 92,
+  "_type": "keybind",
+  "definition": {
+    "triggerKey": "MOUSERIGHT",
+    "keyBindingName": "Candy",
+    "keyBindingCategoryKey": "endless_backrooms",
+    "onKeyPressed": "CandyActivateOnKeyPressed"
+  }
+}

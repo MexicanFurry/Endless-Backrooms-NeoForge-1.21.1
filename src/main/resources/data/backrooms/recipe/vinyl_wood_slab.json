@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "backrooms:vinyl_wood_block"
+    }
+  },
+  "result": {
+    "id": "backrooms:vinyl_wood_slab",
+    "count": 6
+  }
+}

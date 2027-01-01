@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "backrooms:block/almond_dew",
+    "particle": "backrooms:block/almond_dew"
+  },
+  "render_type": "cutout"
+}

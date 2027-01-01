@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "backrooms:large_glass_water",
+    "count": 3
+  }
+}

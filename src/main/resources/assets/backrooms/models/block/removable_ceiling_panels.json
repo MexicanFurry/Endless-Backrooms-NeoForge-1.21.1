@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "backrooms:block/removable_ceiling_panels",
+    "particle": "backrooms:block/removable_ceiling_panels"
+  },
+  "render_type": "solid"
+}

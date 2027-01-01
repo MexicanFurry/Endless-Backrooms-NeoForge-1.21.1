@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_orientable_trapdoor_bottom",
+  "textures": {
+    "texture": "backrooms:block/ventilation_grille",
+    "particle": "backrooms:block/ventilation_grille"
+  },
+  "render_type": "cutout"
+}

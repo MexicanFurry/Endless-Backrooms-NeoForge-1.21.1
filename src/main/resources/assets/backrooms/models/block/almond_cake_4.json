@@ -1,0 +1,9 @@
+{
+  "parent": "backrooms:custom/almond_cake_4",
+  "textures": {
+    "all": "backrooms:block/almond_cake_4",
+    "particle": "backrooms:block/almond_cake",
+    "4": "backrooms:block/almond_cake_4"
+  },
+  "render_type": "solid"
+}

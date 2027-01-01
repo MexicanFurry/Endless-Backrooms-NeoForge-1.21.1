@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "backrooms:block/ventilation",
+    "particle": "backrooms:block/ventilation"
+  },
+  "render_type": "solid"
+}

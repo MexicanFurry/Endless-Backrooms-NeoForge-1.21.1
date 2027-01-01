@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "backrooms:somnium_mortuorum_ore",
+    "backrooms:ventilation_grille",
+    "backrooms:ventilation",
+    "backrooms:deepslate_somnium_mortuorum_ore",
+    "backrooms:somnium_mortuorum_block",
+    "backrooms:white_drywall_stairs",
+    "backrooms:white_drywall_slab",
+    "backrooms:white_drywall_block"
+  ]
+}

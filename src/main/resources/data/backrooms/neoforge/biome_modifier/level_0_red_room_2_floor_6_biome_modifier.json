@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "backrooms:level_0_red_rooms",
+  "features": "backrooms:level_0_red_room_2_floor_6",
+  "step": "strongholds"
+}
